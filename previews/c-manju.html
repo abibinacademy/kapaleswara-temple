@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapaleswara · Manju</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Gayathri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet morning, practical, a temple people visit every week
+   IDEA   bhasma: three ash lines and one dot of kumkum organise every section
+   PICTURE the sreekovil roof dissolving into Dhanu-month mist
+   COLOUR mist slate ground, ash white, one kumkum red dot
+   TYPE   Sora + Gayathri (SMC), light weights, generous air */
+:root{color-scheme:dark;--bg:#11161b;--panel:#171e25;--ink:#e6eaee;--mute:#8b98a5;--ash:#c9d1d8;--kum:#c8323c;--line:#ffffff12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 "Sora","Gayathri",sans-serif;overflow-x:clip}
+body.ml{font-family:"Gayathri","Sora",sans-serif;font-weight:400;font-size:19px;line-height:1.7}
+h1,h2{font-weight:300;margin:0;line-height:1.08;text-wrap:balance}
+body.ml h1,body.ml h2{font-weight:700;line-height:1.25}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+
+/* the mark: three ash lines and a dot */
+.mark{display:grid;gap:5px;width:46px;position:relative;margin-bottom:20px}
+.mark i{display:block;height:2px;background:var(--ash);opacity:.85;border-radius:2px}
+.mark::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--kum)}
+
+.banner{position:relative;z-index:15;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 46px 10px 18px;background:var(--kum);color:#fff;font-size:15px;transition:margin .5s,opacity .5s}
+.banner.hide{margin-top:-80px;opacity:0}
+.banner a{font-weight:600}
+.banner button{all:unset;cursor:pointer;position:absolute;right:8px;top:50%;translate:0 -50%;width:36px;height:36px;text-align:center;font-size:20px}
+
+.nav{position:sticky;top:0;z-index:12;background:#11161bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:24px;height:64px}
+.nav b{font-weight:600}
+.nav nav{display:flex;gap:20px;font-size:14px;color:var(--mute);margin-inline-start:auto}
+.nav nav a{text-decoration:none}
+.lang{display:flex;gap:2px;background:var(--panel);border-radius:8px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;border-radius:6px;font-size:13px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ash);color:var(--bg)}
+@media(max-width:820px){.nav nav{display:none}.lang{margin-inline-start:auto}}
+
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;filter:brightness(.55) saturate(.7) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#11161bee 10%,#11161b33 60%,transparent),linear-gradient(transparent 60%,var(--bg))}
+.mist{position:absolute;inset:0 -60%;z-index:1;pointer-events:none;background:var(--fog);background-size:1100px 100%;opacity:.55;animation:slide 90s linear infinite}
+.mist.b{opacity:.35;background-size:700px 100%;animation-duration:55s;animation-direction:reverse}
+@keyframes slide{to{transform:translate3d(-1100px,0,0)}}
+.hero .w{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vw,90px)}
+.hero h1{font-size:clamp(42px,7vw,92px);max-width:12ch}
+body.ml .hero h1{font-size:clamp(34px,5.4vw,70px)}
+.hero p{color:var(--ash);margin:16px 0 0;max-width:46ch}
+.om{color:var(--mute);margin-bottom:6px}
+
+section{padding:clamp(56px,8vw,110px) 0}
+h2{font-size:clamp(30px,3.8vw,46px)}
+body.ml h2{font-size:clamp(24px,3vw,34px)}
+.sub{color:var(--mute);margin:10px 0 0;max-width:60ch}
+
+/* week strip */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
+.day{background:var(--panel);padding:16px 14px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.day .dn{font-size:13px;color:var(--mute)}
+.day .num{font-size:32px;font-weight:300;line-height:1}
+.day.today{background:#1e2731;box-shadow:inset 0 2px 0 var(--kum)}
+.day .ev{margin-top:auto;font-size:13px;line-height:1.4;color:var(--ash);padding-inline-start:10px;border-inline-start:2px solid var(--kum)}
+@media(max-width:760px){.week{grid-template-columns:1fr;border-radius:10px}.day{min-height:0;flex-direction:row;align-items:baseline;gap:14px}.day .num{font-size:22px;min-width:2ch}.day .ev{margin:0 0 0 auto}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.rows{list-style:none;margin:24px 0 0;padding:0}
+.rows li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.rows time{font-size:22px;min-width:4.6rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows time small{font-size:12px;color:var(--mute);margin-inline-start:3px}
+.rows .p{margin-inline-start:auto;white-space:nowrap;color:var(--ash);font-variant-numeric:tabular-nums}
+.rows li.next time{color:var(--kum)}
+
+.give{background:var(--panel);border-radius:20px;padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px}
+@media(max-width:860px){.give{grid-template-columns:1fr}}
+dl{display:grid;grid-template-columns:6.5rem 1fr;gap:10px 14px;margin:0}
+dt{color:var(--mute);font-size:14px}dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.copy{all:unset;cursor:pointer;font-size:12px;color:var(--kum);margin-inline-start:8px}
+.sample{font-size:13px;color:#66727e;margin-top:12px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);white-space:nowrap;padding:14px 0;color:var(--mute);font-size:15px}
+.ticker div{display:inline-block;animation:tick 50s linear infinite;padding-inline-start:100%}
+.ticker span{margin-inline-end:60px}.ticker b{color:var(--ash);font-weight:400;margin-inline-end:8px}
+@keyframes tick{to{transform:translateX(-100%)}}
+footer{padding:50px 0 70px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker div{padding:0;white-space:normal}}
+</style>
+</head>
+<body>
+<div class="banner" id="banner"><span><b data-t="popup.tag"></b> · <span data-t="popup.title"></span></span><a href="#give" data-i="Contribute →|സഹായിക്കാം →"></a><button id="bx" aria-label="Close">×</button></div>
+
+<header class="nav"><div class="w"><b data-t="name"></b>
+  <nav><a href="#week" data-i="This week|ഈ ആഴ്ച"></a><a href="#daily" data-i="Timings & offerings|സമയം, വഴിപാട്"></a><a href="#give" data-i="Contribute|സംഭാവന"></a></nav>
+  <div class="lang"><button data-l="ml">മല</button><button data-l="en">EN</button></div></div></header>
+
+<div class="hero"><img src="img/roof-fog.webp" alt=""><div class="mist"></div><div class="mist b"></div>
+  <div class="w"><div class="mark"><i></i><i></i><i></i></div><div class="om" data-t="invocation"></div><h1 data-t="name"></h1><p data-t="place"></p></div></div>
+
+<div class="ticker" aria-label="Updates"><div id="tick"></div></div>
+
+<section id="week"><div class="w">
+  <div class="mark"><i></i><i></i><i></i></div>
+  <h2 data-i="This week at the temple|ഈ ആഴ്ച ക്ഷേത്രത്തിൽ"></h2>
+  <p class="sub" data-i="Special poojas and vishesham days, updated by the committee.|വിശേഷ പൂജകളും ദിവസങ്ങളും — കമ്മിറ്റി പുതുക്കുന്നു."></p>
+  <div class="week" id="wk"></div>
+</div></section>
+
+<section id="daily"><div class="w grid">
+  <div><div class="mark"><i></i><i></i><i></i></div><h2 data-i="Daily timings|നിത്യ സമയക്രമം"></h2><ul class="rows" id="times"></ul><p class="sample" data-i="Sample timings.|മാതൃകാ സമയം."></p></div>
+  <div><div class="mark"><i></i><i></i><i></i></div><h2 data-i="Offerings|വഴിപാടുകൾ"></h2><ul class="rows" id="offer"></ul><p class="sample" data-i="Sample rates.|മാതൃകാ നിരക്ക്."></p></div>
+</div></section>
+
+<section id="give"><div class="w"><div class="give">
+  <div><div class="mark"><i></i><i></i><i></i></div><h2 data-t="popup.title"></h2><p class="sub" data-t="popup.body"></p></div>
+  <dl id="acct"></dl>
+</div></div></section>
+
+<footer><div class="w"><div><span data-t="name" style="color:var(--ink)"></span><br><span data-t="place"></span><br><span id="reg"></span></div><div id="contacts"></div></div></footer>
+
+<script src="content.js"></script>
+<script>
+{
+const S=window.SITE,$=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L='ml';try{L=localStorage.getItem('kl-lang')||'ml'}catch(e){}
+const pick=o=>o&&typeof o==='object'?(o[L]??o.en):o,get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const loc=()=>L==='ml'?'ml-IN':'en-IN';
+const fmtD=d=>new Date(d+'T00:00').toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const toMin=t=>{const[h,m]=t.t.split(':').map(Number);return(t.pm&&h<12?h+12:h)*60+m};
+
+const c=document.createElement('canvas');c.width=550;c.height=400;const x=c.getContext('2d');
+for(let i=0;i<60;i++){const px=Math.random()*550,py=120+Math.random()*280,r=50+Math.random()*120,g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(190,205,220,.12)');g.addColorStop(1,'rgba(190,205,220,0)');x.fillStyle=g;for(const dx of[-550,0,550])for(const dy of[-400,0,400]){x.save();x.translate(dx,dy);x.fillRect(-dx,-dy,550,400);x.restore()}}
+document.documentElement.style.setProperty('--fog',`url(${c.toDataURL()})`);
+
+function render(){
+  document.documentElement.lang=L;document.body.classList.toggle('ml',L==='ml');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=pick(get(e.dataset.t)));
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=e.dataset.i.split('|')[L==='ml'?1:0]);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  const now=new Date(),ev={};S.festivals.forEach(f=>ev[f.d]=f);
+  $('#wk').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),k=iso(d),f=ev[k]||S.weekly.find(w=>w.dow===d.getDay());
+    return `<div class="day ${i?'':'today'}"><span class="dn">${esc(d.toLocaleDateString(loc(),{weekday:'short'}))}</span><span class="num">${d.getDate()}</span>${f?`<span class="ev">${esc(pick(f))}</span>`:''}</div>`}).join('');
+  const T=S.timings,m=now.getHours()*60+now.getMinutes(),nx=T.findIndex(t=>toMin(t)>m);
+  $('#times').innerHTML=T.map((t,i)=>`<li class="${i===nx?'next':''}"><time>${esc(t.t)}<small>${t.pm?'pm':'am'}</small></time><span>${esc(pick(t))}</span></li>`).join('');
+  $('#offer').innerHTML=S.offerings.map(o=>`<li><span>${esc(pick(o))}</span><span class="p">₹${o.p}</span></li>`).join('');
+  const up=[...S.updates,...S.festivals.filter(f=>f.d>=iso(now)).map(f=>({d:f.d,ml:f.ml,en:f.en}))];
+  $('#tick').innerHTML=up.map(u=>`<span><b>${esc(fmtD(u.d))}</b>${esc(pick(u))}</span>`).join('');
+  const B=S.bank;
+  $('#acct').innerHTML=[[L==='ml'?'അക്കൗണ്ട്':'Account',B.name],[L==='ml'?'നമ്പർ':'Number',B.no,1],['IFSC',B.ifsc,1],[L==='ml'?'ശാഖ':'Branch',B.branch]].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}${r[2]?`<button class="copy" data-c="${esc(r[1])}">${L==='ml'?'പകർത്തുക':'copy'}</button>`:''}</dd>`).join('');
+  $('#reg').textContent=S.reg;
+  $('#contacts').innerHTML=S.contacts.map(p=>`<div>${esc(pick(p))} · <a href="tel:+91${p.ph.replace(/\s/g,'')}">${esc(p.ph)}</a></div>`).join('');
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('kl-lang',L)}catch(e){}render()});
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)navigator.clipboard?.writeText(b.dataset.c).then(()=>b.textContent='✓').catch(()=>{})});
+render();setInterval(render,60000);
+const bn=$('#banner');let seen=false;try{seen=localStorage.getItem('kl-pop-c')===S.popup.id}catch(e){}
+if(!S.popup.on||seen)bn.remove();
+$('#bx').onclick=()=>{bn.classList.add('hide');try{localStorage.setItem('kl-pop-c',S.popup.id)}catch(e){}};
+}
+</script>
+</body>
+</html>

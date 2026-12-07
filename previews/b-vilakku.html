@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapaleswara · Vilakku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  intimate, one lamp in a dark sanctum
+   IDEA   an ola grantham: content written on palm-leaf strips, read by lamplight
+   PICTURE a single nilavilakku flame, held still while the leaves scroll past
+   COLOUR soot black, ember amber light, leaf-brown strips
+   TYPE   Spectral + Manjari (SMC's Malayalam face) */
+:root{color-scheme:dark;--bg:#070605;--ink:#efe3cf;--mute:#8f8272;--ember:#f0a24a;--leaf:#1a140e;--leaf2:#231a11;--line:#f0a24a22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.7 "Spectral","Manjari",serif;overflow-x:clip}
+body.ml{font-family:"Manjari","Spectral",sans-serif;font-weight:400;font-size:18px;line-height:1.8}
+h1,h2{font-weight:300;line-height:1.08;margin:0;text-wrap:balance}
+body.ml h1,body.ml h2{font-weight:700;line-height:1.3}
+a{color:inherit}
+
+/* lamplight follows the pointer */
+.light{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(420px circle at var(--x,30%) var(--y,50%),transparent 0,#07060566 55%,#070605cc 100%);transition:background .2s}
+.smoke{position:fixed;inset:-30%;z-index:4;pointer-events:none;opacity:.35;mix-blend-mode:screen;background:var(--fog);background-size:700px 700px;animation:rise 60s linear infinite}
+@keyframes rise{to{transform:translate3d(120px,-700px,0)}}
+
+.top{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:16px;padding:16px max(4vw,18px)}
+.top b{font-weight:600;font-size:17px}
+.lang{margin-inline-start:auto;display:flex;gap:4px}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;border-radius:6px;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{color:var(--ember);background:#f0a24a14}
+
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh}
+.lamp{position:sticky;z-index:6;top:0;height:100vh;overflow:hidden}
+.lamp img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:flicker 5s ease-in-out infinite}
+@keyframes flicker{0%,100%{filter:brightness(1)}40%{filter:brightness(.92)}55%{filter:brightness(1.05)}70%{filter:brightness(.96)}}
+.lamp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg))}
+.lamp .cap{position:absolute;left:max(4vw,18px);bottom:40px;z-index:2;max-width:22ch}
+.lamp h1{font-size:clamp(40px,5.2vw,72px)}
+body.ml .lamp h1{font-size:clamp(32px,3.8vw,54px)}
+.lamp .om{color:var(--ember);font-size:16px}
+.lamp p{color:#cbbfae;margin:.6em 0 0;font-size:15px}
+
+.leaves{padding:110px max(4vw,18px) 80px;display:grid;gap:34px;position:relative;z-index:6}
+.leaf{position:relative;background:linear-gradient(180deg,var(--leaf2),var(--leaf));border-radius:6px 26px 6px 26px;padding:34px clamp(22px,4vw,56px) 34px clamp(46px,6vw,80px);border:1px solid #f0a24a14;box-shadow:0 30px 60px -40px #000}
+.leaf::before{content:"";position:absolute;left:clamp(18px,2.4vw,30px);top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px #f0a24a33}
+.leaf::after{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:repeating-linear-gradient(90deg,#f0a24a10 0 18px,transparent 18px 26px)}
+.leaf h2{font-size:clamp(28px,3vw,40px);margin-bottom:18px}
+body.ml .leaf h2{font-size:clamp(22px,2.4vw,30px)}
+.k{color:var(--ember);font-size:14px;margin-bottom:6px;display:block}
+.notice{border-color:#f0a24a55}
+.notice .k{display:inline-block;padding:2px 10px;border:1px solid var(--ember);border-radius:99px}
+
+.tl{list-style:none;margin:0;padding:0;columns:2 230px;column-gap:40px}
+.tl li{break-inside:avoid;display:flex;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tl time{font-size:26px;min-width:4.2ch;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:"Spectral",serif}
+.tl time small{font-size:12px;color:var(--mute)}
+.tl li.next{color:var(--ember)}
+.of{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 30px}
+.of div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.of b{font-weight:400;color:var(--ember);white-space:nowrap}
+.fest{display:flex;flex-wrap:wrap;gap:22px 50px;align-items:end}
+.big{font-size:clamp(70px,10vw,140px);line-height:.85;font-family:"Spectral",serif;font-weight:300;color:var(--ember)}
+.fl{list-style:none;padding:0;margin:20px 0 0}
+.fl li{display:flex;gap:18px;padding:6px 0;color:#cbbfae}
+.fl span:first-child{min-width:5.5rem;color:var(--mute);white-space:nowrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:20px 0 0}
+dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums}
+.copy{all:unset;cursor:pointer;color:var(--ember);font-size:13px;margin-inline-start:8px;text-decoration:underline dotted}
+.btn{display:inline-block;margin-top:22px;padding:12px 22px;border:1px solid var(--ember);border-radius:99px;color:var(--ember);text-decoration:none;background:none;font:inherit;cursor:pointer}
+.sample{font-size:13px;color:#6d6357;margin:14px 0 0}
+.foot{color:var(--mute);font-size:15px;padding:10px 4px}
+
+/* toast-style popup for this preview */
+.pop{position:fixed;z-index:30;right:max(3vw,14px);bottom:max(3vw,14px);width:min(380px,calc(100vw - 28px));background:#140f0a;border:1px solid #f0a24a55;border-radius:14px;padding:22px 22px 18px;box-shadow:0 20px 60px #000;transform:translateY(140%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pop.show{transform:none}
+.pop h3{margin:8px 0 6px;font-weight:600;font-size:19px}
+.pop p{margin:0;font-size:15px;color:#cbbfae;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pop .x{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;width:32px;height:32px;text-align:center;color:var(--mute);font-size:20px}
+
+@media(max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .lamp{position:relative;height:72vh}
+  .lamp::after{background:linear-gradient(transparent 50%,var(--bg))}
+  .leaves{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="smoke"></div><div class="light" id="light"></div>
+<header class="top"><b data-t="name"></b><div class="lang"><button data-l="ml">മലയാളം</button><button data-l="en">English</button></div></header>
+
+<div class="stage">
+  <div class="lamp"><img src="img/flame.webp" alt="">
+    <div class="cap"><div class="om" data-t="invocation"></div><h1 data-t="name"></h1><p data-t="place"></p></div>
+  </div>
+
+  <main class="leaves">
+    <article class="leaf notice" id="give">
+      <span class="k" data-t="popup.tag"></span><h2 data-t="popup.title"></h2><p data-t="popup.body"></p>
+      <dl id="acct"></dl>
+    </article>
+
+    <article class="leaf"><span class="k" data-i="Today at the sreekovil|ഇന്നത്തെ പൂജകൾ"></span><h2 id="state"></h2>
+      <ul class="tl" id="times"></ul><p class="sample" data-i="Sample timings, to be confirmed.|മാതൃകാ സമയം — സ്ഥിരീകരിക്കണം."></p></article>
+
+    <article class="leaf"><span class="k" data-i="Vazhipadu|വഴിപാട്"></span><h2 data-i="Offerings|വഴിപാടുകൾ"></h2>
+      <div class="of" id="offer"></div><p class="sample" data-i="Sample rates.|മാതൃകാ നിരക്ക്."></p></article>
+
+    <article class="leaf"><span class="k" data-i="Coming|വരുന്ന വിശേഷങ്ങൾ"></span>
+      <div class="fest"><div class="big" id="days"></div><h2 id="fname" style="margin:0"></h2></div>
+      <ul class="fl" id="flist"></ul></article>
+
+    <article class="leaf"><span class="k" data-i="From the committee|കമ്മിറ്റിയിൽ നിന്ന്"></span><h2 data-i="Updates|പുതിയ വിവരങ്ങൾ"></h2>
+      <ul class="fl" id="news"></ul></article>
+
+    <div class="foot"><span data-t="place"></span> · <span id="reg"></span><br><span id="contacts"></span></div>
+  </main>
+</div>
+
+<aside class="pop" id="pop" role="status"><button class="x" id="px" aria-label="Close">×</button>
+  <span class="k" data-t="popup.tag"></span><h3 data-t="popup.title"></h3><p data-t="popup.body"></p>
+  <a class="btn" href="#give" id="pgo" data-i="Read the notice|അറിയിപ്പ് വായിക്കുക"></a></aside>
+
+<script src="content.js"></script>
+<script>
+{
+const S=window.SITE,$=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let L='ml';try{L=localStorage.getItem('kl-lang')||'ml'}catch(e){}
+const pick=o=>o&&typeof o==='object'?(o[L]??o.en):o, get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const fmtD=d=>new Date(d+'T00:00').toLocaleDateString(L==='ml'?'ml-IN':'en-IN',{day:'numeric',month:'short'});
+const toMin=t=>{const[h,m]=t.t.split(':').map(Number);return(t.pm&&h<12?h+12:h)*60+m};
+
+const c=document.createElement('canvas');c.width=c.height=350;const x=c.getContext('2d');
+for(let i=0;i<40;i++){const px=Math.random()*350,py=Math.random()*350,r=30+Math.random()*80,g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(240,200,150,.07)');g.addColorStop(1,'rgba(240,200,150,0)');x.fillStyle=g;for(const dx of[-350,0,350])for(const dy of[-350,0,350]){x.save();x.translate(dx,dy);x.fillRect(-dx,-dy,350,350);x.restore()}}
+document.documentElement.style.setProperty('--fog',`url(${c.toDataURL()})`);
+
+const light=$('#light');
+addEventListener('pointermove',e=>{light.style.setProperty('--x',e.clientX+'px');light.style.setProperty('--y',e.clientY+'px')});
+if(matchMedia('(hover:none)').matches)light.style.setProperty('--x','50%');
+
+function render(){
+  document.documentElement.lang=L;document.body.classList.toggle('ml',L==='ml');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=pick(get(e.dataset.t)));
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=e.dataset.i.split('|')[L==='ml'?1:0]);
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  const T=S.timings,n=new Date(),m=n.getHours()*60+n.getMinutes(),nx=T.findIndex(t=>toMin(t)>m);
+  const open=(m>=toMin(T[0])&&m<toMin(T[2]))||(m>=toMin(T[3])&&m<toMin(T[5]));
+  $('#state').textContent=open?(L==='ml'?'നട ഇപ്പോൾ തുറന്നിരിക്കുന്നു':'The nada is open now'):(L==='ml'?'നട ഇപ്പോൾ അടച്ചിരിക്കുന്നു':'The nada is closed now');
+  $('#times').innerHTML=T.map((t,i)=>`<li class="${i===nx?'next':''}"><time>${esc(t.t)}<small>${t.pm?'pm':'am'}</small></time><span>${esc(pick(t))}</span></li>`).join('');
+  $('#offer').innerHTML=S.offerings.map(o=>`<div><span>${esc(pick(o))}</span><b>₹${o.p}</b></div>`).join('');
+  const F=[...S.festivals].sort((a,b)=>a.d.localeCompare(b.d)),big=F.find(f=>/ശിവരാത്രി/.test(f.ml))||F[0];
+  $('#days').textContent=Math.max(0,Math.ceil((new Date(big.d+'T00:00')-n)/864e5));
+  $('#fname').textContent=(L==='ml'?'ദിവസം കൂടി ':'days to ')+pick(big);
+  $('#flist').innerHTML=F.map(f=>`<li><span>${esc(fmtD(f.d))}</span><span>${esc(pick(f))}</span></li>`).join('');
+  $('#news').innerHTML=S.updates.map(u=>`<li><span>${esc(fmtD(u.d))}</span><span>${esc(pick(u))}</span></li>`).join('');
+  const B=S.bank;
+  $('#acct').innerHTML=[[L==='ml'?'അക്കൗണ്ട്':'Account',B.name],[L==='ml'?'നമ്പർ':'Number',B.no,1],['IFSC',B.ifsc,1],[L==='ml'?'ശാഖ':'Branch',B.branch]].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}${r[2]?`<button class="copy" data-c="${esc(r[1])}">${L==='ml'?'പകർത്തുക':'copy'}</button>`:''}</dd>`).join('');
+  $('#reg').textContent=S.reg;
+  $('#contacts').innerHTML=S.contacts.map(p=>`${esc(pick(p))} <a href="tel:+91${p.ph.replace(/\s/g,'')}">${esc(p.ph)}</a>`).join(' · ');
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('kl-lang',L)}catch(e){}render()});
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(b)navigator.clipboard?.writeText(b.dataset.c).then(()=>b.textContent='✓').catch(()=>{})});
+render();setInterval(render,60000);
+
+const pop=$('#pop'),close=()=>{pop.classList.remove('show');try{localStorage.setItem('kl-pop-b',S.popup.id)}catch(e){}};
+let seen=false;try{seen=localStorage.getItem('kl-pop-b')===S.popup.id}catch(e){}
+$('#px').onclick=close;$('#pgo').onclick=close;
+if(S.popup.on&&!seen)setTimeout(()=>pop.classList.add('show'),2500);
+}
+</script>
+</body>
+</html>
