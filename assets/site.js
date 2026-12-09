@@ -1,0 +1,305 @@
+{
+const S = (() => {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem('kk-content') || 'null'); } catch (e) {}
+  return o && o.name ? o : window.SITE_DEFAULT;
+})();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G = window.gsap, ST = window.ScrollTrigger;
+if (G && ST) G.registerPlugin(ST);
+
+let L = 'ml';
+try { L = localStorage.getItem('kk-lang') || 'ml'; } catch (e) {}
+const ml = () => L === 'ml';
+const pick = o => (o && typeof o === 'object' && !Array.isArray(o)) ? (o[L] ?? o.en ?? '') : (o ?? '');
+const get = p => p.split('.').reduce((o, k) => o?.[k], S);
+const loc = () => ml() ? 'ml-IN' : 'en-IN';
+const pd = d => new Date(d + 'T00:00');
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const clock = t => { const [h, m] = t.split(':').map(Number); return { hm: `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}`, ap: h < 12 ? 'am' : 'pm' }; };
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+
+/* ---------- render ---------- */
+function splitWords(el, text, cls) {
+  el.innerHTML = String(text).split(/\s+/).map(w => cls === 'w' ? `<span class="w"><span>${esc(w)}</span></span>` : `<span class="wd">${esc(w)}</span>`).join(' ');
+}
+
+function openState(now) {
+  const m = now.getHours() * 60 + now.getMinutes(), T = S.timings.map(t => toMin(t.t));
+  const open = (m >= T[0] && m < T[2]) || (T.length > 5 && m >= T[3] && m < T[5]);
+  const nx = T.findIndex(x => x > m);
+  return { m, open, nx };
+}
+
+function renderArc(now) {
+  const svg = $('#arc'), T = S.timings, { m } = openState(now);
+  const A = 270, B = 1230, cx = 500, cy = 300, rx = 440, ry = 255;
+  const pt = (min, out = 0) => { const a = Math.PI * (1 - Math.min(1, Math.max(0, (min - A) / (B - A)))); return [cx + (rx + out) * Math.cos(a), cy - (ry + out) * Math.sin(a), Math.cos(a)]; };
+  const path = (a, b) => { let s = ''; for (let i = 0; i <= 60; i++) { const [x, y] = pt(a + (b - a) * i / 60); s += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return s; };
+  const now_ = Math.min(B, Math.max(A, m));
+  let h = `<defs><linearGradient id="arcG"><stop offset="0" stop-color="#c8323c"/><stop offset="1" stop-color="#ffcf86"/></linearGradient></defs>`;
+  h += `<line class="hz" x1="20" x2="980" y1="${cy}" y2="${cy}"/>`;
+  h += `<path class="track" d="${path(A, B)}"/>`;
+  if (m > A) h += `<path class="done" d="${path(A, now_)}"/>`;
+  T.forEach(t => {
+    const v = toMin(t.t), [x, y, c] = pt(v), [lx, ly] = pt(v, -34), [tx, ty] = pt(v, 26), c2 = clock(t.t);
+    const anc = c > .25 ? 'end' : c < -.25 ? 'start' : 'middle';
+    h += `<circle class="mk ${v <= m ? 'past' : ''}" cx="${x}" cy="${y}" r="6"/>`;
+    h += `<text class="tm" x="${tx}" y="${ty - 4}" text-anchor="${c > .25 ? 'start' : c < -.25 ? 'end' : 'middle'}">${esc(c2.hm)}</text>`;
+    h += `<text class="lbl" x="${lx}" y="${ly + 5}" text-anchor="${anc}">${esc(pick(t).split(/[,·]/)[0].trim())}</text>`;
+  });
+  const [sx, sy] = pt(now_);
+  h += `<circle class="sun" cx="${sx}" cy="${sy}" r="${m > A && m < B ? 11 : 6}" opacity="${m > A && m < B ? 1 : .4}"/>`;
+  h += `<text class="tm" x="${cx}" y="${cy + 26}" text-anchor="middle">${esc(now.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }))}</text>`;
+  svg.innerHTML = h;
+}
+
+function tick(now) {
+  const st = openState(now), T = S.timings, nxT = T[st.nx];
+  $('#status .dot')?.classList.toggle('off', !st.open);
+  $('#status span').textContent = (st.open ? (ml() ? 'നട തുറന്നിരിക്കുന്നു' : 'The nada is open') : (ml() ? 'നട അടച്ചിരിക്കുന്നു' : 'The nada is closed'))
+    + (nxT ? ` · ${ml() ? 'അടുത്തത്' : 'next'} ${pick(nxT).split(/[,·]/)[0].trim()} ${clock(nxT.t).hm}`
+      : ` · ${ml() ? 'നാളെ രാവിലെ' : 'opens tomorrow at'} ${clock(T[0].t).hm}${ml() ? 'ന് തുറക്കും' : ' am'}`);
+  $('#times').innerHTML = T.map((t, i) => { const c = clock(t.t); return `<li class="${i === st.nx ? 'next' : toMin(t.t) <= st.m ? 'past' : ''}"><time>${c.hm}<small>${c.ap}</small></time><span>${esc(pick(t))}</span></li>`; }).join('');
+  renderArc(now);
+}
+
+function render() {
+  const now = new Date();
+  document.documentElement.lang = L;
+  document.body.classList.toggle('ml', ml());
+  $$('[data-t]').forEach(e => e.textContent = pick(get(e.dataset.t)));
+  $$('[data-i]').forEach(e => e.textContent = e.dataset.i.split('|')[ml() ? 1 : 0]);
+  $$('[data-draft]').forEach(e => e.hidden = !S[e.dataset.draft]);
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
+
+  splitWords($('.h-name'), pick(S.name), 'w');
+  const ab = pick(S.about) || [];
+  splitWords($('#aboutBig'), ab[0] || '', 'wd');
+  $('#about2').textContent = ab.slice(1).join(' ');
+  $('#facts').innerHTML = S.facts.map(f => `<div><dt>${esc(pick(f.k))}</dt><dd>${esc(pick(f.v))}</dd></div>`).join('');
+
+  tick(now);
+  
+  const ev = {}; S.festivals.forEach(f => ev[f.d] = f);
+  $('#week').innerHTML = [...Array(7)].map((_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), f = ev[iso(d)] || S.weekly.find(w => w.dow === d.getDay());
+    return `<li class="${i ? '' : 'today'} ${f ? 'has' : ''}"><span class="wd">${esc(d.toLocaleDateString(loc(), { weekday: 'short' }))}</span><span class="dn">${d.getDate()}</span><span class="ev">${f ? esc(pick(f)) : ''}</span></li>`;
+  }).join('');
+
+  $('#track').innerHTML = S.offerings.map((o, i) => `<article class="card"><span class="no">${String(i + 1).padStart(2, '0')}</span><h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p><div class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></div></article>`).join('');
+
+  const F = [...S.festivals].sort((a, b) => a.d.localeCompare(b.d)), today = iso(now);
+  const big = F.find(f => f.major && f.d >= today) || F.find(f => f.d >= today) || F[F.length - 1];
+  if (big) {
+    $('#bigName').textContent = pick(big);
+    $('#bigNote').textContent = `${pd(big.d).toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${pick(big.n)}`;
+    const days = Math.max(0, Math.ceil((pd(big.d) - now) / 864e5));
+    $('#count').innerHTML = `<div><b>${days}</b><span>${ml() ? 'ദിവസങ്ങൾ' : 'days'}</span></div><div><b>${Math.floor(days / 7)}</b><span>${ml() ? 'ആഴ്ചകൾ' : 'weeks'}</span></div>`;
+  }
+  $('#year').innerHTML = F.map(f => `<li class="${f.major ? 'major' : ''} ${f.d < today ? 'past' : ''}"><span class="d">${pd(f.d).getDate()}<small>${esc(pd(f.d).toLocaleDateString(loc(), { month: 'long', year: 'numeric' }))}</small></span><b>${esc(pick(f))}</b><span>${esc(pick(f.n))}</span></li>`).join('');
+
+  const N = S.notice;
+  if (N.goal) {
+    const pc = Math.min(100, Math.round(N.raised / N.goal * 100));
+    $('#meter').innerHTML = `<div class="bar"><div class="fill" data-w="${pc}"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>`;
+    requestAnimationFrame(() => meterIO.observe($('#meter')));
+  } else $('#meter').innerHTML = '';
+  const B = S.bank, cp = ml() ? 'പകർത്തുക' : 'Copy';
+  $('#acct').innerHTML = [[ml() ? 'അക്കൗണ്ട്' : 'Account', B.name], [ml() ? 'നമ്പർ' : 'Number', B.no, 1], ['IFSC', B.ifsc, 1], [ml() ? 'ശാഖ' : 'Branch', B.branch]]
+    .map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}${r[2] ? `<button class="copy" data-c="${esc(r[1])}">${cp}</button>` : ''}</dd>`).join('');
+  $('#upiId').innerHTML = `UPI · ${esc(S.upi)} <button class="copy" data-c="${esc(S.upi)}">${cp}</button>`;
+  $('#upiBtn').href = `upi://pay?pa=${encodeURIComponent(S.upi)}&pn=${encodeURIComponent(B.name)}&cu=INR`;
+
+  $('#news').innerHTML = S.updates.map(u => `<li><time>${esc(pd(u.d).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }))}</time><span>${esc(pick(u))}</span></li>`).join('');
+  $('#people').innerHTML = S.contacts.map(p => `<div class="person"><span>${esc(pick(p))}</span><a href="tel:+91${esc(String(p.ph).replace(/\s/g, ''))}">${esc(p.ph)}</a></div>`).join('');
+  $('#mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${S.geo.lat},${S.geo.lng}`;
+  $('#reg').textContent = S.reg;
+}
+
+const meterIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { const f = e.target.querySelector('.fill'); if (f) f.style.width = f.dataset.w + '%'; }
+}), { threshold: .4 });
+
+/* ---------- events ---------- */
+$$('.lang button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.l === L) return;
+  L = b.dataset.l;
+  try { localStorage.setItem('kk-lang', L); } catch (e) {}
+  render(); bindReveal(); heroIn(true);
+  if (ST) ST.refresh();
+}));
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const old = b.textContent;
+  navigator.clipboard?.writeText(b.dataset.c).then(() => { b.textContent = '✓'; setTimeout(() => b.textContent = old, 1500); }).catch(() => {});
+});
+const nav = $('#nav');
+$('#menuBtn').addEventListener('click', () => { const o = nav.classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); lenis?.[o ? 'stop' : 'start'](); });
+$$('#links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); lenis?.start(); }));
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+/* banner */
+const banner = $('#banner');
+let seenNotice = false;
+try { seenNotice = localStorage.getItem('kk-notice') === S.notice.id; } catch (e) {}
+function showBanner() {
+  if (!S.notice.on || seenNotice) return;
+  banner.hidden = false;
+  requestAnimationFrame(() => { banner.classList.add('show'); document.body.classList.add('has-banner'); document.documentElement.style.setProperty('--bh', banner.offsetHeight + 'px'); });
+}
+$('#bannerX').addEventListener('click', () => {
+  banner.classList.remove('show'); document.body.classList.remove('has-banner');
+  try { localStorage.setItem('kk-notice', S.notice.id); } catch (e) {}
+});
+banner.querySelector('a').addEventListener('click', () => $('#bannerX').click());
+
+/* ---------- motion ---------- */
+let lenis = null;
+function smooth() {
+  if (still || !window.Lenis) return;
+  lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  if (G && ST) { lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
+  else { const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return;
+    e.preventDefault(); lenis.scrollTo(t, { offset: -70, duration: 1.6 });
+  }));
+}
+
+let heroDone = false;
+function heroIn(quick) {
+  if (!G || still) return;
+  if (!quick) { if (heroDone) return; heroDone = true; }
+  G.fromTo('.h-name .w>span', { yPercent: 110 }, { yPercent: 0, duration: quick ? .7 : 1.4, ease: 'expo.out', stagger: .08 });
+  if (!quick) {
+    G.from('.om,.place,.status', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
+    G.from('.arch-in', { clipPath: 'inset(100% 0 0 0 round 999px 999px 14px 14px)', duration: 1.8, ease: 'expo.inOut' });
+    G.from('.arch img', { scale: 1.6, duration: 2.4, ease: 'expo.out' });
+    G.from('.lamps i', { opacity: 0, y: 20, duration: 1, stagger: .15, delay: .8 });
+  }
+}
+
+let revealTween = null;
+function bindReveal() {
+  if (!G || !ST || still) return;
+  revealTween?.scrollTrigger?.kill(); revealTween?.kill();
+  revealTween = G.to('#aboutBig .wd', { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: '#aboutBig', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+}
+
+function scrollScenes() {
+  if (!G || !ST || still) { $$('.reveal .wd').forEach(w => w.style.opacity = 1); return; }
+  bindReveal();
+  // hero drifts back as you leave
+  G.to('.arch', { yPercent: 12, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.hero-txt', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // linga opens like an eye
+  G.fromTo('.iris', { clipPath: 'circle(8% at 50% 50%)' }, { clipPath: 'circle(70% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'center 50%', scrub: true } });
+  G.fromTo('.iris img', { scale: 1.6 }, { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'bottom 30%', scrub: true } });
+  // headings rise
+  $$('section h2').forEach(h => G.from(h, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  ['.facts', '.week', '.year', '.news-list', '.people'].forEach(s => {
+    G.from(`${s} > *`, { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: s, start: 'top 85%' } });
+  });
+  // arc draws itself
+  const tr = $('#arc .done');
+  if (tr) { const len = tr.getTotalLength(); G.fromTo(tr, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '#arc', start: 'top 75%' } }); }
+  G.from('#arc .mk,#arc .sun', { scale: 0, transformOrigin: 'center', duration: .6, stagger: .08, ease: 'back.out(2)', scrollTrigger: { trigger: '#arc', start: 'top 75%' } });
+  // offerings: pinned sideways walk on wide screens
+  const mm = G.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const sec = $('.vazhi'), track = $('#track');
+    sec.classList.add('js-pin');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    G.to('.card', { rotate: (i) => (i % 2 ? 1.2 : -1.2), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true } });
+    return () => { sec.classList.remove('js-pin'); tw.kill(); G.set(track, { x: 0 }); };
+  });
+  // night of lamps
+  ST.create({ trigger: '.night', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: s => lampP = s.progress });
+  G.from('.night-in > *', { y: 40, opacity: 0, duration: 1.2, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.night', start: 'top 55%' } });
+  G.from('.give', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.give', start: 'top 85%' } });
+}
+
+/* fog density per section */
+const fogMap = { hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
+const fogIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && window.Fog) window.Fog.set(fogMap[e.target.classList[0]] ?? .6);
+}), { rootMargin: '-45% 0px -45% 0px' });
+$$('main > section').forEach(s => fogIO.observe(s));
+
+/* night of lamps canvas */
+let lampP = still ? 1 : 0;
+(() => {
+  const cv = $('#lampsCv'), x = cv.getContext('2d');
+  let W, H, lamps = [], run = false;
+  const size = () => {
+    const r = Math.min(2, devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+    lamps = []; const rows = 9;
+    for (let j = 0; j < rows; j++) {
+      const y = H * (.12 + .78 * j / (rows - 1)), gap = W < 700 ? 26 : 34, n = Math.floor(W / gap), off = j % 2 ? gap / 2 : 0;
+      for (let i = 0; i < n; i++) {
+        const lx = off + i * gap + gap / 2, dx = (lx - W / 2) / W, dy = (y - H / 2) / H;
+        lamps.push({ x: lx, y, k: Math.hypot(dx * 1.4, dy) + Math.random() * .08, ph: Math.random() * 6.28 });
+      }
+    }
+    lamps.sort((a, b) => a.k - b.k);
+  };
+  const draw = t => {
+    x.clearRect(0, 0, W, H);
+    const lit = lamps.length * Math.min(1, lampP * 1.25);
+    for (let i = 0; i < lamps.length; i++) {
+      const l = lamps[i], on = i < lit, f = on ? .75 + .25 * Math.sin(t / 260 + l.ph) * Math.sin(t / 410 + l.ph * 2) : 0;
+      x.fillStyle = '#3a2a1a'; x.fillRect(l.x - 4, l.y + 3, 8, 2);
+      if (!on) continue;
+      const g = x.createRadialGradient(l.x, l.y, 0, l.x, l.y, 16);
+      g.addColorStop(0, `rgba(255,190,110,${.35 * f})`); g.addColorStop(1, 'rgba(255,160,80,0)');
+      x.fillStyle = g; x.fillRect(l.x - 16, l.y - 16, 32, 32);
+      x.fillStyle = `rgba(255,230,180,${.9 * f})`;
+      x.beginPath(); x.ellipse(l.x, l.y - 1, 1.6, 3.6 * f + 1, 0, 0, 6.28); x.fill();
+    }
+    if (run && !still) requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(es => { run = es[0].isIntersecting; if (run) requestAnimationFrame(draw); }).observe(cv);
+  if (still) setTimeout(() => requestAnimationFrame(draw), 100);
+})();
+
+/* ---------- the nada opens ---------- */
+function intro() {
+  const nada = $('#nada');
+  let seen = false;
+  try { seen = sessionStorage.getItem('kk-nada') === '1'; } catch (e) {}
+  const finish = () => {
+    if (nada.classList.contains('gone')) return;
+    nada.classList.add('gone');
+    document.body.classList.remove('is-intro');
+    try { sessionStorage.setItem('kk-nada', '1'); } catch (e) {}
+    smooth(); scrollScenes(); heroIn(false);
+    setTimeout(showBanner, 1600);
+  };
+  if (seen || still) { finish(); return; }
+  const o = { duration: 900, fill: 'forwards', easing: 'ease-out' };
+  $('.seam').animate([{ opacity: 0 }, { opacity: 1 }], { ...o, delay: 250 });
+  $('.nada-om').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { ...o, delay: 500, duration: 1200 });
+  const swing = { duration: 2200, delay: 1700, fill: 'forwards', easing: 'cubic-bezier(.6,0,.15,1)' };
+  $('.door.l').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], swing);
+  $('.door.r').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(104deg)' }], swing);
+  $('.seam').animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(60)' }], { duration: 1400, delay: 1800, fill: 'forwards' });
+  $('.nada-om').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 1700, fill: 'forwards' });
+  nada.animate([{ background: '#050607' }, { background: 'rgba(5,6,7,0)' }], { duration: 1600, delay: 2300, fill: 'forwards' });
+  setTimeout(() => { document.body.classList.remove('is-intro'); heroIn(false); }, 2600);
+  const t = setTimeout(finish, 3900);
+  $('#skip').addEventListener('click', () => { clearTimeout(t); finish(); });
+}
+
+render();
+intro();
+setInterval(() => tick(new Date()), 60000);
+}

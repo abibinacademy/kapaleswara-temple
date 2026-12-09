@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapaleswara · Committee desk</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--p:#121820;--p2:#18202a;--ink:#ece8df;--mute:#8592a0;--line:#ffffff17;--kum:#c8323c;--ok:#6fbf8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope","Manjari",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px max(4vw,16px);background:#0b0f14ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header b{font-size:17px;margin-inline-end:auto}
+main{max-width:1000px;margin:0 auto;padding:24px max(4vw,16px) 80px;display:grid;gap:22px}
+section{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:22px}
+h2{margin:0 0 4px;font-size:19px;font-weight:600}
+.hint{color:var(--mute);margin:0 0 16px;font-size:14px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input,textarea,select{font:16px "Manrope","Manjari",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #d6a75c;border-color:transparent}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row{display:grid;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.row.t{grid-template-columns:110px 1fr 1fr 44px}
+.row.o{grid-template-columns:1fr 1fr 110px 44px}
+.row.f{grid-template-columns:160px 1fr 1fr 90px 44px}
+.row.u{grid-template-columns:160px 1fr 1fr 44px}
+@media(max-width:720px){.g2,.row.t,.row.o,.row.f,.row.u{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);padding:10px 16px;min-height:44px}
+button.pri{background:var(--ink);color:var(--bg);border:0;font-weight:600}
+button.x{padding:0;width:44px;color:var(--mute)}
+.add{margin-top:12px}
+.switch{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;margin-bottom:14px}
+.switch input{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ok);color:#06140b;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate form{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:30px;width:min(360px,100%);display:grid;gap:14px}
+.note{font-size:13px;color:var(--mute)}
+a{color:inherit}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <form id="gateF">
+    <b style="font-size:19px">Committee desk</b>
+    <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label>
+    <button class="pri">Open</button>
+    <p class="note">Demo PIN is 1008. The live site will use a proper login.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header>
+  <b>Committee desk</b>
+  <a href="index.html" target="_blank">View site ↗</a>
+  <button id="copy">Copy JSON</button>
+  <button id="reset">Reset</button>
+  <button class="pri" id="save">Save</button>
+</header>
+<main>
+  <section>
+    <h2>Notice and popup</h2>
+    <p class="hint">Shows as the red banner at the top, and in the contribution section. Change the ID to show a new notice to people who closed the old one.</p>
+    <label class="switch"><input type="checkbox" id="n_on"> Show the banner</label>
+    <div class="g2">
+      <label>Notice ID<input id="n_id"></label>
+      <label>Raised so far (₹) · Goal (₹)<span class="g2"><input id="n_raised" type="number" min="0"><input id="n_goal" type="number" min="0"></span></label>
+      <label>Title · മലയാളം<input id="n_tml"></label>
+      <label>Title · English<input id="n_ten"></label>
+      <label>Text · മലയാളം<textarea id="n_bml"></textarea></label>
+      <label>Text · English<textarea id="n_ben"></textarea></label>
+    </div>
+  </section>
+  <section><h2>Daily timings</h2><p class="hint">24-hour time, e.g. 18:30. The first three rows are morning; the next three are evening.</p><div id="L_t"></div><button class="add" data-add="t">+ Add row</button></section>
+  <section><h2>Offerings</h2><p class="hint">Vazhipadu shown as cards.</p><div id="L_o"></div><button class="add" data-add="o">+ Add offering</button></section>
+  <section><h2>Festivals and special days</h2><p class="hint">Mark one as "Major" to give it the countdown.</p><div id="L_f"></div><button class="add" data-add="f">+ Add day</button></section>
+  <section><h2>Updates</h2><p class="hint">Short news lines from the committee. Newest first.</p><div id="L_u"></div><button class="add" data-add="u">+ Add update</button></section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="content.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+let D;
+try { D = JSON.parse(localStorage.getItem('kk-content') || 'null'); } catch (e) {}
+if (!D || !D.name) D = clone(window.SITE_DEFAULT);
+
+$('#gateF').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#pin').value === '1008') { $('#gate').remove(); $('#app').hidden = false; load(); }
+  else { $('#pin').value = ''; $('#pin').placeholder = 'Try again'; }
+});
+
+const cols = {
+  t: [['t', 'Time (24h)'], ['ml', 'മലയാളം'], ['en', 'English']],
+  o: [['ml', 'മലയാളം'], ['en', 'English'], ['p', '₹', 'number']],
+  f: [['d', 'Date', 'date'], ['ml', 'മലയാളം'], ['en', 'English'], ['major', 'Major', 'checkbox']],
+  u: [['d', 'Date', 'date'], ['ml', 'മലയാളം'], ['en', 'English']]
+};
+const lists = { t: 'timings', o: 'offerings', f: 'festivals', u: 'updates' };
+
+function rows(k) {
+  $('#L_' + k).innerHTML = D[lists[k]].map((r, i) => `<div class="row ${k}">${cols[k].map(([f, lab, ty]) => ty === 'checkbox'
+    ? `<label>${lab}<input type="checkbox" data-k="${k}" data-i="${i}" data-f="${f}" ${r[f] ? 'checked' : ''}></label>`
+    : `<label>${lab}<input type="${ty || 'text'}" data-k="${k}" data-i="${i}" data-f="${f}" value="${esc(r[f])}"></label>`).join('')}<button class="x" data-del="${k}" data-i="${i}" aria-label="Remove">✕</button></div>`).join('');
+}
+function load() {
+  const N = D.notice;
+  $('#n_on').checked = !!N.on; $('#n_id').value = N.id; $('#n_raised').value = N.raised || 0; $('#n_goal').value = N.goal || 0;
+  $('#n_tml').value = N.title.ml; $('#n_ten').value = N.title.en; $('#n_bml').value = N.body.ml; $('#n_ben').value = N.body.en;
+  Object.keys(cols).forEach(rows);
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.k) {
+    const r = D[lists[t.dataset.k]][+t.dataset.i];
+    r[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? +t.value : t.value;
+    return;
+  }
+  const N = D.notice;
+  ({ n_on: () => N.on = t.checked, n_id: () => N.id = t.value, n_raised: () => N.raised = +t.value, n_goal: () => N.goal = +t.value,
+     n_tml: () => N.title.ml = t.value, n_ten: () => N.title.en = t.value, n_bml: () => N.body.ml = t.value, n_ben: () => N.body.en = t.value }[t.id] || (() => {}))();
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'), d = e.target.closest('[data-del]');
+  if (a) { const k = a.dataset.add, blank = { t: { t: '', ml: '', en: '' }, o: { ml: '', en: '', p: 0, d: { ml: '', en: '' } }, f: { d: '', ml: '', en: '', n: { ml: '', en: '' } }, u: { d: new Date().toLocaleDateString('en-CA'), ml: '', en: '' } }[k]; k === 'u' ? D[lists[k]].unshift(blank) : D[lists[k]].push(blank); rows(k); }
+  if (d) { D[lists[d.dataset.del]].splice(+d.dataset.i, 1); rows(d.dataset.del); }
+});
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800); };
+$('#save').onclick = () => { try { localStorage.setItem('kk-content', JSON.stringify(D)); toast('Saved. Open the site to see it.'); } catch (e) { toast('Could not save in this browser'); } };
+$('#reset').onclick = () => { D = clone(window.SITE_DEFAULT); try { localStorage.removeItem('kk-content'); } catch (e) {} load(); toast('Back to the original content'); };
+$('#copy').onclick = () => navigator.clipboard?.writeText(JSON.stringify(D, null, 2)).then(() => toast('JSON copied')).catch(() => toast('Copy blocked'));
+}
+</script>
+</body>
+</html>

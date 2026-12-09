@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapaleswara Kshetram</title>
+<meta name="description" content="Sree Kapaleswara Kshetram, Azhchavattam, Mankavu, Kozhikode. Darshan timings, vazhipadu, festivals and notices.">
+<meta name="theme-color" content="#0d1116">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="ml is-intro">
+
+<!-- Nada: the doors open on arrival -->
+<div class="nada" id="nada" aria-hidden="true">
+  <div class="door l"><i class="studs"></i></div>
+  <div class="door r"><i class="studs"></i></div>
+  <div class="seam"></div>
+  <div class="nada-om" data-t="invocation"></div>
+  <button class="skip" id="skip" data-i="Enter|പ്രവേശിക്കുക"></button>
+</div>
+
+<canvas id="fog" class="fog" aria-hidden="true"></canvas>
+
+<div class="banner" id="banner" hidden>
+  <span><b data-t="notice.tag"></b><span class="sep">·</span><span data-t="notice.title"></span></span>
+  <a href="#seva" data-i="Read and help →|വായിക്കാം, സഹായിക്കാം →"></a>
+  <button id="bannerX" aria-label="Close">×</button>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><svg class="tri" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 6h36M2 12h36M2 18h36"/><circle cx="20" cy="12" r="3.2"/></svg><span data-t="name"></span></a>
+  <nav class="links" id="links">
+    <a href="#sthalam" data-i="The temple|ക്ഷേത്രം"></a>
+    <a href="#darshan" data-i="Darshan|ദർശനം"></a>
+    <a href="#vazhipadu" data-i="Offerings|വഴിപാട്"></a>
+    <a href="#utsavam" data-i="Festivals|ഉത്സവം"></a>
+    <a href="#seva" data-i="Contribute|സംഭാവന"></a>
+    <a href="#visit" data-i="Visit|എത്തിച്ചേരാൻ"></a>
+  </nav>
+  <button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="links" data-i="Menu|മെനു"></button>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ml">മല</button><button data-l="en">EN</button></div>
+</header>
+
+<main id="top">
+
+<!-- 1. Darshan hero -->
+<section class="hero">
+  <div class="hero-txt">
+    <p class="om" data-t="invocation"></p>
+    <h1><span class="h-name" data-t="name"></span></h1>
+    <p class="place" data-t="place"></p>
+    <p class="status" id="status"><i class="dot"></i><span></span></p>
+  </div>
+  <figure class="arch">
+    <div class="arch-in"><img src="assets/img/darshan.webp" alt="" id="darshanImg"></div>
+    <div class="glow"></div>
+    <figcaption data-t="deity"></figcaption>
+  </figure>
+  <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <a class="down" href="#sthalam" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- 2. Sthalam -->
+<section class="sthalam" id="sthalam">
+  <div class="wrap">
+    <p class="eyebrow" data-i="The temple|ക്ഷേത്രം"></p>
+    <p class="reveal" id="aboutBig"></p>
+    <div class="sthalam-grid">
+      <figure class="iris"><img src="assets/img/linga.webp" alt=""></figure>
+      <div>
+        <p class="about2" id="about2"></p>
+        <dl class="facts" id="facts"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Darshan timings -->
+<section class="darshan" id="darshan">
+  <div class="wrap">
+    <p class="eyebrow" data-i="Darshan|ദർശനം"></p>
+    <h2 data-i="A day at the sreekovil|ശ്രീകോവിലിലെ ഒരു ദിവസം"></h2>
+    <div class="arc-wrap"><svg id="arc" viewBox="0 0 1000 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+    <div class="day-grid">
+      <ol class="times" id="times"></ol>
+      <div>
+        <h3 data-i="This week|ഈ ആഴ്ച"></h3>
+        <ol class="week" id="week"></ol>
+      </div>
+    </div>
+    <p class="draft" data-draft="timingsDraft" data-i="Timings are a sample until the committee confirms.|സമയക്രമം മാതൃക — കമ്മിറ്റി സ്ഥിരീകരിക്കണം."></p>
+  </div>
+</section>
+
+<!-- 4. Vazhipadu (horizontal) -->
+<section class="vazhi" id="vazhipadu">
+  <div class="vazhi-head wrap">
+    <p class="eyebrow" data-i="Vazhipadu|വഴിപാട്"></p>
+    <h2 data-i="Offerings to the Lord|ഭഗവാന് വഴിപാടുകൾ"></h2>
+    <p class="lede" data-i="Book at the counter, or call the office a day ahead and your prasadam will be kept ready.|കൗണ്ടറിൽ ബുക്ക് ചെയ്യാം. തലേന്ന് ഓഫീസിൽ വിളിച്ചാൽ പ്രസാദം തയ്യാറാക്കി വെക്കും."></p>
+  </div>
+  <div class="track-outer"><div class="track" id="track"></div></div>
+  <p class="draft wrap" data-draft="offeringsDraft" data-i="Offerings and rates are a sample.|വഴിപാടുകളും നിരക്കും മാതൃക."></p>
+</section>
+
+<!-- 5. Utsavam: Shivaratri night of lamps -->
+<section class="utsavam" id="utsavam">
+  <div class="night">
+    <canvas id="lampsCv" aria-hidden="true"></canvas>
+    <div class="night-in">
+      <p class="eyebrow" data-i="The great night|മഹാരാത്രി"></p>
+      <h2 id="bigName"></h2>
+      <p class="bigNote" id="bigNote"></p>
+      <div class="count" id="count"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 data-i="Through the year|വർഷം മുഴുവൻ"></h3>
+    <ol class="year" id="year"></ol>
+    <p class="draft" data-draft="festivalsDraft" data-i="Dates are a sample until the panchangam is checked.|തീയതികൾ മാതൃക — പഞ്ചാംഗം നോക്കി ഉറപ്പിക്കണം."></p>
+  </div>
+</section>
+
+<!-- 6. Seva: notice + giving -->
+<section class="seva" id="seva">
+  <div class="wrap seva-grid">
+    <div>
+      <p class="eyebrow tag" data-t="notice.tag"></p>
+      <h2 data-t="notice.title"></h2>
+      <p class="lede" data-t="notice.body"></p>
+      <div class="meter" id="meter"></div>
+    </div>
+    <div class="give">
+      <div class="qr"><img src="assets/img/upi-qr.svg" alt="UPI QR code"><span id="upiId"></span></div>
+      <a class="btn" id="upiBtn" href="#" data-i="Pay with a UPI app|UPI ആപ്പ് വഴി നൽകാം"></a>
+      <dl class="acct" id="acct"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Updates -->
+<section class="news">
+  <div class="wrap">
+    <p class="eyebrow" data-i="From the committee|ഭരണസമിതിയിൽ നിന്ന്"></p>
+    <ol class="news-list" id="news"></ol>
+  </div>
+</section>
+
+<!-- 8. Visit -->
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow" data-i="Visit|എത്തിച്ചേരാൻ"></p>
+      <h2 data-t="place"></h2>
+      <p class="lede" data-i="On Mooriyadu Road near Mankavu, Kozhikode. Please dress in traditional wear; men remove shirts before entering the nalambalam.|മാങ്കാവിനടുത്ത് മൂരിയാട് റോഡിൽ. പരമ്പരാഗത വസ്ത്രധാരണം പാലിക്കുക; പുരുഷന്മാർ ഷർട്ട് ഊരി നാലമ്പലത്തിൽ പ്രവേശിക്കുക."></p>
+      <a class="btn ghost" id="mapBtn" href="#" data-i="Open in Google Maps|ഗൂഗിൾ മാപ്പിൽ തുറക്കുക"></a>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="tri big" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 6h36M2 12h36M2 18h36"/><circle cx="20" cy="12" r="3.2"/></svg>
+    <p><b data-t="name"></b><br><span data-t="place"></span><br><span id="reg"></span></p>
+    <p class="small"><span data-i="Managed by the Kshetra Bharanasamithi|ക്ഷേത്ര ഭരണസമിതി"></span> · <a href="admin.html" data-i="Committee login|ഭരണസമിതി ലോഗിൻ"></a></p>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/fog.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
