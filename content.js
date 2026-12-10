@@ -6,6 +6,36 @@ window.SITE_DEFAULT = {
   invocation: { ml: "ഓം നമഃ ശിവായ", en: "Om Namah Shivaya" },
   place: { ml: "ആഴ്ചവട്ടം, പി.ഒ. മാങ്കാവ്, കോഴിക്കോട് – 673007", en: "Azhchavattam, P.O. Mankavu, Kozhikode – 673007" },
   reg: "Reg. No. S. 79/06",
+
+  hero: {
+    line: { ml: "അഹന്തയുടെ കപാലം കൈയിലേന്തിയവൻ", en: "He who carries the skull of pride" },
+    sub: { ml: "കൈലാസനാഥൻ. കപാലധാരി. അഹന്താനാശകൻ.", en: "Lord of Kailasa. Bearer of the kapala. Ender of pride." }
+  },
+
+  tale: [
+    { h: { ml: "അഞ്ചാം ശിരസ്സ്", en: "The fifth head" },
+      p: { ml: "ആദിയിൽ സ്രഷ്ടാവായ ബ്രഹ്മാവിന് അഞ്ച് ശിരസ്സുകൾ ഉണ്ടായിരുന്നു. അഞ്ചാമത്തേതിൽ അഹങ്കാരം വളർന്നു. താനാണ് എല്ലാറ്റിനും മേലെ, ശിവനും മേലെ എന്ന് അത് പ്രഖ്യാപിച്ചു.",
+           en: "In the beginning Brahma the creator had five heads. In the fifth, pride grew. It declared that it stood above all things, above even Shiva." } },
+    { h: { ml: "ഭൈരവൻ", en: "Bhairava" },
+      p: { ml: "ശിവന്റെ മൗനത്തിൽ നിന്ന് ഉഗ്രരൂപിയായ ഭൈരവൻ ഉയർന്നു. ഒരു നഖം കൊണ്ട് ആ അഹങ്കാരശിരസ്സ് നുള്ളിയെടുത്തു. സൃഷ്ടി നിശ്ശബ്ദമായി.",
+           en: "Out of Shiva's silence rose Bhairava, fierce and wordless. With the nail of one finger he took the proud head away. All of creation fell still." } },
+    { h: { ml: "വീഴാത്ത കപാലം", en: "The skull that would not fall" },
+      p: { ml: "എന്നാൽ ആ കപാലം ഇടതുകൈപ്പത്തിയിൽ ഒട്ടിപ്പിടിച്ചു. ബ്രഹ്മഹത്യയുടെ ഭാരം ഭഗവാനും ചുമക്കണം. ബ്രഹ്മകപാലം ഭിക്ഷാപാത്രമാക്കി, ഭിക്ഷാടനനായി, ദുഃഖിതനായി, അദ്ദേഹം ലോകമെങ്ങും അലഞ്ഞു.",
+           en: "But the skull clung to his left palm. Even the Lord must carry what he takes. As Bhikshatana the beggar, Brahma's skull for his alms bowl, he wandered the world in silence and in sorrow." } },
+    { h: { ml: "കപാലമോചനം", en: "Kapalamochana" },
+      p: { ml: "ഒടുവിൽ കാശിയിൽ, ഗംഗാതീരത്ത്, കപാലം കൈയിൽ നിന്ന് വീണു. ആ തീർത്ഥം ഇന്നും കപാലമോചനം. അത് ചുമന്ന ഭഗവാനെ നാം കാപാലേശ്വരനായി വണങ്ങുന്നു: നമ്മുടെ അഹന്ത ഏറ്റുവാങ്ങുന്നവൻ.",
+           en: "At last, at Kashi on the Ganga, the skull fell from his hand. That tirtha is still called Kapalamochana. The Lord who bore it is worshipped as Kapaleswara: the one who takes our pride and carries it for us." } }
+  ],
+  taleNote: { ml: "ശിവ, കൂർമ്മ, സ്കന്ദ പുരാണങ്ങളെ ആധാരമാക്കി. ബ്രഹ്മാവിന്റെ വീഴ്ചയുടെ കാരണം പാഠഭേദങ്ങളിൽ മാറുന്നു.", en: "Told after the Shiva, Kurma and Skanda Puranas. The reason for Brahma's fall differs from one telling to another." },
+
+  gallery: [
+    { img: "assets/img/k-sreekovil.webp", cap: { ml: "സന്ധ്യയിലെ ശ്രീകോവിൽ", en: "The sreekovil at dusk" }, w: "wide" },
+    { img: "assets/img/k-deepam.webp", cap: { ml: "ദീപസ്തംഭം", en: "The deepastambham" }, w: "tall" },
+    { img: "assets/img/k-kulam.webp", cap: { ml: "പുലരിയിലെ ക്ഷേത്രക്കുളം", en: "The temple pond at dawn" }, w: "tall" },
+    { img: "assets/img/k-vilakku.webp", cap: { ml: "വിളക്കുമാടം", en: "The vilakkumadam" }, w: "wide" },
+    { img: "assets/img/courtyard.webp", cap: { ml: "ശിവരാത്രി രാവ്", en: "Shivaratri night" }, w: "wide" }
+  ],
+  galleryDraft: true,
   geo: { lat: 11.237134, lng: 75.80091 },
 
   notice: {
@@ -33,16 +63,17 @@ window.SITE_DEFAULT = {
     { k: { ml: "പ്രതിഷ്ഠ", en: "Deity" }, v: { ml: "ശിവലിംഗം · കാപാലേശ്വരൻ", en: "Shivalinga · Kapaleswara" } },
     { k: { ml: "ശ്രീകോവിൽ", en: "Sreekovil" }, v: { ml: "ചതുരം", en: "Square (chathura)" } },
     { k: { ml: "ഉപദേവത", en: "Upadevata" }, v: { ml: "ഗണപതി", en: "Ganapathy" } },
-    { k: { ml: "പ്രധാന ദിവസം", en: "Sacred day" }, v: { ml: "തിങ്കൾ, പ്രദോഷം", en: "Monday, Pradosham" } }
+    { k: { ml: "പ്രധാന ദിവസം", en: "Sacred day" }, v: { ml: "തിങ്കൾ, പ്രദോഷം", en: "Monday, Pradosham" } },
+    { k: { ml: "അപൂർവത", en: "Rare" }, v: { ml: "കപാലീശ്വര സങ്കൽപ്പം കേരളത്തിൽ വിരളം", en: "Few Kerala shrines worship Shiva as Kapaleeswara" } }
   ],
 
   timings: [
-    { t: "5:00", ml: "നട തുറക്കൽ, നിർമ്മാല്യ ദർശനം", en: "Nada opens · Nirmalya darshan" },
-    { t: "6:00", ml: "ഉഷഃപൂജ", en: "Usha pooja" },
-    { t: "10:30", ml: "ഉച്ചപൂജ, നട അടയ്ക്കൽ", en: "Ucha pooja · Nada closes" },
-    { t: "17:00", ml: "നട തുറക്കൽ", en: "Nada opens" },
-    { t: "18:30", ml: "ദീപാരാധന", en: "Deeparadhana" },
-    { t: "19:45", ml: "അത്താഴപൂജ, നട അടയ്ക്കൽ", en: "Athazha pooja · Nada closes" }
+    { t: "5:00", ml: "നട തുറക്കൽ, നിർമ്മാല്യ ദർശനം", en: "Nada opens · Nirmalya darshan", n: { ml: "നിർമ്മാല്യം: ഇന്നലത്തെ പൂക്കളോടെ ഭഗവാന്റെ ആദ്യദർശനം", en: "Nirmalyam: first sight of the Lord, still in last night’s flowers" } },
+    { t: "6:00", ml: "ഉഷഃപൂജ", en: "Usha pooja", n: { ml: "അഭിഷേകം, ആദ്യനിവേദ്യം, പുലർകാലപൂജ", en: "Abhishekam, the first offering, the dawn pooja" } },
+    { t: "10:30", ml: "ഉച്ചപൂജ, നട അടയ്ക്കൽ", en: "Ucha pooja · Nada closes", n: { ml: "ഉച്ചയ്ക്ക് നിവേദ്യം. പിന്നെ നട അടയ്ക്കും", en: "Noon offering, then the doors close for the afternoon" } },
+    { t: "17:00", ml: "നട തുറക്കൽ", en: "Nada opens", n: { ml: "സന്ധ്യയ്ക്ക് മുമ്പ് നട വീണ്ടും തുറക്കുന്നു", en: "The doors open again before dusk" } },
+    { t: "18:30", ml: "ദീപാരാധന", en: "Deeparadhana", n: { ml: "സന്ധ്യാദീപം. ശ്രീകോവിൽ വിളക്കുകളിൽ തെളിയുന്നു", en: "Dusk lamps. The sreekovil lit flame by flame" } },
+    { t: "19:45", ml: "അത്താഴപൂജ, നട അടയ്ക്കൽ", en: "Athazha pooja · Nada closes", n: { ml: "രാത്രിയിലെ അവസാന പൂജ. നട അടയ്ക്കും", en: "The last pooja of the night. The doors close" } }
   ],
   timingsDraft: true,
 

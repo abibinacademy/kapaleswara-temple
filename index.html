@@ -38,6 +38,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top"><svg class="tri" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 6h36M2 12h36M2 18h36"/><circle cx="20" cy="12" r="3.2"/></svg><span data-t="name"></span></a>
   <nav class="links" id="links">
+    <a href="#katha" data-i="The tale|കഥ"></a>
     <a href="#sthalam" data-i="The temple|ക്ഷേത്രം"></a>
     <a href="#darshan" data-i="Darshan|ദർശനം"></a>
     <a href="#vazhipadu" data-i="Offerings|വഴിപാട്"></a>
@@ -64,16 +65,40 @@
   </div>
   <div class="hero-txt">
     <p class="om" data-t="invocation"></p>
-    <h1><span class="h-name" data-t="name"></span></h1>
-    <p class="place" data-t="place"></p>
-    <p class="status" id="status"><i class="dot"></i><span></span></p>
+    <h1><span class="h-name" data-t="hero.line"></span></h1>
+    <p class="h-sub" data-t="hero.sub"></p>
   </div>
-  <figure class="faith">
-    <div class="faith-in"><img src="assets/img/darshan.webp" alt="" id="darshanImg"></div>
-    <figcaption data-t="deity"></figcaption>
-  </figure>
+  <div class="hero-side">
+    <figure class="faith">
+      <div class="faith-in"><img src="assets/img/darshan.webp" alt="" id="darshanImg"></div>
+      <figcaption data-t="deity"></figcaption>
+    </figure>
+    <p class="status" id="status"><i class="dot"></i><span></span></p>
+    <a class="tale-cta" href="#katha" data-i="Hear his tale|കഥ കേൾക്കാം"></a>
+  </div>
   <p class="k-note" data-i="Artist's impression of Kapaleeswara on Kailasa|കൈലാസത്തിലെ കപാലീശ്വരൻ: മാതൃകാ ചിത്രം"></p>
-  <a class="down" href="#sthalam" aria-label="Scroll"><span></span></a>
+  <a class="down" href="#katha" aria-label="Scroll"><span></span></a>
+</section>
+
+<!-- The tale of Kapaleswara: four scenes pinned to scroll -->
+<section class="katha" id="katha">
+  <div class="katha-pin">
+    <div class="katha-art">
+      <svg class="kapala" viewBox="0 0 200 220" aria-hidden="true">
+        <path class="k-skull" pathLength="1" d="M100 20C150 20 180 55 180 100C180 130 168 148 155 156L152 180C152 190 145 196 135 196L65 196C55 196 48 190 48 180L45 156C32 148 20 130 20 100C20 55 50 20 100 20Z"/>
+        <path class="k-eye" pathLength="1" d="M62 105C62 92 72 86 84 88C94 90 96 104 92 114C88 124 70 126 64 118Z M138 105C138 92 128 86 116 88C106 90 104 104 108 114C112 124 130 126 136 118Z"/>
+        <path class="k-eye" pathLength="1" d="M100 126L92 147H108Z M60 168Q100 180 140 168 M72 170V196 M86 173V196 M100 174V196 M114 173V196 M128 170V196"/>
+        <path class="k-crack" pathLength="1" d="M100 20L95 42L105 54L97 70L103 84"/>
+      </svg>
+      <i class="ember"></i>
+    </div>
+    <div class="katha-txt">
+      <h2 class="katha-title" data-i="The tale of Kapaleswara|കാപാലേശ്വര കഥ"></h2>
+      <ol class="chapters" id="chapters"></ol>
+      <p class="katha-note" data-t="taleNote"></p>
+    </div>
+    <ol class="katha-dots" id="kathaDots" aria-hidden="true"></ol>
+  </div>
 </section>
 
 <!-- 2. Sthalam -->
@@ -90,6 +115,15 @@
   </div>
 </section>
 
+<!-- Kshetra darshanam: photo mosaic -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <h2 data-i="Inside the temple walls|ക്ഷേത്രമതിലിനുള്ളിൽ"></h2>
+    <div class="mosaic" id="mosaic"></div>
+    <p class="draft" data-draft="galleryDraft" data-i="Illustrative images. The temple's own photographs will replace them.|മാതൃകാ ചിത്രങ്ങൾ. ക്ഷേത്രത്തിന്റെ സ്വന്തം ചിത്രങ്ങൾ വരുന്നതുവരെ."></p>
+  </div>
+</section>
+
 <!-- Panchakshara: five syllables, five elements -->
 <section class="pancha" id="pancha" aria-label="Om Namah Shivaya">
   <div class="pancha-pin">
@@ -98,30 +132,46 @@
   </div>
 </section>
 
-<!-- 3. Darshan timings -->
+<!-- 3. A day at the sreekovil: the sky turns with scroll -->
 <section class="darshan" id="darshan">
-  <div class="wrap">
-    <h2 data-i="A day at the sreekovil|ശ്രീകോവിലിലെ ഒരു ദിവസം"></h2>
-    <div class="arc-wrap"><svg id="arc" viewBox="0 0 1000 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-    <div class="day-grid">
-      <ol class="times" id="times"></ol>
-      <div>
-        <h3 data-i="This week|ഈ ആഴ്ച"></h3>
-        <ol class="week" id="week"></ol>
+  <div class="dinam" id="dinam">
+    <div class="dinam-pin">
+      <div class="sky" id="sky"><i class="orb" id="orb"></i><i class="stars"></i></div>
+      <h2 class="dinam-title" data-i="A day at the sreekovil|ശ്രീകോവിലിലെ ഒരു ദിവസം"></h2>
+      <div class="dinam-now">
+        <time id="dTime"></time>
+        <b id="dName"></b>
+        <p id="dNote"></p>
       </div>
+      <svg class="kovil" viewBox="0 0 600 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path class="roof" d="M300 22L318 34L300 30L282 34Z M300 4V22 M120 120L300 36L480 120L452 120L470 128H130L148 120Z"/>
+        <path class="roof2" d="M150 128L300 64L450 128"/>
+        <rect class="wall" x="170" y="128" width="260" height="112"/>
+        <rect class="kdoor" id="door" x="270" y="160" width="60" height="80"/>
+        <g class="klamps" id="kLamps"><circle cx="186" cy="150" r="2.6"/><circle cx="204" cy="150" r="2.6"/><circle cx="222" cy="150" r="2.6"/><circle cx="240" cy="150" r="2.6"/><circle cx="258" cy="150" r="2.6"/><circle cx="342" cy="150" r="2.6"/><circle cx="360" cy="150" r="2.6"/><circle cx="378" cy="150" r="2.6"/><circle cx="396" cy="150" r="2.6"/><circle cx="414" cy="150" r="2.6"/><circle cx="186" cy="196" r="2.6"/><circle cx="204" cy="196" r="2.6"/><circle cx="222" cy="196" r="2.6"/><circle cx="240" cy="196" r="2.6"/><circle cx="258" cy="196" r="2.6"/><circle cx="342" cy="196" r="2.6"/><circle cx="360" cy="196" r="2.6"/><circle cx="378" cy="196" r="2.6"/><circle cx="396" cy="196" r="2.6"/><circle cx="414" cy="196" r="2.6"/></g>
+        <rect class="base" x="140" y="240" width="320" height="14"/>
+        <rect class="ground" x="0" y="254" width="600" height="6"/>
+      </svg>
     </div>
-    <p class="draft" data-draft="timingsDraft" data-i="Timings are a sample until the committee confirms.|സമയക്രമം മാതൃക — കമ്മിറ്റി സ്ഥിരീകരിക്കണം."></p>
   </div>
+  <div class="wrap day-grid">
+    <ol class="times" id="times"></ol>
+    <div>
+      <h3 data-i="This week|ഈ ആഴ്ച"></h3>
+      <ol class="week" id="week"></ol>
+    </div>
+  </div>
+  <p class="draft wrap" data-draft="timingsDraft" data-i="Timings are a sample until the committee confirms.|സമയക്രമം മാതൃക — കമ്മിറ്റി സ്ഥിരീകരിക്കണം."></p>
 </section>
 
-<!-- 4. Vazhipadu (horizontal) -->
+<!-- 4. Vazhipadu: a bundle of palm-leaf (ola) receipts that fans open -->
 <section class="vazhi" id="vazhipadu">
   <div class="vazhi-head wrap">
     <h2 data-i="Offerings to the Lord|ഭഗവാന് വഴിപാടുകൾ"></h2>
     <p class="lede" data-i="Book at the counter, or call the office a day ahead and your prasadam will be kept ready.|കൗണ്ടറിൽ ബുക്ക് ചെയ്യാം. തലേന്ന് ഓഫീസിൽ വിളിച്ചാൽ പ്രസാദം തയ്യാറാക്കി വെക്കും."></p>
   </div>
-  <div class="track-outer"><div class="track" id="track"></div></div>
-  <p class="draft wrap" data-draft="offeringsDraft" data-i="Offerings and rates are a sample. Photos are illustrative until temple photos arrive.|വഴിപാടുകളും നിരക്കും മാതൃക. ചിത്രങ്ങൾ താൽക്കാലികം."></p>
+  <div class="ola wrap" id="ola"><i class="cord" aria-hidden="true"></i></div>
+  <p class="draft wrap" data-draft="offeringsDraft" data-i="Offerings and rates are a sample. Photos are illustrative.|വഴിപാടുകളും നിരക്കും മാതൃക. ചിത്രങ്ങൾ താൽക്കാലികം."></p>
 </section>
 
 <!-- 5. Utsavam: Shivaratri night of lamps -->

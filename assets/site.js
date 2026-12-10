@@ -2,7 +2,8 @@
 const S = (() => {
   let o = null;
   try { o = JSON.parse(localStorage.getItem('kk-content') || 'null'); } catch (e) {}
-  return o && o.name ? o : window.SITE_DEFAULT;
+  // older saved copies lack newer fields (hero, tale, gallery): fill them from the defaults
+  return o && o.name ? { ...window.SITE_DEFAULT, ...o } : window.SITE_DEFAULT;
 })();
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,27 +35,32 @@ function openState(now) {
   return { m, open, nx };
 }
 
-function renderArc(now) {
-  const svg = $('#arc'), T = S.timings, { m } = openState(now);
-  const A = 270, B = 1230, cx = 500, cy = 300, rx = 440, ry = 255;
-  const pt = (min, out = 0) => { const a = Math.PI * (1 - Math.min(1, Math.max(0, (min - A) / (B - A)))); return [cx + (rx + out) * Math.cos(a), cy - (ry + out) * Math.sin(a), Math.cos(a)]; };
-  const path = (a, b) => { let s = ''; for (let i = 0; i <= 60; i++) { const [x, y] = pt(a + (b - a) * i / 60); s += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); } return s; };
-  const now_ = Math.min(B, Math.max(A, m));
-  let h = `<defs><linearGradient id="arcG"><stop offset="0" stop-color="#c8323c"/><stop offset="1" stop-color="#ffcf86"/></linearGradient></defs>`;
-  h += `<line class="hz" x1="20" x2="980" y1="${cy}" y2="${cy}"/>`;
-  h += `<path class="track" d="${path(A, B)}"/>`;
-  if (m > A) h += `<path class="done" d="${path(A, now_)}"/>`;
-  T.forEach(t => {
-    const v = toMin(t.t), [x, y, c] = pt(v), [lx, ly] = pt(v, -34), [tx, ty] = pt(v, 26), c2 = clock(t.t);
-    const anc = c > .25 ? 'end' : c < -.25 ? 'start' : 'middle';
-    h += `<circle class="mk ${v <= m ? 'past' : ''}" cx="${x}" cy="${y}" r="6"/>`;
-    h += `<text class="tm" x="${tx}" y="${ty - 4}" text-anchor="${c > .25 ? 'start' : c < -.25 ? 'end' : 'middle'}">${esc(c2.hm)}</text>`;
-    h += `<text class="lbl" x="${lx}" y="${ly + 5}" text-anchor="${anc}">${esc(pick(t).split(/[,·]/)[0].trim())}</text>`;
-  });
-  const [sx, sy] = pt(now_);
-  h += `<circle class="sun" cx="${sx}" cy="${sy}" r="${m > A && m < B ? 11 : 6}" opacity="${m > A && m < B ? 1 : .4}"/>`;
-  h += `<text class="tm" x="${cx}" y="${cy + 26}" text-anchor="middle">${esc(now.toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long' }))}</text>`;
-  svg.innerHTML = h;
+/* a day at the sreekovil: sky colour, sun/moon and the door follow the scroll through the day */
+const SKY = [ // minute, top, horizon
+  [270, '#05070d', '#0b1220'], [330, '#141a33', '#5b3b4a'], [390, '#2a3a5c', '#c77a4e'], [600, '#33506e', '#7b97ad'],
+  [900, '#2c4763', '#8aa2b4'], [1080, '#2a2540', '#c4643a'], [1140, '#141630', '#5a2c34'], [1230, '#05070d', '#0b1220']];
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+let dinamLast = -1;
+function renderDinam(p) {
+  const A = 270, B = 1230, m = A + (B - A) * p, T = S.timings;
+  let k = SKY.findIndex(s => s[0] > m); if (k < 1) k = k === 0 ? 1 : SKY.length - 1;
+  const [m0, t0, h0] = SKY[k - 1], [m1, t1, h1] = SKY[k], f = Math.max(0, Math.min(1, (m - m0) / (m1 - m0)));
+  const sky = $('#sky'); if (!sky) return;
+  sky.style.setProperty('--top', mix(t0, t1, f)); sky.style.setProperty('--hor', mix(h0, h1, f));
+  const day = m > 360 && m < 1110, a = Math.PI * (day ? 1 - (m - 360) / 750 : (m < 360 ? .25 + (360 - m) / 360 * .5 : .25 + (m - 1110) / 120 * .5));
+  const orb = $('#orb'); orb.classList.toggle('moon', !day);
+  orb.style.left = (50 + 40 * Math.cos(a)) + '%'; orb.style.top = (78 - 58 * Math.sin(a)) + '%';
+  sky.style.setProperty('--dark', day ? 0 : 1);
+  const i = T.reduce((r, t, n) => toMin(t.t) <= m ? n : r, 0), mm = Math.round(m), c = clock(`${Math.floor(mm / 60)}:${mm % 60}`);
+  $('#dTime').innerHTML = `${c.hm}<small>${c.ap}</small>`;
+  const st = openState(new Date(2000, 0, 1, Math.floor(mm / 60), mm % 60));
+  $('#door').classList.toggle('open', st.open);
+  $('#kLamps').classList.toggle('lit', m >= 1100 || (m < 390 && st.open));
+  if (i !== dinamLast) {
+    dinamLast = i;
+    const n = $('.dinam-now'); n.classList.toggle('in', false); void n.offsetWidth; n.classList.add('in');
+    $('#dName').textContent = pick(T[i]); $('#dNote').textContent = pick(T[i].n);
+  }
 }
 
 function tick(now) {
@@ -64,9 +70,9 @@ function tick(now) {
     + (nxT ? ` · ${ml() ? 'അടുത്തത്' : 'next'} ${pick(nxT).split(/[,·]/)[0].trim()} ${clock(nxT.t).hm}`
       : ` · ${ml() ? 'നാളെ രാവിലെ' : 'opens tomorrow at'} ${clock(T[0].t).hm}${ml() ? 'ന് തുറക്കും' : ' am'}`);
   $('#times').innerHTML = T.map((t, i) => { const c = clock(t.t); return `<li class="${i === st.nx ? 'next' : toMin(t.t) <= st.m ? 'past' : ''}"><time>${c.hm}<small>${c.ap}</small></time><span>${esc(pick(t))}</span></li>`; }).join('');
-  renderArc(now);
 }
 
+let dinamP = .02;
 const PANCHA = [
   { s: 'ന', en: 'Na', e: { ml: 'ഭൂമി', en: 'Earth' } },
   { s: 'മഃ', en: 'Ma', e: { ml: 'ജലം', en: 'Water' } },
@@ -90,7 +96,7 @@ function render() {
   $$('[data-draft]').forEach(e => e.hidden = !S[e.dataset.draft]);
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
 
-  splitWords($('.h-name'), pick(S.name), 'w');
+  splitWords($('.h-name'), pick(S.hero.line), 'w');
   const ab = pick(S.about) || [];
   splitWords($('#aboutBig'), ab[0] || '', 'wd');
   $('#about2').textContent = ab.slice(1).join(' ');
@@ -104,8 +110,11 @@ function render() {
     return `<li class="${i ? '' : 'today'} ${f ? 'has' : ''}"><span class="wd">${esc(d.toLocaleDateString(loc(), { weekday: 'short' }))}</span><span class="dn">${d.getDate()}</span><span class="ev">${f ? esc(pick(f)) : ''}</span></li>`;
   }).join('');
 
-  const IMG = { Dhara: 'of-dhara', Ksheeradhara: 'of-ksheera', 'Koovala mala': 'linga', Pinvilakku: 'lamps-row', Shankhabhishekam: 'of-shankh', 'Mrityunjaya homam': 'of-homam', 'Umamaheswara pooja': 'of-pushpa', 'Ganapathy homam': 'flame' };
-  $('#track').innerHTML = S.offerings.map(o => { const im = o.img || (IMG[o.en] ? `assets/img/${IMG[o.en]}.webp` : ''); return `<article class="card">${im ? `<div class="ph"><img src="${esc(im)}" alt="" loading="lazy"></div>` : ''}<h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p><div class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></div></article>`; }).join('');
+  $('#ola').innerHTML = '<i class="cord" aria-hidden="true"></i>' + S.offerings.map(o => `<article class="leaf"><i class="hole"></i>${o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy">` : ''}<div class="lt"><h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p></div><b class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></b><i class="hole r"></i></article>`).join('');
+  $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i ? '' : 'on'}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
+  $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i ? '' : 'on'}"></li>`).join('');
+  $('#mosaic').innerHTML = (S.gallery || []).map((g, i) => `<figure class="tile g${i} ${esc(g.w || '')}"><div class="ph"><img src="${esc(g.img)}" alt="${esc(pick(g.cap))}" loading="lazy"></div><figcaption>${esc(pick(g.cap))}</figcaption></figure>`).join('');
+  dinamLast = -1; renderDinam(dinamP);
   renderPancha();
 
   const F = [...S.festivals].sort((a, b) => a.d.localeCompare(b.d)), today = iso(now);
@@ -194,7 +203,7 @@ function heroIn(quick) {
   if (!quick) { if (heroDone) return; heroDone = true; }
   G.fromTo('.h-name .w>span', { yPercent: 110 }, { yPercent: 0, duration: quick ? .7 : 1.4, ease: 'expo.out', stagger: .08 });
   if (!quick) {
-    G.from('.om,.place,.status', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
+    G.from('.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
     // Kailasa surfaces out of the dark, the god last
     G.fromTo('.k-img', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
     G.from('.k-moon', { opacity: 0, scale: .6, duration: 3.6, ease: 'power2.out', delay: .6 });
@@ -226,19 +235,21 @@ function scrollScenes() {
     lis.forEach((li, i) => li.style.setProperty('--p', Math.max(0, Math.min(1, v - i)).toFixed(3)));
   } });
   G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
-  // arc draws itself
-  const tr = $('#arc .done');
-  if (tr) { const len = tr.getTotalLength(); G.fromTo(tr, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '#arc', start: 'top 75%' } }); }
-  G.from('#arc .mk,#arc .sun', { scale: 0, transformOrigin: 'center', duration: .6, stagger: .08, ease: 'back.out(2)', scrollTrigger: { trigger: '#arc', start: 'top 75%' } });
-  // offerings: pinned sideways walk on wide screens
-  const mm = G.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    const sec = $('.vazhi'), track = $('#track');
-    sec.classList.add('js-pin');
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    G.to('.card', { rotate: (i) => (i % 2 ? 1.2 : -1.2), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true } });
-    return () => { sec.classList.remove('js-pin'); tw.kill(); G.set(track, { x: 0 }); };
+  // the tale: four scenes; the skull draws, cracks, burns, then falls away
+  ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
+    const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = Math.min(n - 1, Math.floor(v));
+    lis.forEach((li, i) => li.classList.toggle('on', i === c));
+    $$('#kathaDots li').forEach((li, i) => li.classList.toggle('on', i <= c));
+    $('.katha').style.setProperty('--k', s.progress.toFixed(3));
+  } });
+  // the day: sky follows scroll from 4:30 am to 8:30 pm
+  ST.create({ trigger: '.dinam', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => { dinamP = s.progress; renderDinam(dinamP); } });
+  // palm leaves fan open from a tied bundle
+  G.fromTo('.leaf', { y: (i) => -i * 96, rotate: 0 }, { y: 0, rotate: (i) => (i % 2 ? .8 : -.8), ease: 'none', scrollTrigger: { trigger: '#ola', start: 'top 85%', end: 'center 55%', scrub: true } });
+  // photographs surface out of the mist
+  $$('.tile').forEach((t, i) => {
+    G.fromTo(t.querySelector('.ph'), { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut', delay: (i % 3) * .12, scrollTrigger: { trigger: t, start: 'top 88%' } });
+    G.fromTo(t.querySelector('img'), { yPercent: -6, scale: 1.15 }, { yPercent: 6, scale: 1.15, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   // night of lamps
   ST.create({ trigger: '.night', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: s => lampP = s.progress });
@@ -246,9 +257,9 @@ function scrollScenes() {
 }
 
 /* fog density per section */
-const farMap = { hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
-const snowMap = { hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
-const fogMap = { pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
+const farMap = { katha: .35, gallery: .1, hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
+const snowMap = { katha: .6, gallery: .3, hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
+const fogMap = { katha: .7, gallery: .4, pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
 const fogIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const k = e.target.classList[0];
