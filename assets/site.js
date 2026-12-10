@@ -195,9 +195,10 @@ function heroIn(quick) {
   G.fromTo('.h-name .w>span', { yPercent: 110 }, { yPercent: 0, duration: quick ? .7 : 1.4, ease: 'expo.out', stagger: .08 });
   if (!quick) {
     G.from('.om,.place,.status', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
-    G.from('.arch-in', { clipPath: 'inset(100% 0 0 0 round 999px 999px 14px 14px)', duration: 1.8, ease: 'expo.inOut' });
-    G.from('.arch img', { scale: 1.6, duration: 2.4, ease: 'expo.out' });
-    G.from('.lamps i', { opacity: 0, y: 20, duration: 1, stagger: .15, delay: .8 });
+    // Kailasa surfaces out of the dark, the god last
+    G.fromTo('.k-img', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
+    G.from('.k-moon', { opacity: 0, scale: .6, duration: 3.6, ease: 'power2.out', delay: .6 });
+    G.from('.faith', { opacity: 0, y: 30, duration: 1.6, ease: 'power3.out', delay: 1.6 });
   }
 }
 
@@ -212,7 +213,9 @@ function scrollScenes() {
   if (!G || !ST || still) { $$('.reveal .wd').forEach(w => w.style.opacity = 1); document.documentElement.classList.add('no-scrub'); return; }
   bindReveal();
   // hero drifts back as you leave
-  G.to('.arch', { yPercent: 12, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.kailasa', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.kailasa picture', { opacity: .3, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.faith', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.to('.hero-txt', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // linga opens like an eye
   G.fromTo('.iris', { clipPath: 'circle(8% at 50% 50%)' }, { clipPath: 'circle(70% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'center 50%', scrub: true } });
@@ -243,11 +246,17 @@ function scrollScenes() {
 }
 
 /* fog density per section */
+const farMap = { hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
+const snowMap = { hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
 const fogMap = { pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
 const fogIO = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting && window.Fog) window.Fog.set(fogMap[e.target.classList[0]] ?? .6);
+  if (!e.isIntersecting) return;
+  const k = e.target.classList[0];
+  window.Fog?.set(fogMap[k] ?? .6);
+  window.Snow?.set(snowMap[k] ?? .35);
+  document.documentElement.style.setProperty('--far', farMap[k] ?? .15);
 }), { rootMargin: '-45% 0px -45% 0px' });
-$$('main > section').forEach(s => fogIO.observe(s));
+$$('main > section, .foot').forEach(s => fogIO.observe(s));
 
 /* night of lamps canvas */
 let lampP = still ? 1 : 0;

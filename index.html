@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0d1116">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="ml is-intro">
@@ -24,6 +24,8 @@
   <button class="skip" id="skip" data-i="Skip|ഒഴിവാക്കുക"></button>
 </div>
 
+<div class="far" aria-hidden="true"><img src="assets/img/kailasa-peak.webp" alt="" loading="lazy"></div>
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
 <canvas id="fog" class="fog" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 
@@ -51,18 +53,26 @@
 
 <!-- 1. Darshan hero -->
 <section class="hero">
+  <div class="kailasa" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/kailasa-shiva-m.webp">
+      <img class="k-img" src="assets/img/kailasa-shiva.webp" srcset="assets/img/kailasa-shiva-sm.webp 1280w, assets/img/kailasa-shiva.webp 2400w" sizes="100vw" alt="">
+    </picture>
+    <i class="k-moon"></i>
+    <i class="k-mist m1"></i><i class="k-mist m2"></i>
+    <i class="k-shade"></i>
+  </div>
   <div class="hero-txt">
     <p class="om" data-t="invocation"></p>
     <h1><span class="h-name" data-t="name"></span></h1>
     <p class="place" data-t="place"></p>
     <p class="status" id="status"><i class="dot"></i><span></span></p>
   </div>
-  <figure class="arch">
-    <div class="arch-in"><img src="assets/img/darshan.webp" alt="" id="darshanImg"></div>
-    <div class="glow"></div>
+  <figure class="faith">
+    <div class="faith-in"><img src="assets/img/darshan.webp" alt="" id="darshanImg"></div>
     <figcaption data-t="deity"></figcaption>
   </figure>
-  <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="k-note" data-i="Artist's impression of Kapaleeswara on Kailasa|കൈലാസത്തിലെ കപാലീശ്വരൻ: മാതൃകാ ചിത്രം"></p>
   <a class="down" href="#sthalam" aria-label="Scroll"><span></span></a>
 </section>
 
@@ -174,7 +184,7 @@
   <div class="wrap">
     <svg class="tri big" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 6h36M2 12h36M2 18h36"/><circle cx="20" cy="12" r="3.2"/></svg>
     <p><b data-t="name"></b><br><span data-t="place"></span><br><span id="reg"></span></p>
-    <p class="small"><span data-i="Managed by the Kshetra Bharanasamithi|ക്ഷേത്ര ഭരണസമിതി"></span> · <a href="admin.html" data-i="Committee login|ഭരണസമിതി ലോഗിൻ"></a></p>
+    <p class="small"><span data-i="Kailasa paintings are illustrative|കൈലാസ ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്"></span> · <span data-i="Managed by the Kshetra Bharanasamithi|ക്ഷേത്ര ഭരണസമിതി"></span> · <a href="admin.html" data-i="Committee login|ഭരണസമിതി ലോഗിൻ"></a></p>
   </div>
 </footer>
 
@@ -183,6 +193,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/fog.js"></script>
+<script src="assets/snow.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
