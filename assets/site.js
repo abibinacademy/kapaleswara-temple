@@ -67,6 +67,20 @@ function tick(now) {
   renderArc(now);
 }
 
+const PANCHA = [
+  { s: 'ന', en: 'Na', e: { ml: 'ഭൂമി', en: 'Earth' } },
+  { s: 'മഃ', en: 'Ma', e: { ml: 'ജലം', en: 'Water' } },
+  { s: 'ശി', en: 'Shi', e: { ml: 'അഗ്നി', en: 'Fire' } },
+  { s: 'വാ', en: 'Va', e: { ml: 'വായു', en: 'Air' } },
+  { s: 'യ', en: 'Ya', e: { ml: 'ആകാശം', en: 'Space' } }
+];
+function renderPancha() {
+  $('#syl').innerHTML = PANCHA.map(p => `<li><b>${p.s}</b><span>${p.en}<small>${esc(pick(p.e))}</small></span></li>`).join('');
+  $('#panchaNote').textContent = ml()
+    ? 'പഞ്ചാക്ഷരം. അഞ്ച് അക്ഷരങ്ങൾ, പഞ്ചഭൂതങ്ങൾ. ഓരോന്നും ഭഗവാന്റെ ഒരു ഭാവം.'
+    : 'The Panchakshara. Five syllables for the five elements, each one a face of the Lord.';
+}
+
 function render() {
   const now = new Date();
   document.documentElement.lang = L;
@@ -90,7 +104,9 @@ function render() {
     return `<li class="${i ? '' : 'today'} ${f ? 'has' : ''}"><span class="wd">${esc(d.toLocaleDateString(loc(), { weekday: 'short' }))}</span><span class="dn">${d.getDate()}</span><span class="ev">${f ? esc(pick(f)) : ''}</span></li>`;
   }).join('');
 
-  $('#track').innerHTML = S.offerings.map((o, i) => `<article class="card"><span class="no">${String(i + 1).padStart(2, '0')}</span><h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p><div class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></div></article>`).join('');
+  const IMG = { Dhara: 'of-dhara', Ksheeradhara: 'of-ksheera', 'Koovala mala': 'linga', Pinvilakku: 'lamps-row', Shankhabhishekam: 'of-shankh', 'Mrityunjaya homam': 'of-homam', 'Umamaheswara pooja': 'of-pushpa', 'Ganapathy homam': 'flame' };
+  $('#track').innerHTML = S.offerings.map(o => { const im = o.img || (IMG[o.en] ? `assets/img/${IMG[o.en]}.webp` : ''); return `<article class="card">${im ? `<div class="ph"><img src="${esc(im)}" alt="" loading="lazy"></div>` : ''}<h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p><div class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></div></article>`; }).join('');
+  renderPancha();
 
   const F = [...S.festivals].sort((a, b) => a.d.localeCompare(b.d)), today = iso(now);
   const big = F.find(f => f.major && f.d >= today) || F.find(f => f.d >= today) || F[F.length - 1];
@@ -193,7 +209,7 @@ function bindReveal() {
 }
 
 function scrollScenes() {
-  if (!G || !ST || still) { $$('.reveal .wd').forEach(w => w.style.opacity = 1); return; }
+  if (!G || !ST || still) { $$('.reveal .wd').forEach(w => w.style.opacity = 1); document.documentElement.classList.add('no-scrub'); return; }
   bindReveal();
   // hero drifts back as you leave
   G.to('.arch', { yPercent: 12, scale: .94, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -201,11 +217,12 @@ function scrollScenes() {
   // linga opens like an eye
   G.fromTo('.iris', { clipPath: 'circle(8% at 50% 50%)' }, { clipPath: 'circle(70% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'center 50%', scrub: true } });
   G.fromTo('.iris img', { scale: 1.6 }, { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'bottom 30%', scrub: true } });
-  // headings rise
-  $$('section h2').forEach(h => G.from(h, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
-  ['.facts', '.week', '.year', '.news-list', '.people'].forEach(s => {
-    G.from(`${s} > *`, { y: 30, opacity: 0, duration: .9, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: s, start: 'top 85%' } });
-  });
+  // the five syllables light one after another as you descend
+  ST.create({ trigger: '.pancha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
+    const lis = $$('#syl li'), n = lis.length, v = s.progress * (n + .6);
+    lis.forEach((li, i) => li.style.setProperty('--p', Math.max(0, Math.min(1, v - i)).toFixed(3)));
+  } });
+  G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
   // arc draws itself
   const tr = $('#arc .done');
   if (tr) { const len = tr.getTotalLength(); G.fromTo(tr, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '#arc', start: 'top 75%' } }); }
@@ -223,11 +240,10 @@ function scrollScenes() {
   // night of lamps
   ST.create({ trigger: '.night', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: s => lampP = s.progress });
   G.from('.night-in > *', { y: 40, opacity: 0, duration: 1.2, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.night', start: 'top 55%' } });
-  G.from('.give', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.give', start: 'top 85%' } });
 }
 
 /* fog density per section */
-const fogMap = { hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
+const fogMap = { pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
 const fogIO = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && window.Fog) window.Fog.set(fogMap[e.target.classList[0]] ?? .6);
 }), { rootMargin: '-45% 0px -45% 0px' });
@@ -271,10 +287,31 @@ let lampP = still ? 1 : 0;
   if (still) setTimeout(() => requestAnimationFrame(draw), 100);
 })();
 
+/* ---------- temple bell, synthesised ---------- */
+function ringBell() {
+  try {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    const ac = new A(), now = ac.currentTime, out = ac.createGain();
+    out.gain.value = .32; out.connect(ac.destination);
+    // inharmonic partials of a cast bronze bell
+    [[1, 1, 5.5], [2.01, .55, 3.6], [2.74, .42, 3.1], [3.93, .3, 2.2], [5.41, .2, 1.6], [6.8, .12, 1.1], [.5, .35, 6.5]].forEach(([r, g, d]) => {
+      const o = ac.createOscillator(), v = ac.createGain();
+      o.type = 'sine'; o.frequency.value = 523 * r;
+      v.gain.setValueAtTime(0, now); v.gain.linearRampToValueAtTime(g, now + .004); v.gain.exponentialRampToValueAtTime(.0001, now + d);
+      o.connect(v); v.connect(out); o.start(now); o.stop(now + d + .1);
+    });
+    // the strike
+    const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * .05, ac.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 3;
+    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600;
+    n.buffer = buf; n.connect(f); f.connect(out); n.start(now);
+  } catch (e) {}
+}
+
 /* ---------- the nada opens ---------- */
 function intro() {
   const nada = $('#nada');
-  let seen = false;
+  let seen = false, opened = false, auto;
   try { seen = sessionStorage.getItem('kk-nada') === '1'; } catch (e) {}
   const finish = () => {
     if (nada.classList.contains('gone')) return;
@@ -288,15 +325,20 @@ function intro() {
   const o = { duration: 900, fill: 'forwards', easing: 'ease-out' };
   $('.seam').animate([{ opacity: 0 }, { opacity: 1 }], { ...o, delay: 250 });
   $('.nada-om').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { ...o, delay: 500, duration: 1200 });
-  const swing = { duration: 2200, delay: 1700, fill: 'forwards', easing: 'cubic-bezier(.6,0,.15,1)' };
-  $('.door.l').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], swing);
-  $('.door.r').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(104deg)' }], swing);
-  $('.seam').animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(60)' }], { duration: 1400, delay: 1800, fill: 'forwards' });
-  $('.nada-om').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 1700, fill: 'forwards' });
-  nada.animate([{ background: '#050607' }, { background: 'rgba(5,6,7,0)' }], { duration: 1600, delay: 2300, fill: 'forwards' });
-  setTimeout(() => { document.body.classList.remove('is-intro'); heroIn(false); }, 2600);
-  const t = setTimeout(finish, 3900);
-  $('#skip').addEventListener('click', () => { clearTimeout(t); finish(); });
+  const open = () => {
+    if (opened) return; opened = true; clearTimeout(auto);
+    const swing = { duration: 2200, delay: 350, fill: 'forwards', easing: 'cubic-bezier(.6,0,.15,1)' };
+    $('.door.l').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], swing);
+    $('.door.r').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(104deg)' }], swing);
+    $('.seam').animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(60)' }], { duration: 1400, delay: 450, fill: 'forwards' });
+    $('.nada-om').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    nada.animate([{ background: '#050607' }, { background: 'rgba(5,6,7,0)' }], { duration: 1600, delay: 950, fill: 'forwards' });
+    setTimeout(() => { document.body.classList.remove('is-intro'); heroIn(false); }, 1250);
+    setTimeout(finish, 2600);
+  };
+  $('#bell').addEventListener('click', () => { $('#bell').classList.add('ring'); ringBell(); setTimeout(open, 450); });
+  $('#skip').addEventListener('click', () => { opened = true; clearTimeout(auto); finish(); });
+  auto = setTimeout(open, 5200);
 }
 
 render();

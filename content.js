@@ -47,14 +47,14 @@ window.SITE_DEFAULT = {
   timingsDraft: true,
 
   offerings: [
-    { ml: "ധാര", en: "Dhara", d: { ml: "ശിവലിംഗത്തിൽ ജലധാര", en: "A steady stream of water over the linga" }, p: 30 },
-    { ml: "ക്ഷീരധാര", en: "Ksheeradhara", d: { ml: "പാൽ കൊണ്ടുള്ള ധാര", en: "Dhara with milk" }, p: 60 },
-    { ml: "കൂവളമാല", en: "Koovala mala", d: { ml: "കൂവളത്തില മാല", en: "Garland of bilva leaves" }, p: 40 },
-    { ml: "പിൻവിളക്ക്", en: "Pinvilakku", d: { ml: "ശ്രീകോവിലിന് പിന്നിൽ വിളക്ക്", en: "Lamp lit behind the sreekovil" }, p: 20 },
-    { ml: "ശംഖാഭിഷേകം", en: "Shankhabhishekam", d: { ml: "ശംഖിലൂടെ അഭിഷേകം", en: "Abhishekam poured from a conch" }, p: 100 },
-    { ml: "മൃത്യുഞ്ജയ ഹോമം", en: "Mrityunjaya homam", d: { ml: "ആയുരാരോഗ്യത്തിന്", en: "For long life and health" }, p: 500 },
-    { ml: "ഉമാമഹേശ്വര പൂജ", en: "Umamaheswara pooja", d: { ml: "ദാമ്പത്യ ഐക്യത്തിന്", en: "For harmony in marriage" }, p: 250 },
-    { ml: "ഗണപതി ഹോമം", en: "Ganapathy homam", d: { ml: "വിഘ്നനിവാരണത്തിന്", en: "To clear obstacles" }, p: 150 }
+    { ml: "ധാര", en: "Dhara", img: "assets/img/of-dhara.webp", d: { ml: "ശിവലിംഗത്തിൽ ജലധാര", en: "A steady stream of water over the linga" }, p: 30 },
+    { ml: "ക്ഷീരധാര", en: "Ksheeradhara", img: "assets/img/of-ksheera.webp", d: { ml: "പാൽ കൊണ്ടുള്ള ധാര", en: "Dhara with milk" }, p: 60 },
+    { ml: "കൂവളമാല", en: "Koovala mala", img: "assets/img/linga.webp", d: { ml: "കൂവളത്തില മാല", en: "Garland of bilva leaves" }, p: 40 },
+    { ml: "പിൻവിളക്ക്", en: "Pinvilakku", img: "assets/img/lamps-row.webp", d: { ml: "ശ്രീകോവിലിന് പിന്നിൽ വിളക്ക്", en: "Lamp lit behind the sreekovil" }, p: 20 },
+    { ml: "ശംഖാഭിഷേകം", en: "Shankhabhishekam", img: "assets/img/of-shankh.webp", d: { ml: "ശംഖിലൂടെ അഭിഷേകം", en: "Abhishekam poured from a conch" }, p: 100 },
+    { ml: "മൃത്യുഞ്ജയ ഹോമം", en: "Mrityunjaya homam", img: "assets/img/of-homam.webp", d: { ml: "ആയുരാരോഗ്യത്തിന്", en: "For long life and health" }, p: 500 },
+    { ml: "ഉമാമഹേശ്വര പൂജ", en: "Umamaheswara pooja", img: "assets/img/of-pushpa.webp", d: { ml: "ദാമ്പത്യ ഐക്യത്തിന്", en: "For harmony in marriage" }, p: 250 },
+    { ml: "ഗണപതി ഹോമം", en: "Ganapathy homam", img: "assets/img/flame.webp", d: { ml: "വിഘ്നനിവാരണത്തിന്", en: "To clear obstacles" }, p: 150 }
   ],
   offeringsDraft: true,
 
