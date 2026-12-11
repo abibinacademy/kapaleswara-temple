@@ -118,8 +118,9 @@ body.ml .brand{font-family:var(--dML);font-size:17px;font-weight:600}
 .hero>*:not(.kailasa){position:relative;z-index:1}
 /* Kailasa: one still painting made to breathe — slow push toward the god, moon pulse, two mist bands crossing */
 .kailasa{position:absolute;inset:0;z-index:0;overflow:hidden}
-.kailasa picture,.k-img{position:absolute;inset:0;width:100%;height:100%}
-.k-img{object-fit:cover;object-position:50% 30%;transform-origin:50% 30%;animation:push 38s ease-in-out infinite alternate;will-change:transform}
+.kailasa picture,.k-img,.k-stage{position:absolute;inset:0;width:100%;height:100%}
+.k-img{object-fit:cover;object-position:50% 30%}
+.k-stage{transform-origin:50% 30%;animation:push 38s ease-in-out infinite alternate;will-change:transform}
 @keyframes push{to{scale:1.07;translate:0 .8%}}
 .k-moon{position:absolute;left:50%;top:15%;width:46vmax;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#dfe8f455,#9fb4cc22 45%,transparent);mix-blend-mode:screen;animation:moon 9s ease-in-out infinite}
 @keyframes moon{50%{opacity:.55;scale:.92}}
@@ -177,7 +178,7 @@ body.ml .faith figcaption{font-family:var(--dML);font-style:normal;font-size:16p
   .k-note{left:0;right:0;text-align:center;bottom:8px}
   .down{display:none}
 }
-@media(prefers-reduced-motion:reduce){.k-img,.k-moon,.k-mist,.faith,.faith-in,.faith-in::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.k-stage,.k-moon,.k-mist,.faith,.faith-in,.faith-in::after{animation:none}}
 
 /* ---------- STHALAM ---------- */
 .sthalam{padding:clamp(100px,14vw,200px) 0 clamp(40px,6vw,90px)}
@@ -495,3 +496,30 @@ body.ml .prad-when dd{font-family:var(--bML);font-size:18px}
 .map-qr p{margin:0;font-size:14.5px;color:var(--ash)}
 .map-qr .btn.ghost{margin-top:14px}
 .credit a{color:var(--ash)}
+
+/* ---------- the living painting: wind in hair and cloth, glints, a trident that hums when touched ---------- */
+.k-moon,.k-mist,.k-shade{pointer-events:none}
+.k-fx{position:absolute}
+.k-part{position:absolute;background-repeat:no-repeat;-webkit-mask:radial-gradient(closest-side,#000 55%,#0000);mask:radial-gradient(closest-side,#000 55%,#0000)}
+.k-part.hair{filter:url(#kWind)}
+.k-part.cloth{filter:url(#kCloth)}
+.k-part.shool{-webkit-mask:none;mask:none;opacity:0;transition:opacity .2s}
+.k-hot{position:absolute;cursor:pointer;background:none;border:0;padding:0}
+.k-glint{position:absolute;width:var(--s,1.4vmin);aspect-ratio:1;translate:-50% -50%;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#fff,#ffe9b8aa 35%,#0000);mix-blend-mode:screen;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--w,0s)}
+.k-glint::before,.k-glint::after{content:"";position:absolute;left:50%;top:50%;width:520%;height:8%;translate:-50% -50%;background:linear-gradient(90deg,#0000,#fff 50%,#0000);border-radius:9px}
+.k-glint::after{rotate:90deg}
+@keyframes twinkle{0%,100%{opacity:.15;scale:.5}45%{opacity:1;scale:1.1}55%{opacity:.9;scale:1}}
+.k-glint.snake{--s:.9vmin;background:radial-gradient(closest-side,#ffe2a0,#ff7a1caa 45%,#0000);animation:ember 2.6s ease-in-out infinite}
+.k-glint.snake::before,.k-glint.snake::after{display:none}
+@keyframes ember{0%,100%{opacity:.55;scale:.8}50%{opacity:1;scale:1.25}}
+.k-glint.skull{--s:1vmin;background:radial-gradient(closest-side,#ffd9a8,#ff3b2fa0 45%,#0000)}
+.k-glint.skull::before,.k-glint.skull::after{width:360%}
+.k-glint.moon{--s:2vmin;--d:5s}
+.k-glint.tip{--s:1.2vmin;--d:6s}
+.kailasa.buzz .k-part.shool{opacity:1;animation:hum .07s steps(2) infinite}
+.kailasa.buzz .k-glint.tip{animation:flare .5s ease-out infinite alternate;--s:2.6vmin}
+@keyframes hum{0%{translate:-1.5px .5px}50%{translate:1.5px -.5px}100%{translate:-.5px 1px}}
+@keyframes flare{from{opacity:.6;scale:.8}to{opacity:1;scale:1.5}}
+.k-spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 6px 2px #ffcf86;pointer-events:none;animation:spark .9s ease-out forwards}
+@keyframes spark{to{translate:var(--x) var(--y);opacity:0;scale:.2}}
+@media(prefers-reduced-motion:reduce){.k-part.hair,.k-part.cloth{filter:none}.k-glint{animation:none;opacity:.7}.kailasa.buzz .k-part.shool{animation:none}}

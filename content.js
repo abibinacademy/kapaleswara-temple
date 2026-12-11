@@ -14,9 +14,13 @@ window.SITE_DEFAULT = {
 
   tale: [
     { img: "assets/img/t-brahma.webp",
-      h: { ml: "ഒരിക്കൽ, ബ്രഹ്മാവും വിഷ്ണുവും", en: "Once, Brahma and Vishnu quarrelled" },
-      p: { ml: "കാലത്തിനും മുമ്പ്, ലോകങ്ങൾ ജനിക്കും മുമ്പ്, പ്രളയജലത്തിന് മേൽ രണ്ടുപേർ മുഖാമുഖം നിന്നു. താമരയിൽ ബ്രഹ്മാവ്, സൃഷ്ടികർത്താവ്, അഞ്ച് മുഖങ്ങളോടെ. അനന്തശയനത്തിൽ വിഷ്ണു, പരിപാലകൻ. \"ഞാനാണ് എല്ലാറ്റിനും ആദി,\" ബ്രഹ്മാവ് പറഞ്ഞു. \"നീ ജനിച്ചത് എന്റെ നാഭിയിൽ നിന്നാണ്,\" വിഷ്ണു മറുപടി പറഞ്ഞു. വാക്കുകൾ മൂർച്ചയേറി; തർക്കം യുദ്ധത്തോളമെത്തി.",
-           en: "Before time had a name, before the worlds were made, two gods faced each other over the endless waters. On his lotus sat Brahma the creator, with five faces. On the coils of the serpent lay Vishnu the preserver. “I am the first of all things,” said Brahma. “You were born from my navel,” said Vishnu. Their words grew sharp, and the quarrel grew into war." } },
+      h: { ml: "ബ്രഹ്മാവിന്റെ അഞ്ച് മുഖങ്ങൾ", en: "The five faces of Brahma" },
+      p: { ml: "സൃഷ്ടികർത്താവായ ബ്രഹ്മാവിന് ആദിയിൽ അഞ്ച് മുഖങ്ങളുണ്ടായിരുന്നു. നാലെണ്ണം നാല് ദിക്കുകളിലേക്ക് നോക്കി വേദങ്ങൾ ചൊല്ലി. അഞ്ചാമത്തേത് മുകളിലേക്ക്, ആകാശത്തേക്ക് നോക്കി. ലോകങ്ങളെല്ലാം തന്റെ സൃഷ്ടിയാണെന്ന് കണ്ടപ്പോൾ ആ അഞ്ചാം മുഖത്തിൽ മെല്ലെ അഹങ്കാരം വളർന്നു: “എന്നെക്കാൾ വലിയവൻ ആരുണ്ട്?”",
+           en: "In the beginning Brahma, the creator, had five faces. Four looked out to the four directions and chanted the Vedas. The fifth looked upward, into the sky. Seeing that every world was his own making, that fifth face slowly grew proud. “Who is greater than I?” it asked." } },
+    { img: "assets/img/t-quarrel.webp",
+      h: { ml: "ബ്രഹ്മാവും വിഷ്ണുവും തർക്കിച്ചപ്പോൾ", en: "Once, Brahma and Vishnu quarrelled" },
+      p: { ml: "ഒരിക്കൽ, കാലത്തിനും മുമ്പ്, പ്രളയജലത്തിന് മേൽ രണ്ടുപേർ മുഖാമുഖം നിന്നു: താമരയിൽ ബ്രഹ്മാവ്, അനന്തശയനത്തിൽ പരിപാലകനായ വിഷ്ണു. “ഞാനാണ് എല്ലാറ്റിനും ആദി,” ബ്രഹ്മാവ് പറഞ്ഞു. “നീ ജനിച്ചത് എന്റെ നാഭിയിലെ താമരയിൽ നിന്നാണ്,” വിഷ്ണു മറുപടി പറഞ്ഞു. വാക്കുകൾ മൂർച്ചയേറി; തർക്കം യുദ്ധത്തോളമെത്തി.",
+           en: "Once, before time had a name, two gods faced each other over the endless waters: Brahma on his lotus, and Vishnu the preserver on the coils of the serpent. “I am the first of all things,” said Brahma. “You were born from the lotus of my navel,” said Vishnu. Their words grew sharp, and the quarrel grew into war." } },
     { img: "assets/img/t-pillar.webp",
       h: { ml: "അഗ്നിസ്തംഭം", en: "The pillar of fire" },
       p: { ml: "പെട്ടെന്ന് അവർക്കിടയിൽ ഒരു അഗ്നിസ്തംഭം പൊട്ടിയുയർന്നു. അതിന് ആദിയില്ല, അന്തവുമില്ല. \"ഇതിന്റെ അറ്റം ആദ്യം കാണുന്നവൻ ശ്രേഷ്ഠൻ,\" അവർ ഉറപ്പിച്ചു. വിഷ്ണു വരാഹമായി ഭൂമി തുരന്ന് താഴേക്ക്; ബ്രഹ്മാവ് ഹംസമായി ആകാശത്തേക്ക്. യുഗങ്ങൾ കഴിഞ്ഞു. തളർന്ന് മടങ്ങിയ വിഷ്ണു തല കുനിച്ചു: \"ഞാൻ മൂലം കണ്ടില്ല.\" ബ്രഹ്മാവും അഗ്രം കണ്ടില്ല. എന്നാൽ വഴിയിൽ വീണുകൊണ്ടിരുന്ന ഒരു കൈതപ്പൂവിനെ കൂട്ടി അദ്ദേഹം തിരിച്ചെത്തി. അഞ്ചാം മുഖം പറഞ്ഞു: \"ഞാൻ അഗ്രം കണ്ടു. ഈ പൂവാണ് സാക്ഷി.\"",

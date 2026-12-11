@@ -57,10 +57,17 @@
 <!-- 1. Darshan hero -->
 <section class="hero">
   <div class="kailasa" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="kWind" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".012 .04" numOctaves="2" seed="4" result="n"/><feOffset in="n" result="m"><animate attributeName="dx" values="0;46;0" dur="11s" repeatCount="indefinite"/><animate attributeName="dy" values="0;-18;0" dur="7s" repeatCount="indefinite"/></feOffset><feDisplacementMap in="SourceGraphic" in2="m" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="kCloth" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="2" seed="9" result="n"/><feOffset in="n" result="m"><animate attributeName="dx" values="0;-34;0" dur="13s" repeatCount="indefinite"/></feOffset><feDisplacementMap in="SourceGraphic" in2="m" scale="10" xChannelSelector="R" yChannelSelector="G"/></filter>
+    </svg>
+    <div class="k-stage">
     <picture>
       <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/kailasa-shiva-m.webp">
       <img class="k-img" src="assets/img/kailasa-shiva.webp" srcset="assets/img/kailasa-shiva-sm.webp 1280w, assets/img/kailasa-shiva.webp 2400w" sizes="100vw" alt="">
     </picture>
+    <div class="k-fx" id="kFx"></div>
+    </div>
     <i class="k-moon"></i>
     <i class="k-mist m1"></i><i class="k-mist m2"></i>
     <i class="k-shade"></i>

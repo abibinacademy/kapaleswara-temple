@@ -210,7 +210,7 @@ function heroIn(quick) {
   if (!quick) {
     G.from('.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
     // Kailasa surfaces out of the dark, the god last
-    G.fromTo('.k-img', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
+    G.fromTo('.k-stage', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
     G.from('.k-moon', { opacity: 0, scale: .6, duration: 3.6, ease: 'power2.out', delay: .6 });
     G.from('.faith', { opacity: 0, y: 30, duration: 1.6, ease: 'power3.out', delay: 1.6 });
   }
@@ -228,7 +228,7 @@ function scrollScenes() {
   bindReveal();
   // hero drifts back as you leave
   G.to('.kailasa', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  G.to('.kailasa picture', { opacity: .3, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.k-stage', { opacity: .3, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.to('.faith', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   G.to('.hero-txt', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   // linga opens like an eye
@@ -335,6 +335,49 @@ function ringBell() {
     n.buffer = buf; n.connect(f); f.connect(out); n.start(now);
   } catch (e) {}
 }
+
+/* ---------- hero: the painting's living parts ---------- */
+// regions and points are fractions of each painting: [x, y, w, h] and [x, y]
+const KFX = {
+  d: { shool: [.366, .035, .06, .80], hair: [[.53, .12, .115, .29], [.405, .16, .055, .26]], cloth: [[.405, .42, .26, .43]],
+       tip: [[.375, .14], [.396, .067], [.419, .14]], moon: [[.475, .116], [.60, .05]], snake: [[.454, .202]], skull: [[.517, .413], [.532, .413]] },
+  m: { shool: [.11, .02, .19, .58], hair: [[.6, .19, .39, .26], [.25, .2, .11, .26]], cloth: [[.15, .46, .72, .19]],
+       tip: [[.139, .099], [.209, .036], [.281, .099]], moon: [[.439, .135], [.62, .1]], snake: [[.367, .255]], skull: [[.765, .498], [.794, .498]] }
+};
+const kImg = $('.k-img'), kFx = $('#kFx'), kail = $('.kailasa');
+let kSet = '';
+function kLayout() {
+  if (!kImg.naturalWidth) return;
+  const W = kail.clientWidth, H = kail.clientHeight, iw = kImg.naturalWidth, ih = kImg.naturalHeight;
+  const sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+  const [px, py] = getComputedStyle(kImg).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  Object.assign(kFx.style, { width: dw + 'px', height: dh + 'px', left: (W - dw) * px + 'px', top: (H - dh) * py + 'px' });
+  const set = kImg.currentSrc.includes('-m.') ? 'm' : 'd';
+  if (set === kSet) return;
+  kSet = set;
+  const F = KFX[set], src = `url("${kImg.currentSrc}")`;
+  const part = (cls, [x, y, w, h]) => `<i class="k-part ${cls}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;background-image:${src};background-size:${100 / w}% ${100 / h}%;background-position:${x / (1 - w) * 100}% ${y / (1 - h) * 100}%"></i>`;
+  const dot = (cls, [x, y], i) => `<i class="k-glint ${cls}" style="left:${x * 100}%;top:${y * 100}%;--w:${(i * 1.7).toFixed(1)}s"></i>`;
+  kFx.innerHTML = F.hair.map(r => part('hair', r)).join('') + F.cloth.map(r => part('cloth', r)).join('') + part('shool', F.shool)
+    + ['tip', 'moon', 'snake', 'skull'].map(k => F[k].map((p, i) => dot(k, p, i)).join('')).join('')
+    + `<button class="k-hot" aria-label="Trishul" style="left:${F.shool[0] * 100}%;top:${F.shool[1] * 100}%;width:${F.shool[2] * 100}%;height:${F.shool[3] * 100}%"></button>`;
+  const hot = kFx.querySelector('.k-hot');
+  const buzz = on => {
+    kail.classList.toggle('buzz', on);
+    if (!on || still) return;
+    F.tip.forEach(([x, y]) => { for (let i = 0; i < 5; i++) {
+      const s = document.createElement('i'); s.className = 'k-spark';
+      s.style.cssText = `left:${x * 100}%;top:${y * 100}%;--x:${(Math.random() - .5) * 70}px;--y:${-Math.random() * 60}px`;
+      kFx.append(s); setTimeout(() => s.remove(), 950);
+    } });
+  };
+  hot.addEventListener('pointerenter', () => buzz(true));
+  hot.addEventListener('pointerleave', () => buzz(false));
+  hot.addEventListener('click', () => { buzz(true); setTimeout(() => buzz(false), 1400); });
+}
+kImg.addEventListener('load', kLayout); // also fires when the picture swaps source on resize
+if (kImg.complete) kLayout();
+new ResizeObserver(kLayout).observe(kail);
 
 /* ---------- popup: one appeal or event, shown once per id ---------- */
 function renderPop() {
