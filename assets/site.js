@@ -142,7 +142,11 @@ function render() {
 
   $('#news').innerHTML = S.updates.map(u => `<li><time>${esc(pd(u.d).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }))}</time><span>${esc(pick(u))}</span></li>`).join('');
   $('#people').innerHTML = S.contacts.map(p => `<div class="person"><span>${esc(pick(p))}</span><a href="tel:+91${esc(String(p.ph).replace(/\s/g, ''))}">${esc(p.ph)}</a></div>`).join('');
-  $('#mapBtn').href = `https://www.google.com/maps/search/?api=1&query=${S.geo.lat},${S.geo.lng}`;
+  $('#mapBtn').href = S.map || `https://www.google.com/maps/search/?api=1&query=${S.geo.lat},${S.geo.lng}`;
+  const PR = S.pradakshina;
+  $('#pradWhen').innerHTML = PR.when.map(w => `<div><dt>${esc(pick(w.k))}</dt><dd>${esc(pick(w.v))}</dd></div>`).join('');
+  $('#pradSteps').innerHTML = PR.steps.map(x => `<li>${esc(pick(x))}</li>`).join('');
+  $('#pradFruits').innerHTML = PR.fruits.map(x => `<li>${esc(pick(x))}</li>`).join('');
   $('#reg').textContent = S.reg;
 }
 
@@ -247,6 +251,8 @@ function scrollScenes() {
   // the day: sky follows scroll from 4:30 am to 8:30 pm
   ST.create({ trigger: '.dinam', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => { dinamP = s.progress; renderDinam(dinamP); } });
   // the yantra draws itself line by line
+  // the 21 lamps of the ring light one by one
+  G.fromTo('.prad-ring', { '--p': 0 }, { '--p': 22, ease: 'none', scrollTrigger: { trigger: '.prad', start: 'top 75%', end: 'center 40%', scrub: true } });
   G.fromTo('.yantra', { '--y': 0 }, { '--y': 1, ease: 'none', scrollTrigger: { trigger: '.tantra', start: 'top 80%', end: 'bottom 70%', scrub: true } });
   // photographs surface out of the mist
   $$('.tile').forEach((t, i) => {
@@ -259,9 +265,9 @@ function scrollScenes() {
 }
 
 /* fog density per section */
-const farMap = { katha: .35, rare: .2, gallery: .1, hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
-const snowMap = { katha: .6, rare: .4, gallery: .3, hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
-const fogMap = { katha: .7, rare: .5, gallery: .4, pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
+const farMap = { katha: .35, rare: .2, prad: .16, gallery: .1, hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
+const snowMap = { katha: .6, rare: .4, prad: .3, gallery: .3, hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
+const fogMap = { katha: .7, rare: .5, prad: .5, gallery: .4, pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
 const fogIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const k = e.target.classList[0];

@@ -157,6 +157,7 @@ window.SITE_DEFAULT = {
   festivalsDraft: true,
 
   updates: [
+    { d: "2026-12-05", ml: "ശാന്തിമഠ നിർമ്മാണത്തിന് ഭക്തജനങ്ങളുടെ ഉദാരമായ സംഭാവന അഭ്യർത്ഥിക്കുന്നു", en: "Devotees are asked to contribute generously to build the priests' residence (Shanthimadam)" },
     { d: "2026-12-01", ml: "തിടപ്പള്ളി നവീകരണ പ്രവർത്തനങ്ങൾ ആരംഭിച്ചു", en: "Work on the Thidappally has begun" },
     { d: "2026-11-20", ml: "ശിവരാത്രി ഉത്സവ കമ്മിറ്റി രൂപീകരിച്ചു", en: "Shivaratri festival committee formed" },
     { d: "2026-11-16", ml: "മണ്ഡലകാല വിശേഷാൽ പൂജകൾ ആരംഭിച്ചു", en: "Mandala season poojas have begun" }
@@ -165,8 +166,42 @@ window.SITE_DEFAULT = {
   bank: { name: "Kapaleswara Kshethra Seva Samithi", no: "18390200013030", ifsc: "FDRL0001839", branch: "Federal Bank, Kallai Road, Kozhikode" },
   upi: "kapaleswara2026qr@fbl",
 
+  map: "https://maps.app.goo.gl/hqmTJ9Xe6EaigBQt9",
+  reach: { ml: "ചെറിയ മാങ്കാവ് ജംഗ്ഷനിൽ നിന്ന് ആഴ്ചവട്ടം സ്കൂൾ റോഡിലേക്ക് തിരിയുക. KSFC കെട്ടിടം കഴിഞ്ഞാൽ ഉള്ളിലേക്ക് ഒരു ചെറിയ റോഡുണ്ട്. പ്രധാന റോഡിൽ നിന്ന് 200 മീറ്റർ മാത്രം.", en: "From Cheriya Mankavu junction, take the Azhchavattam School road. Just after the KSFC building, a small road turns in. The temple is only 200 metres from the main road." },
+
+  pradakshina: {
+    mantra: { ml: "പ്രദക്ഷിണ നമസ്കാരം ശിവനേറ്റവും പ്രിയങ്കരം · പഞ്ചാക്ഷര ജപം സർവ്വപാപഹരം", en: "Circling and bowing is dearest to Shiva. Chanting the Panchakshara washes away every sin." },
+    intro: { ml: "കേരളത്തിൽ അപൂർവ്വമായി മാത്രം കാണുന്നതും പടിഞ്ഞാറു ഭാഗത്തേക്ക് ദിവ്യദർശനമേകി ധ്യാനനിമഗ്നനായി ഇരിക്കുന്നതുമായ ശ്രീ കപാലേശ്വരൻ.", en: "Sri Kapaleswara, a form seen only rarely in Kerala, sits deep in meditation, facing west as he gives darshan." },
+    when: [
+      { k: { ml: "തീയതി", en: "Date" }, v: { ml: "എല്ലാ മലയാള മാസവും 1-ാം തീയതി", en: "The 1st of every Malayalam month" } },
+      { k: { ml: "സമയം", en: "Time" }, v: { ml: "രാവിലെയും വൈകീട്ടും കൃത്യം 6 മണിക്ക്", en: "6 am and 6 pm, sharp" } },
+      { k: { ml: "ആർക്കെല്ലാം", en: "Who" }, v: { ml: "പ്രായവ്യത്യാസമില്ലാതെ എല്ലാവർക്കും", en: "Everyone, of any age" } }
+    ],
+    steps: [
+      { ml: "കലിയുഗത്തിൽ ഏറെ പ്രസക്തിയുള്ള കൂട്ടനാമജപത്തിൽ പങ്കെടുക്കുക", en: "Join the collective chanting of the Name, of great worth in this Kali age" },
+      { ml: "21 പ്രദക്ഷിണം വെക്കുക", en: "Walk around the shrine 21 times" },
+      { ml: "യഥാശക്തി കാണിക്കയർപ്പിക്കുക", en: "Offer kanikka as you are able" },
+      { ml: "നടയിൽ നമസ്കരിച്ച് കൈലാസാധിപനായ ശ്രീ കപാലേശ്വരന്റെ അനുഗ്രഹം നേടുക", en: "Bow at the nada and receive the grace of Sri Kapaleswara, lord of Kailasa" }
+    ],
+    fruits: [
+      { ml: "മുജ്ജന്മ സഞ്ചിത പാപപരിഹാരം", en: "Release from sins of past births" },
+      { ml: "രോഗശാന്തി", en: "Healing" },
+      { ml: "ദീർഘായുസ്സ്", en: "Long life" },
+      { ml: "മാംഗല്യസിദ്ധി", en: "Marriage" },
+      { ml: "ദീർഘമാംഗല്യം", en: "Long married life" },
+      { ml: "സന്താനലബ്ധി", en: "Children" },
+      { ml: "വിദ്യാലബ്ധി", en: "Learning" },
+      { ml: "തൊഴിൽലബ്ധി", en: "Work" },
+      { ml: "ഉദ്ദിഷ്ടകാര്യസിദ്ധി", en: "Wishes fulfilled" },
+      { ml: "ഐശ്വര്യ അഭിവൃദ്ധി", en: "Prosperity" }
+    ],
+    faith: { ml: "എന്നിവ ഉണ്ടാകുമെന്നാണ് വിശ്വാസവും അനുഭവവും.", en: "So devotees believe, and so they have found." }
+  },
+
   contacts: [
     { ml: "പ്രസിഡണ്ട്", en: "President", ph: "98954 80470" },
-    { ml: "സെക്രട്ടറി", en: "Secretary", ph: "95675 55581" }
+    { ml: "സെക്രട്ടറി", en: "Secretary", ph: "95675 55581" },
+    { ml: "ക്ഷേത്രം ഓഫീസ്", en: "Temple office", ph: "94987 85480" },
+    { ml: "ക്ഷേത്രം ഓഫീസ്", en: "Temple office", ph: "93876 33626" }
   ]
 };

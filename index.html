@@ -42,6 +42,7 @@
     <a href="#sthalam" data-i="The temple|ക്ഷേത്രം"></a>
     <a href="#rare" data-i="Rare form|അപൂർവത"></a>
     <a href="#darshan" data-i="Darshan|ദർശനം"></a>
+    <a href="#pradakshina" data-i="21 Pradakshinam|21 പ്രദക്ഷിണം"></a>
     <a href="#vazhipadu" data-i="Offerings|വഴിപാട്"></a>
     <a href="#utsavam" data-i="Festivals|ഉത്സവം"></a>
     <a href="#seva" data-i="Contribute|സംഭാവന"></a>
@@ -162,6 +163,27 @@
   <p class="draft wrap" data-draft="timingsDraft" data-i="Timings are a sample until the committee confirms.|സമയക്രമം മാതൃക — കമ്മിറ്റി സ്ഥിരീകരിക്കണം."></p>
 </section>
 
+<!-- 21 Pradakshinam: the monthly circling, a ring of 21 lamps that light as you scroll -->
+<section class="prad" id="pradakshina">
+  <div class="wrap prad-grid">
+    <div class="prad-ring" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><circle class="orbit" cx="100" cy="100" r="84"/><circle style="--i:0" cx="100.00" cy="16.00" r="3.4"/><circle style="--i:1" cx="124.76" cy="19.73" r="3.4"/><circle style="--i:2" cx="147.32" cy="30.60" r="3.4"/><circle style="--i:3" cx="165.67" cy="47.63" r="3.4"/><circle style="--i:4" cx="178.19" cy="69.31" r="3.4"/><circle style="--i:5" cx="183.77" cy="93.72" r="3.4"/><circle style="--i:6" cx="181.89" cy="118.69" r="3.4"/><circle style="--i:7" cx="172.75" cy="142.00" r="3.4"/><circle style="--i:8" cx="157.13" cy="161.58" r="3.4"/><circle style="--i:9" cx="136.45" cy="175.68" r="3.4"/><circle style="--i:10" cx="112.52" cy="183.06" r="3.4"/><circle style="--i:11" cx="87.48" cy="183.06" r="3.4"/><circle style="--i:12" cx="63.55" cy="175.68" r="3.4"/><circle style="--i:13" cx="42.86" cy="161.58" r="3.4"/><circle style="--i:14" cx="27.25" cy="142.00" r="3.4"/><circle style="--i:15" cx="18.11" cy="118.69" r="3.4"/><circle style="--i:16" cx="16.23" cy="93.72" r="3.4"/><circle style="--i:17" cx="21.81" cy="69.31" r="3.4"/><circle style="--i:18" cx="34.33" cy="47.63" r="3.4"/><circle style="--i:19" cx="52.68" cy="30.60" r="3.4"/><circle style="--i:20" cx="75.24" cy="19.73" r="3.4"/></svg>
+      <b class="prad-n">21</b>
+    </div>
+    <div>
+      <p class="eyebrow" data-i="Every Malayalam month · Day 1|എല്ലാ മലയാള മാസവും · ഒന്നാം തീയതി"></p>
+      <h2 data-i="21 Pradakshinam|21 പ്രദക്ഷിണം"></h2>
+      <p class="prad-mantra" data-t="pradakshina.mantra"></p>
+      <p class="lede" data-t="pradakshina.intro"></p>
+      <dl class="prad-when" id="pradWhen"></dl>
+      <ol class="prad-steps" id="pradSteps"></ol>
+      <p class="prad-fl" data-i="The fruits of this pradakshinam are many|ഈ പ്രദക്ഷിണത്തിന് ഫലം വളരെയാണ്"></p>
+      <ul class="prad-fruits" id="pradFruits"></ul>
+      <p class="prad-faith" data-t="pradakshina.faith"></p>
+    </div>
+  </div>
+</section>
+
 <!-- 4. Vazhipadu: a yantra drawn line by line, offerings listed beside it -->
 <section class="vazhi" id="vazhipadu">
   <div class="vazhi-head wrap">
@@ -231,8 +253,9 @@
   <div class="wrap visit-grid">
     <div>
       <h2 data-t="place"></h2>
-      <p class="lede" data-i="On Mooriyadu Road near Mankavu, Kozhikode. Please dress in traditional wear; men remove shirts before entering the nalambalam.|മാങ്കാവിനടുത്ത് മൂരിയാട് റോഡിൽ. പരമ്പരാഗത വസ്ത്രധാരണം പാലിക്കുക; പുരുഷന്മാർ ഷർട്ട് ഊരി നാലമ്പലത്തിൽ പ്രവേശിക്കുക."></p>
-      <a class="btn ghost" id="mapBtn" href="#" data-i="Open in Google Maps|ഗൂഗിൾ മാപ്പിൽ തുറക്കുക"></a>
+      <p class="lede" data-t="reach"></p>
+      <p class="dress" data-i="Please dress in traditional wear; men remove shirts before entering the nalambalam.|പരമ്പരാഗത വസ്ത്രധാരണം പാലിക്കുക; പുരുഷന്മാർ ഷർട്ട് ഊരി നാലമ്പലത്തിൽ പ്രവേശിക്കുക."></p>
+      <div class="map-qr"><img src="assets/img/map-qr.svg" alt="QR code for the temple location on Google Maps" width="132" height="132"><div><p data-i="Scan to open the way in Google Maps|ഗൂഗിൾ മാപ്പിൽ വഴി കാണാൻ സ്കാൻ ചെയ്യുക"></p><a class="btn ghost" id="mapBtn" href="#" target="_blank" rel="noopener" data-i="Open in Google Maps|ഗൂഗിൾ മാപ്പിൽ തുറക്കുക"></a></div></div>
     </div>
     <div class="visit-side"><figure class="visit-img"><img src="assets/img/lamps-row.webp" alt="" loading="lazy"><figcaption data-i="Illustrative image|മാതൃകാ ചിത്രം"></figcaption></figure><div class="people" id="people"></div></div>
   </div>
@@ -246,7 +269,7 @@
     <p><b data-t="name"></b><br><span data-t="place"></span><br><span id="reg"></span></p>
     <p class="small"><span data-i="Kailasa paintings are illustrative|കൈലാസ ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്"></span> · <span data-i="Managed by the Kshetra Bharanasamithi|ക്ഷേത്ര ഭരണസമിതി"></span> · <a href="admin.html" data-i="Committee login|ഭരണസമിതി ലോഗിൻ"></a></p>
     <details class="refs" id="refs"><summary data-i="Sources and references|ആധാരങ്ങൾ"></summary><p data-t="refs.note"></p><ol id="refList"></ol></details>
-    <p class="small credit"><span data-i="Website by|വെബ്സൈറ്റ്:"></span> Abibin Academy</p>
+    <p class="small credit"><span data-i="Website development and courtesy|വെബ്സൈറ്റ് നിർമ്മാണവും സൗജന്യ സേവനവും"></span> · <a href="https://abibinacademy.com" target="_blank" rel="noopener">Abibin Academy</a></p>
   </div>
 </footer>
 

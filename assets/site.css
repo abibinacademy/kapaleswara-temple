@@ -102,7 +102,7 @@ body.ml .brand{font-family:var(--dML);font-size:17px;font-weight:600}
 .lang button{all:unset;cursor:pointer;min-width:38px;text-align:center;padding:6px 10px;border-radius:99px;font-size:13px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--night)}
 .menuBtn{display:none}
-@media(max-width:980px){
+@media(max-width:1200px){
   .lang{margin-inline-start:auto}
   .menuBtn{display:block;all:unset;cursor:pointer;margin-inline-start:auto;padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--ash)}
   .menuBtn+.lang{margin-inline-start:0}
@@ -463,3 +463,35 @@ body.ml .pop-body h2{font-size:clamp(24px,2.6vw,32px);line-height:1.35}
 .refs ol{margin:0;padding-inline-start:22px;line-height:1.9}
 .refs a{color:var(--ash)}
 .credit{margin-top:26px;letter-spacing:.04em}
+
+/* ---------- 21 PRADAKSHINAM ---------- */
+.prad{position:relative;z-index:2;padding:clamp(80px,10vw,140px) 0}
+.prad-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,100px);align-items:start}
+.prad-ring{position:sticky;top:20vh;width:100%;max-width:400px;justify-self:center;display:grid;place-items:center;--p:0}
+.prad-ring svg{grid-area:1/1;width:100%;overflow:visible;animation:yrot 90s linear infinite reverse}
+.prad-ring .orbit{fill:none;stroke:#d6a75c40;stroke-width:1;stroke-dasharray:2 5}
+.prad-ring circle[style]{fill:var(--flame);opacity:calc(.12 + .88 * clamp(0, var(--p) - var(--i), 1));filter:drop-shadow(0 0 4px #ffcf8699)}
+.prad-n{grid-area:1/1;font-family:var(--dEN);font-weight:400;font-size:clamp(80px,10vw,140px);line-height:1;color:var(--ink)}
+.prad-mantra{font-family:var(--dML);font-size:clamp(20px,2vw,26px);line-height:1.5;color:var(--brass);margin:14px 0 0}
+body:not(.ml) .prad-mantra{font-family:var(--dEN);font-style:italic}
+.prad-when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:34px 0 0;background:var(--line);border:1px solid var(--line)}
+.prad-when div{background:var(--night);padding:18px 20px}
+.prad-when dt{font-size:13px;color:var(--mute)}
+.prad-when dd{margin:6px 0 0;font-family:var(--dEN);font-size:21px;line-height:1.3;color:var(--ink)}
+body.ml .prad-when dd{font-family:var(--bML);font-size:18px}
+.prad-steps{margin:34px 0 0;padding:0;list-style:none;counter-reset:s}
+.prad-steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ash)}
+.prad-steps li::before{content:counter(s);font-family:var(--dEN);font-size:24px;line-height:1.2;color:var(--kum)}
+.prad-fl{margin:34px 0 12px;color:var(--ink)}
+.prad-fruits{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.prad-fruits li{padding:6px 14px;border:1px solid #d6a75c40;border-radius:99px;font-size:14.5px;color:var(--ash)}
+.prad-faith{margin:16px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.prad-grid{grid-template-columns:1fr}.prad-ring{position:relative;top:0;max-width:240px}.prad-when{grid-template-columns:1fr}}
+.no-scrub .prad-ring{--p:22}
+@media(prefers-reduced-motion:reduce){.prad-ring svg{animation:none}}
+.dress{color:var(--mute);font-size:15px;margin:14px 0 0}
+.map-qr{display:flex;align-items:center;gap:22px;margin-top:30px}
+.map-qr img{width:132px;height:132px;padding:8px;background:#ece8df;border-radius:8px;flex:none}
+.map-qr p{margin:0;font-size:14.5px;color:var(--ash)}
+.map-qr .btn.ghost{margin-top:14px}
+.credit a{color:var(--ash)}
