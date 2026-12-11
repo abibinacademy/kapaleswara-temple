@@ -455,3 +455,11 @@ body.ml .pop-body h2{font-size:clamp(24px,2.6vw,32px);line-height:1.35}
 .totop:hover{transform:translateY(-3px);border-color:var(--brass)}
 .totop[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.yantra{animation:none;--y:1}.katha-art img{transition:opacity .3s}}
+
+/* ---------- sources and credit ---------- */
+.refs{max-width:680px;margin:30px auto 0;padding:6px 22px;text-align:start;font-size:14px;color:var(--ash);background:#0b0f14d9;border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px)}
+.refs summary{cursor:pointer;text-align:center;color:var(--ash);min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px}
+.refs p{margin:10px 0}
+.refs ol{margin:0;padding-inline-start:22px;line-height:1.9}
+.refs a{color:var(--ash)}
+.credit{margin-top:26px;letter-spacing:.04em}

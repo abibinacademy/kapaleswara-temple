@@ -42,7 +42,23 @@ window.SITE_DEFAULT = {
       p: { ml: "കപാലം ചുമന്ന ആ ഭഗവാനാണ് കപാലേശ്വരൻ. നമുക്ക് ഉപേക്ഷിക്കാനാകാൻ വേണ്ടി അഹന്തയുടെ ഭാരം അദ്ദേഹം ചുമന്നു. ആഴ്ചവട്ടത്ത് ഭഗവാൻ ഈ ഭാവത്തിലാണ് കുടികൊള്ളുന്നത്. നിങ്ങളെ ഭാരപ്പെടുത്തുന്നതുമായി വരിക, അത് ഭഗവാന്റെ കൈകളിൽ ഏൽപ്പിച്ച് മടങ്ങുക.",
            en: "The god who carried the skull is Kapaleswara, the Lord of the kapala. He bore the weight of pride so that we could set ours down. At Azhchavattam he is worshipped in this form. Come to him with whatever weighs on you, and leave it in his hands." } }
   ],
-  taleNote: { ml: "ശിവപുരാണം, കൂർമ്മപുരാണം, സ്കന്ദപുരാണം (കാശീഖണ്ഡം) എന്നിവയെ ആധാരമാക്കി. ചില പാഠങ്ങളിൽ ബ്രഹ്മാവിന്റെ അഹങ്കാരമോ അനാദരവോ മാത്രമാണ് കാരണം. ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്.", en: "Told after the Shiva Purana, Kurma Purana and the Kashi Khanda of the Skanda Purana. In some tellings Brahma's pride or disrespect alone is the cause. The paintings are illustrative." },
+  refs: {
+    note: { ml: "കഥയും ക്ഷേത്രപ്പട്ടികയും പ്രസിദ്ധീകരിച്ച പുരാണങ്ങളിൽ നിന്നും ലേഖനങ്ങളിൽ നിന്നും ശേഖരിച്ചതാണ്; ഈ ക്ഷേത്രത്തിന്റെ സ്വന്തം രേഖകളിൽ നിന്നല്ല. പാഠഭേദങ്ങളുണ്ട്, ചില വിവരങ്ങൾ തെറ്റാവാം. തിരുത്തുകൾ ക്ഷേത്ര ഓഫീസിൽ അറിയിക്കുക.", en: "The tale and the list of shrines are gathered from published Puranas and articles, not from this temple's own records. Tellings differ and some details may be wrong. Please send corrections to the temple office." },
+    list: [
+    { t: "Shiva Purana (Vidyeshvara and Rudra Samhitas)", u: "https://en.wikipedia.org/wiki/Shiva_Purana" },
+    { t: "Kurma Purana", u: "https://en.wikipedia.org/wiki/Kurma_Purana" },
+    { t: "Skanda Purana, Kashi Khanda", u: "https://en.wikipedia.org/wiki/Skanda_Purana" },
+    { t: "Bhikshatana", u: "https://en.wikipedia.org/wiki/Bhikshatana" },
+    { t: "Bhairava", u: "https://en.wikipedia.org/wiki/Bhairava" },
+    { t: "Kapaleeshwarar Temple, Mylapore", u: "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple" },
+    { t: "Kandiyur and the Ashta Veerattanam shrines", u: "https://en.wikipedia.org/wiki/Kandiyur" },
+    { t: "Niranam and Thrikkapaleeswaram", u: "https://en.wikipedia.org/wiki/Niranam" },
+    { t: "Kapaleshwar Mahadev, Nashik: hindu-blog.com, nashikdiary.com", u: "" },
+    { t: "Kapal Mochan, Puri: bhaktibharat.com", u: "" },
+    { t: "“The Skull Sutra”, Open Magazine", u: "" }
+    ]
+  },
+  taleNote: { ml: "ശിവപുരാണം, കൂർമ്മപുരാണം, സ്കന്ദപുരാണം (കാശീഖണ്ഡം) എന്നിവയെ ആധാരമാക്കി. ചില പാഠങ്ങളിൽ ബ്രഹ്മാവിന്റെ അഹങ്കാരമോ അനാദരവോ മാത്രമാണ് കാരണം. ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്. ആധാരങ്ങൾ പേജിന്റെ അടിയിൽ.", en: "Told after the Shiva Purana, Kurma Purana and the Kashi Khanda of the Skanda Purana. In some tellings Brahma's pride or disrespect alone is the cause. The paintings are illustrative. Sources are listed at the foot of the page." },
 
   rare: {
     intro: { ml: "ശിവനെ പല ഭാവങ്ങളിൽ ആരാധിക്കുന്നു. ബ്രഹ്മകപാലം ചുമന്ന കപാലേശ്വരനായി ആരാധിക്കുന്ന ക്ഷേത്രങ്ങൾ ഭാരതത്തിലാകെ വിരളമാണ്; കേരളത്തിൽ അതിലും വിരളം. ഈ കഥയുമായി ബന്ധപ്പെട്ട പ്രധാന ഇടങ്ങൾ:", en: "Shiva is worshipped in many forms. Temples that hold him as Kapaleswara, the bearer of Brahma's skull, are few across India and fewer still in Kerala. These are the places tied to this story:" },
