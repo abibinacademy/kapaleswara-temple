@@ -107,13 +107,14 @@ function render() {
 
   $('#vlist').innerHTML = S.offerings.map(o => `<li><i class="tri" aria-hidden="true"></i><span class="vn"><b>${esc(o.ml)}</b><em>${esc(o.en)}</em><small>${esc(pick(o.d))}</small></span><span class="vp">${inr(o.p)}</span></li>`).join('');
   const T = S.tale || [];
-  $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i ? '' : 'on'}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+  $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i === kCur ? 'on' : ''}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
   $('.katha').style.setProperty('--n', T.length);
   $('#rareList').innerHTML = (S.rare?.list || []).map(r => `<li class="${r.here ? 'here' : ''}"><span class="rr">${esc(pick(r.r))}</span><b>${esc(pick(r.n))}</b><p>${esc(pick(r.d))}</p>${r.here ? `<i class="you">${ml() ? 'ഇവിടെ' : 'You are here'}</i>` : ''}</li>`).join('');
   $('#refList').innerHTML = (S.refs?.list || []).map(r => `<li>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</li>`).join('');
   renderPop();
-  $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i ? '' : 'on'}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
-  $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i ? '' : 'on'}"></li>`).join('');
+  $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i === kCur ? 'on' : ''}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
+  $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i <= kCur ? 'on' : ''}"></li>`).join('');
+  $('#kPrev').ariaLabel = ml() ? 'മുമ്പത്തെ ഭാഗം' : 'Previous scene'; $('#kNext').ariaLabel = ml() ? 'അടുത്ത ഭാഗം' : 'Next scene';
   $('#mosaic').innerHTML = (S.gallery || []).map((g, i) => `<figure class="tile g${i} ${esc(g.w || '')}"><div class="ph"><img src="${esc(g.img)}" alt="${esc(pick(g.cap))}" loading="lazy"></div><figcaption>${esc(pick(g.cap))}</figcaption></figure>`).join('');
   dinamLast = -1; renderDinam(dinamP);
   renderPancha();
@@ -192,7 +193,7 @@ banner.querySelector('a').addEventListener('click', () => $('#bannerX').click())
 let lenis = null;
 function smooth() {
   if (still || !window.Lenis) return;
-  lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  lenis = new Lenis({ lerp: .09, smoothWheel: true, virtualScroll: kStep });
   if (G && ST) { lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
   else { const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -241,8 +242,9 @@ function scrollScenes() {
   } });
   G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
   // the tale: one painting and one passage per scene
-  ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = Math.min(n - 1, Math.floor(v));
+  kTrig = ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
+    const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = kCur = Math.min(n - 1, Math.floor(v));
+    $('#kPrev').disabled = c === 0; $('#kNext').disabled = c === n - 1;
     lis.forEach((li, i) => li.classList.toggle('on', i === c));
     $$('#kathaArt img').forEach((im, i) => im.classList.toggle('on', i === c));
     $$('#kathaDots li').forEach((li, i) => li.classList.toggle('on', i <= c));
@@ -262,6 +264,34 @@ function scrollScenes() {
   // night of lamps
   ST.create({ trigger: '.night', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: s => lampP = s.progress });
   G.from('.night-in > *', { y: 40, opacity: 0, duration: 1.2, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.night', start: 'top 55%' } });
+}
+
+/* the tale moves one scene per wheel gesture or swipe, and by its arrows */
+let kTrig = null, kCur = 0, kHold = 0, kWheel = 0, kNew = true, kPass = false;
+const kN = () => $$('#chapters li').length;
+const kY = i => kTrig.start + (kTrig.end - kTrig.start) * (i + .5) / kN();
+function kGo(i) {
+  if (!kTrig || i < 0 || i >= kN()) return;
+  kHold = performance.now() + 1000;
+  lenis ? lenis.scrollTo(kY(i), { duration: 1, lock: true }) : scrollTo({ top: kY(i), behavior: 'smooth' });
+}
+$('#kPrev').addEventListener('click', () => kGo(kCur - 1));
+$('#kNext').addEventListener('click', () => kGo(kCur + 1));
+// Lenis hook: false means we handled the event. One gesture (a burst of wheel events, or one swipe) moves one scene.
+function kStep({ deltaY, event }) {
+  const t = event.type;
+  if (t === 'touchstart') { kNew = true; return true; }
+  if (!kTrig || !deltaY || event.ctrlKey || t === 'touchend' || lenis.isStopped) return true;
+  const y = lenis.targetScroll, n = kN();
+  if (y < kTrig.start - 2 || y > kTrig.end + 2) { kPass = false; return true; }
+  const now = performance.now(), wheel = t === 'wheel', fresh = wheel ? now - kWheel > 160 : kNew;
+  if (wheel) kWheel = now; else kNew = false;
+  const v = (y - kTrig.start) / (kTrig.end - kTrig.start) * n, c = Math.max(0, Math.min(n - 1, Math.floor(v)));
+  const to = deltaY > 0 ? (v - c < .45 ? c : c + 1) : (v - c > .55 ? c : c - 1), free = fresh && now > kHold;
+  if (to < 0 || to >= n) { if (free) kPass = true; if (kPass) return true; } // past the first or last scene: scroll on as usual
+  else if (free) { kPass = false; kGo(to); }
+  if (event.cancelable) event.preventDefault();
+  return false;
 }
 
 /* fog density per section */
@@ -438,7 +468,7 @@ function intro() {
     $('.door.l').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], swing);
     $('.door.r').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(104deg)' }], swing);
     $('.seam').animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(60)' }], { duration: 1400, delay: 450, fill: 'forwards' });
-    $('.nada-om').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    $$('.nada-om,.nada>.lang').forEach(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }));
     nada.animate([{ background: '#050607' }, { background: 'rgba(5,6,7,0)' }], { duration: 1600, delay: 950, fill: 'forwards' });
     setTimeout(() => { document.body.classList.remove('is-intro'); heroIn(false); }, 1250);
     setTimeout(finish, 2600);

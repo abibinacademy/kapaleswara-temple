@@ -21,6 +21,7 @@
   <div class="nada-om"><span data-t="invocation"></span>
     <button class="bell" id="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M6.5 17h11l-1.3-2.2a5 5 0 0 1-.7-2.6V10a3.5 3.5 0 0 0-7 0v2.2a5 5 0 0 1-.7 2.6Z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg><span data-i="Ring the bell and enter|മണി മുഴക്കി പ്രവേശിക്കാം"></span></button>
   </div>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ml">മല</button><button data-l="en">EN</button></div>
   <button class="skip" id="skip" data-i="Skip|ഒഴിവാക്കുക"></button>
 </div>
 
@@ -98,7 +99,11 @@
       <ol class="chapters" id="chapters"></ol>
       <p class="katha-note" data-t="taleNote"></p>
     </div>
-    <ol class="katha-dots" id="kathaDots" aria-hidden="true"></ol>
+    <div class="katha-nav">
+      <button id="kPrev" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+      <ol class="katha-dots" id="kathaDots" aria-hidden="true"></ol>
+      <button id="kNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
   </div>
 </section>
 
@@ -285,6 +290,7 @@
     <button class="pop-x" id="popX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="pop-img"><img id="popImg" alt=""></div>
     <div class="pop-body">
+      <div class="lang pop-lang" role="group" aria-label="Language"><button data-l="ml">മല</button><button data-l="en">EN</button></div>
       <h2 id="popT"></h2>
       <p id="popB"></p>
       <div class="meter" id="popMeter"></div>

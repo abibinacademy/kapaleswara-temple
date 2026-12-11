@@ -171,7 +171,7 @@ window.SITE_DEFAULT = {
   upi: "kapaleswara2026qr@fbl",
 
   map: "https://maps.app.goo.gl/hqmTJ9Xe6EaigBQt9",
-  reach: { ml: "ചെറിയ മാങ്കാവ് ജംഗ്ഷനിൽ നിന്ന് ആഴ്ചവട്ടം സ്കൂൾ റോഡിലേക്ക് തിരിയുക. KSFC കെട്ടിടം കഴിഞ്ഞാൽ ഉള്ളിലേക്ക് ഒരു ചെറിയ റോഡുണ്ട്. പ്രധാന റോഡിൽ നിന്ന് 200 മീറ്റർ മാത്രം.", en: "From Cheriya Mankavu junction, take the Azhchavattam School road. Just after the KSFC building, a small road turns in. The temple is only 200 metres from the main road." },
+  reach: { ml: "ചെറിയ മാങ്കാവ് ജംഗ്ഷനിൽ നിന്ന് ആഴ്ചവട്ടം സ്കൂൾ റോഡിലേക്ക് തിരിയുക. KSFE കെട്ടിടം കഴിഞ്ഞാൽ ഉള്ളിലേക്ക് ഒരു ചെറിയ റോഡുണ്ട്. പ്രധാന റോഡിൽ നിന്ന് 200 മീറ്റർ മാത്രം.", en: "From Cheriya Mankavu junction, take the Azhchavattam School road. Just after the KSFE building, a small road turns in. The temple is only 200 metres from the main road." },
 
   pradakshina: {
     mantra: { ml: "പ്രദക്ഷിണ നമസ്കാരം ശിവനേറ്റവും പ്രിയങ്കരം · പഞ്ചാക്ഷര ജപം സർവ്വപാപഹരം", en: "Circling and bowing is dearest to Shiva. Chanting the Panchakshara washes away every sin." },
