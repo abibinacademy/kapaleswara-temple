@@ -40,6 +40,7 @@
   <nav class="links" id="links">
     <a href="#katha" data-i="The tale|കഥ"></a>
     <a href="#sthalam" data-i="The temple|ക്ഷേത്രം"></a>
+    <a href="#rare" data-i="Rare form|അപൂർവത"></a>
     <a href="#darshan" data-i="Darshan|ദർശനം"></a>
     <a href="#vazhipadu" data-i="Offerings|വഴിപാട്"></a>
     <a href="#utsavam" data-i="Festivals|ഉത്സവം"></a>
@@ -76,24 +77,16 @@
     <p class="status" id="status"><i class="dot"></i><span></span></p>
     <a class="tale-cta" href="#katha" data-i="Hear his tale|കഥ കേൾക്കാം"></a>
   </div>
-  <p class="k-note" data-i="Artist's impression of Kapaleeswara on Kailasa|കൈലാസത്തിലെ കപാലീശ്വരൻ: മാതൃകാ ചിത്രം"></p>
+  <p class="k-note" data-i="Artist's impression of Kapaleswara on Kailasa|കൈലാസത്തിലെ കപാലേശ്വരൻ: മാതൃകാ ചിത്രം"></p>
   <a class="down" href="#katha" aria-label="Scroll"><span></span></a>
 </section>
 
 <!-- The tale of Kapaleswara: four scenes pinned to scroll -->
 <section class="katha" id="katha">
   <div class="katha-pin">
-    <div class="katha-art">
-      <svg class="kapala" viewBox="0 0 200 220" aria-hidden="true">
-        <path class="k-skull" pathLength="1" d="M100 20C150 20 180 55 180 100C180 130 168 148 155 156L152 180C152 190 145 196 135 196L65 196C55 196 48 190 48 180L45 156C32 148 20 130 20 100C20 55 50 20 100 20Z"/>
-        <path class="k-eye" pathLength="1" d="M62 105C62 92 72 86 84 88C94 90 96 104 92 114C88 124 70 126 64 118Z M138 105C138 92 128 86 116 88C106 90 104 104 108 114C112 124 130 126 136 118Z"/>
-        <path class="k-eye" pathLength="1" d="M100 126L92 147H108Z M60 168Q100 180 140 168 M72 170V196 M86 173V196 M100 174V196 M114 173V196 M128 170V196"/>
-        <path class="k-crack" pathLength="1" d="M100 20L95 42L105 54L97 70L103 84"/>
-      </svg>
-      <i class="ember"></i>
-    </div>
+    <div class="katha-art" id="kathaArt" aria-hidden="true"></div>
     <div class="katha-txt">
-      <h2 class="katha-title" data-i="The tale of Kapaleswara|കാപാലേശ്വര കഥ"></h2>
+      <h2 class="katha-title" data-i="The tale of Kapaleswara|കപാലേശ്വര കഥ"></h2>
       <ol class="chapters" id="chapters"></ol>
       <p class="katha-note" data-t="taleNote"></p>
     </div>
@@ -112,6 +105,15 @@
         <dl class="facts" id="facts"></dl>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Why this temple is rare -->
+<section class="rare" id="rare">
+  <div class="wrap">
+    <h2 data-i="A rare form of Shiva|അപൂർവമായ ശിവഭാവം"></h2>
+    <p class="lede" data-t="rare.intro"></p>
+    <ol class="rare-list" id="rareList"></ol>
   </div>
 </section>
 
@@ -154,23 +156,31 @@
       </svg>
     </div>
   </div>
-  <div class="wrap day-grid">
+  <div class="wrap day-list">
     <ol class="times" id="times"></ol>
-    <div>
-      <h3 data-i="This week|ഈ ആഴ്ച"></h3>
-      <ol class="week" id="week"></ol>
-    </div>
   </div>
   <p class="draft wrap" data-draft="timingsDraft" data-i="Timings are a sample until the committee confirms.|സമയക്രമം മാതൃക — കമ്മിറ്റി സ്ഥിരീകരിക്കണം."></p>
 </section>
 
-<!-- 4. Vazhipadu: a bundle of palm-leaf (ola) receipts that fans open -->
+<!-- 4. Vazhipadu: a yantra drawn line by line, offerings listed beside it -->
 <section class="vazhi" id="vazhipadu">
   <div class="vazhi-head wrap">
     <h2 data-i="Offerings to the Lord|ഭഗവാന് വഴിപാടുകൾ"></h2>
     <p class="lede" data-i="Book at the counter, or call the office a day ahead and your prasadam will be kept ready.|കൗണ്ടറിൽ ബുക്ക് ചെയ്യാം. തലേന്ന് ഓഫീസിൽ വിളിച്ചാൽ പ്രസാദം തയ്യാറാക്കി വെക്കും."></p>
   </div>
-  <div class="ola wrap" id="ola"><i class="cord" aria-hidden="true"></i></div>
+  <div class="wrap tantra">
+    <svg class="yantra" viewBox="0 0 200 200" aria-hidden="true">
+      <path pathLength="1" d="M10 10H80V2H120V10H190V80H198V120H190V190H120V198H80V190H10V120H2V80H10Z"/>
+      <path pathLength="1" d="M18 18H182V182H18Z"/>
+      <circle pathLength="1" cx="100" cy="100" r="74"/>
+      <circle pathLength="1" cx="100" cy="100" r="62"/>
+      <path pathLength="1" d="M100 38Q112 26 100 14Q88 26 100 38M162 100Q174 112 186 100Q174 88 162 100M100 162Q88 174 100 186Q112 174 100 162M38 100Q26 88 14 100Q26 112 38 100M144 56Q160 54 162 38Q146 40 144 56M144 144Q146 160 162 162Q160 146 144 144M56 144Q40 146 38 162Q54 160 56 144M56 56Q54 40 38 38Q40 54 56 56"/>
+      <path pathLength="1" d="M100 44L152 130H48Z"/>
+      <path pathLength="1" d="M100 156L48 70H152Z"/>
+      <circle class="bindu" cx="100" cy="100" r="3.5"/>
+    </svg>
+    <ul class="vlist" id="vlist"></ul>
+  </div>
   <p class="draft wrap" data-draft="offeringsDraft" data-i="Offerings and rates are a sample. Photos are illustrative.|വഴിപാടുകളും നിരക്കും മാതൃക. ചിത്രങ്ങൾ താൽക്കാലികം."></p>
 </section>
 
@@ -237,6 +247,20 @@
     <p class="small"><span data-i="Kailasa paintings are illustrative|കൈലാസ ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്"></span> · <span data-i="Managed by the Kshetra Bharanasamithi|ക്ഷേത്ര ഭരണസമിതി"></span> · <a href="admin.html" data-i="Committee login|ഭരണസമിതി ലോഗിൻ"></a></p>
   </div>
 </footer>
+
+<div class="pop" id="pop" hidden>
+  <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="popT">
+    <button class="pop-x" id="popX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pop-img"><img id="popImg" alt=""></div>
+    <div class="pop-body">
+      <h2 id="popT"></h2>
+      <p id="popB"></p>
+      <div class="meter" id="popMeter"></div>
+      <div class="pop-act"><a class="btn" id="popCta" href="#seva"></a><button class="pop-later" id="popLater" data-i="Later|പിന്നീട്"></button></div>
+    </div>
+  </div>
+</div>
+<button class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script src="content.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>

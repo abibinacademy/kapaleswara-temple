@@ -61,7 +61,7 @@ a{color:inherit}
 </header>
 <main>
   <section>
-    <h2>Notice and popup</h2>
+    <h2>Top banner and contribution</h2>
     <p class="hint">Shows as the red banner at the top, and in the contribution section. Change the ID to show a new notice to people who closed the old one.</p>
     <label class="switch"><input type="checkbox" id="n_on"> Show the banner</label>
     <div class="g2">
@@ -73,8 +73,26 @@ a{color:inherit}
       <label>Text · English<textarea id="n_ben"></textarea></label>
     </div>
   </section>
+  <section>
+    <h2>Popup</h2>
+    <p class="hint">Opens once for each visitor, a few seconds after the page loads. Use it for a contribution drive or a special event. Change the ID to show it again to everyone.</p>
+    <label class="switch"><input type="checkbox" data-p="on"> Show the popup</label>
+    <div class="g2">
+      <label>Popup ID<input data-p="id"></label>
+      <label>Kind<select data-p="kind"><option value="seva">Contribution (shows the progress bar)</option><option value="event">Special event</option></select></label>
+      <label>Delay after the page opens (seconds)<input data-p="delay" type="number" min="0"></label>
+      <label>Image path (leave empty for none)<input data-p="img"></label>
+      <label>Title · മലയാളം<input data-p="title.ml"></label>
+      <label>Title · English<input data-p="title.en"></label>
+      <label>Text · മലയാളം<textarea data-p="body.ml"></textarea></label>
+      <label>Text · English<textarea data-p="body.en"></textarea></label>
+      <label>Button · മലയാളം<input data-p="cta.ml"></label>
+      <label>Button · English<input data-p="cta.en"></label>
+      <label>Button goes to (#seva, #utsavam or a link)<input data-p="href"></label>
+    </div>
+  </section>
   <section><h2>Daily timings</h2><p class="hint">24-hour time, e.g. 18:30. The first three rows are morning; the next three are evening.</p><div id="L_t"></div><button class="add" data-add="t">+ Add row</button></section>
-  <section><h2>Offerings</h2><p class="hint">Vazhipadu shown as cards.</p><div id="L_o"></div><button class="add" data-add="o">+ Add offering</button></section>
+  <section><h2>Offerings</h2><p class="hint">Vazhipadu shown as a list beside the yantra.</p><div id="L_o"></div><button class="add" data-add="o">+ Add offering</button></section>
   <section><h2>Festivals and special days</h2><p class="hint">Mark one as "Major" to give it the countdown.</p><div id="L_f"></div><button class="add" data-add="f">+ Add day</button></section>
   <section><h2>Updates</h2><p class="hint">Short news lines from the committee. Newest first.</p><div id="L_u"></div><button class="add" data-add="u">+ Add update</button></section>
 </main>
@@ -85,11 +103,12 @@ a{color:inherit}
 <script>
 {
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 let D;
 try { D = JSON.parse(localStorage.getItem('kk-content') || 'null'); } catch (e) {}
-if (!D || !D.name) D = clone(window.SITE_DEFAULT);
+D = D && D.name ? { ...clone(window.SITE_DEFAULT), ...D } : clone(window.SITE_DEFAULT);
 
 $('#gateF').addEventListener('submit', e => {
   e.preventDefault();
@@ -115,12 +134,18 @@ function load() {
   $('#n_on').checked = !!N.on; $('#n_id').value = N.id; $('#n_raised').value = N.raised || 0; $('#n_goal').value = N.goal || 0;
   $('#n_tml').value = N.title.ml; $('#n_ten').value = N.title.en; $('#n_bml').value = N.body.ml; $('#n_ben').value = N.body.en;
   Object.keys(cols).forEach(rows);
+  $$('[data-p]').forEach(el => { const v = el.dataset.p.split('.').reduce((o, k) => o?.[k], D.popup); el.type === 'checkbox' ? el.checked = !!v : el.value = v ?? ''; });
 }
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.k) {
     const r = D[lists[t.dataset.k]][+t.dataset.i];
     r[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? +t.value : t.value;
+    return;
+  }
+  if (t.dataset.p) {
+    const ks = t.dataset.p.split('.'), last = ks.pop(), o = ks.reduce((o, k) => o[k] ??= {}, D.popup);
+    o[last] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? +t.value : t.value;
     return;
   }
   const N = D.notice;

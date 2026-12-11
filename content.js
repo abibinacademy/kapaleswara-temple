@@ -1,8 +1,8 @@
 /* Site content. The admin page (admin.html) edits a copy of this object.
    Fields with "draft": true hold placeholder text until the committee confirms. */
 window.SITE_DEFAULT = {
-  name: { ml: "കാപാലേശ്വര ക്ഷേത്രം", en: "Kapaleswara Kshetram" },
-  deity: { ml: "ശ്രീ കാപാലേശ്വരൻ", en: "Sree Kapaleswaran" },
+  name: { ml: "കപാലേശ്വര ക്ഷേത്രം", en: "Kapaleswara Kshetram" },
+  deity: { ml: "ശ്രീ കപാലേശ്വരൻ", en: "Sree Kapaleswaran" },
   invocation: { ml: "ഓം നമഃ ശിവായ", en: "Om Namah Shivaya" },
   place: { ml: "ആഴ്ചവട്ടം, പി.ഒ. മാങ്കാവ്, കോഴിക്കോട് – 673007", en: "Azhchavattam, P.O. Mankavu, Kozhikode – 673007" },
   reg: "Reg. No. S. 79/06",
@@ -13,20 +13,57 @@ window.SITE_DEFAULT = {
   },
 
   tale: [
-    { h: { ml: "അഞ്ചാം ശിരസ്സ്", en: "The fifth head" },
-      p: { ml: "ആദിയിൽ സ്രഷ്ടാവായ ബ്രഹ്മാവിന് അഞ്ച് ശിരസ്സുകൾ ഉണ്ടായിരുന്നു. അഞ്ചാമത്തേതിൽ അഹങ്കാരം വളർന്നു. താനാണ് എല്ലാറ്റിനും മേലെ, ശിവനും മേലെ എന്ന് അത് പ്രഖ്യാപിച്ചു.",
-           en: "In the beginning Brahma the creator had five heads. In the fifth, pride grew. It declared that it stood above all things, above even Shiva." } },
-    { h: { ml: "ഭൈരവൻ", en: "Bhairava" },
-      p: { ml: "ശിവന്റെ മൗനത്തിൽ നിന്ന് ഉഗ്രരൂപിയായ ഭൈരവൻ ഉയർന്നു. ഒരു നഖം കൊണ്ട് ആ അഹങ്കാരശിരസ്സ് നുള്ളിയെടുത്തു. സൃഷ്ടി നിശ്ശബ്ദമായി.",
-           en: "Out of Shiva's silence rose Bhairava, fierce and wordless. With the nail of one finger he took the proud head away. All of creation fell still." } },
-    { h: { ml: "വീഴാത്ത കപാലം", en: "The skull that would not fall" },
-      p: { ml: "എന്നാൽ ആ കപാലം ഇടതുകൈപ്പത്തിയിൽ ഒട്ടിപ്പിടിച്ചു. ബ്രഹ്മഹത്യയുടെ ഭാരം ഭഗവാനും ചുമക്കണം. ബ്രഹ്മകപാലം ഭിക്ഷാപാത്രമാക്കി, ഭിക്ഷാടനനായി, ദുഃഖിതനായി, അദ്ദേഹം ലോകമെങ്ങും അലഞ്ഞു.",
-           en: "But the skull clung to his left palm. Even the Lord must carry what he takes. As Bhikshatana the beggar, Brahma's skull for his alms bowl, he wandered the world in silence and in sorrow." } },
-    { h: { ml: "കപാലമോചനം", en: "Kapalamochana" },
-      p: { ml: "ഒടുവിൽ കാശിയിൽ, ഗംഗാതീരത്ത്, കപാലം കൈയിൽ നിന്ന് വീണു. ആ തീർത്ഥം ഇന്നും കപാലമോചനം. അത് ചുമന്ന ഭഗവാനെ നാം കാപാലേശ്വരനായി വണങ്ങുന്നു: നമ്മുടെ അഹന്ത ഏറ്റുവാങ്ങുന്നവൻ.",
-           en: "At last, at Kashi on the Ganga, the skull fell from his hand. That tirtha is still called Kapalamochana. The Lord who bore it is worshipped as Kapaleswara: the one who takes our pride and carries it for us." } }
+    { img: "assets/img/t-brahma.webp",
+      h: { ml: "സ്രഷ്ടാവിന്റെ അഞ്ച് മുഖങ്ങൾ", en: "The creator's five faces" },
+      p: { ml: "ആദിയിൽ വിഷ്ണുവിന്റെ നാഭിയിൽ നിന്നുയർന്ന താമരയിലിരുന്ന് ബ്രഹ്മാവ് ലോകങ്ങളെ സൃഷ്ടിച്ചു. അദ്ദേഹത്തിന് അഞ്ച് മുഖങ്ങൾ ഉണ്ടായിരുന്നു: നാല് ദിക്കുകളിലേക്ക് നോക്കുന്ന നാലും, മുകളിലേക്ക് നോക്കുന്ന അഞ്ചാമത്തേതും. ആ അഞ്ചാം മുഖത്തിലൂടെ അഹങ്കാരം സംസാരിച്ചു തുടങ്ങി.",
+           en: "In the beginning Brahma sat on the lotus that rose from Vishnu's navel and made the worlds. He had five faces: four that watched the four directions, and a fifth that looked upward. Through that fifth face, pride began to speak." } },
+    { img: "assets/img/t-pillar.webp",
+      h: { ml: "അഗ്നിസ്തംഭവും കള്ളസാക്ഷിയും", en: "The pillar of fire" },
+      p: { ml: "ആരാണ് ശ്രേഷ്ഠൻ എന്നതിനെച്ചൊല്ലി ബ്രഹ്മാവും വിഷ്ണുവും തർക്കിച്ചു. അവർക്കിടയിൽ ആദിയും അന്തവുമില്ലാത്ത ഒരു അഗ്നിസ്തംഭം ഉയർന്നു. മൂലം തേടി വിഷ്ണു വരാഹമായി താഴേക്ക് കുഴിച്ചു; അഗ്രം തേടി ബ്രഹ്മാവ് ഹംസമായി മുകളിലേക്ക് പറന്നു. അറ്റം കണ്ടില്ലെന്ന് വിഷ്ണു വിനയത്തോടെ സമ്മതിച്ചു. എന്നാൽ ബ്രഹ്മാവിന്റെ അഞ്ചാം മുഖം അഗ്രം കണ്ടുവെന്ന് കള്ളം പറഞ്ഞു; മുകളിൽ നിന്ന് വീണുകൊണ്ടിരുന്ന ഒരു കൈതപ്പൂവിനെ കള്ളസാക്ഷിയാക്കി.",
+           en: "Brahma and Vishnu quarrelled over which of them was greater. Between them a pillar of fire blazed up, with no beginning and no end. Vishnu became a boar and dug down to find its root; Brahma became a swan and flew up to find its crown. Vishnu came back and humbly said he had found no end. But Brahma's fifth face lied that it had seen the top, and held up a falling ketaki flower as false witness." } },
+    { img: "assets/img/t-bhairava.webp",
+      h: { ml: "കാലഭൈരവൻ", en: "Kala Bhairava" },
+      p: { ml: "അഗ്നിസ്തംഭം പിളർന്ന് ശിവൻ പ്രത്യക്ഷനായി. ആ കള്ളത്തോടുള്ള കോപത്തിൽ നിന്ന് കാലം പോലെ കറുത്ത കാലഭൈരവൻ ഉയിർകൊണ്ടു. ഒരു വിരൽനഖം കൊണ്ട് കള്ളം പറഞ്ഞ ആ അഞ്ചാം ശിരസ്സ് അദ്ദേഹം നുള്ളിയെടുത്തു. ബ്രഹ്മാവിന്റെ അഹന്ത ശമിച്ചു; അന്നുമുതൽ അദ്ദേഹം ചതുർമുഖനായി.",
+           en: "The pillar split open and Shiva stood within the flame. From his anger at the lie rose Kala Bhairava, dark as time itself. With the nail of one finger he plucked off the fifth head, the one that had lied. Brahma's pride was broken, and from that day he has had four faces." } },
+    { img: "assets/img/t-kapala.webp",
+      h: { ml: "ഒട്ടിപ്പിടിച്ച കപാലം", en: "The skull that clung" },
+      p: { ml: "എന്നാൽ ബ്രഹ്മാവിന്റെ ശിരസ്സറുത്തത് ബ്രഹ്മഹത്യയായി, പാപങ്ങളിൽ ഏറ്റവും വലുത്. സ്വന്തം നിയമത്തിന് മേലെ നിൽക്കാൻ ഭഗവാനും തയ്യാറായില്ല. ആ കപാലം ഇടതുകൈപ്പത്തിയിൽ ഒട്ടിപ്പിടിച്ചു; എത്ര കുടഞ്ഞിട്ടും വീണില്ല. ബ്രഹ്മഹത്യ ഒരു ഭീകരനിഴലായി പിന്നാലെ കൂടി.",
+           en: "But to take Brahma's head was brahmahatya, the gravest of all sins, and the Lord would not place himself above his own law. The skull stuck fast to his left palm. However he shook it, it would not fall. Brahmahatya herself, a terrible shadow, followed close behind him." } },
+    { img: "assets/img/t-bhikshatana.webp",
+      h: { ml: "ഭിക്ഷാടനൻ", en: "The beggar of the worlds" },
+      p: { ml: "അങ്ങനെ ലോകനാഥൻ ഭിക്ഷാടനനായി: ഭസ്മം പൂശിയ ഒരു യാചകൻ, ബ്രഹ്മകപാലം ഭിക്ഷാപാത്രം. മൂന്ന് ലോകങ്ങളിലൂടെ, കാടുകളിലൂടെ, ഗ്രാമങ്ങളിലൂടെ, ദേവഗൃഹങ്ങളിലൂടെ ഓരോ വാതിലിലും ഭിക്ഷ യാചിച്ച് അദ്ദേഹം നടന്നു. എത്ര നൽകിയിട്ടും ആ പാത്രം നിറഞ്ഞില്ല. ഭഗവാന്റെ മുഖത്തെ ദുഃഖം ഇതാണ്.",
+           en: "So the lord of the universe became Bhikshatana, an ash-smeared beggar with Brahma's skull for his alms bowl. He walked the three worlds, through forests and villages and the houses of the gods, begging at every door. However much was given, the bowl never filled. This is the sorrow you see in his face." } },
+    { img: "assets/img/t-kashi.webp",
+      h: { ml: "കപാലമോചനം", en: "Kapalamochana" },
+      p: { ml: "ഒടുവിൽ അദ്ദേഹം ഗംഗാതീരത്തെ കാശിയിലെത്തി. പുണ്യനഗരത്തിലേക്ക് കടക്കാനാകാതെ ബ്രഹ്മഹത്യ അതിന്റെ അതിരിൽ വീണുപോയി. ഗംഗയിൽ സ്നാനം ചെയ്തപ്പോൾ കപാലം കൈയിൽ നിന്ന് ഊർന്നുവീണു. ആ തീർത്ഥം ഇന്നും കപാലമോചനം എന്നറിയപ്പെടുന്നു. ഭൈരവൻ കാശിയുടെ കാവൽക്കാരനായി അവിടെ തുടർന്നു.",
+           en: "At last he came to Kashi, on the Ganga. Brahmahatya could not enter the holy city and fell away at its edge. As he bathed in the river, the skull slipped from his hand. That tirtha is still called Kapalamochana, the release of the skull, and Bhairava stayed on as the guardian of Kashi." } },
+    { img: "assets/img/kailasa-shiva-sm.webp",
+      h: { ml: "കപാലേശ്വരൻ", en: "Kapaleswara" },
+      p: { ml: "കപാലം ചുമന്ന ആ ഭഗവാനാണ് കപാലേശ്വരൻ. നമുക്ക് ഉപേക്ഷിക്കാനാകാൻ വേണ്ടി അഹന്തയുടെ ഭാരം അദ്ദേഹം ചുമന്നു. ആഴ്ചവട്ടത്ത് ഭഗവാൻ ഈ ഭാവത്തിലാണ് കുടികൊള്ളുന്നത്. നിങ്ങളെ ഭാരപ്പെടുത്തുന്നതുമായി വരിക, അത് ഭഗവാന്റെ കൈകളിൽ ഏൽപ്പിച്ച് മടങ്ങുക.",
+           en: "The god who carried the skull is Kapaleswara, the Lord of the kapala. He bore the weight of pride so that we could set ours down. At Azhchavattam he is worshipped in this form. Come to him with whatever weighs on you, and leave it in his hands." } }
   ],
-  taleNote: { ml: "ശിവ, കൂർമ്മ, സ്കന്ദ പുരാണങ്ങളെ ആധാരമാക്കി. ബ്രഹ്മാവിന്റെ വീഴ്ചയുടെ കാരണം പാഠഭേദങ്ങളിൽ മാറുന്നു.", en: "Told after the Shiva, Kurma and Skanda Puranas. The reason for Brahma's fall differs from one telling to another." },
+  taleNote: { ml: "ശിവപുരാണം, കൂർമ്മപുരാണം, സ്കന്ദപുരാണം (കാശീഖണ്ഡം) എന്നിവയെ ആധാരമാക്കി. ചില പാഠങ്ങളിൽ ബ്രഹ്മാവിന്റെ അഹങ്കാരമോ അനാദരവോ മാത്രമാണ് കാരണം. ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്.", en: "Told after the Shiva Purana, Kurma Purana and the Kashi Khanda of the Skanda Purana. In some tellings Brahma's pride or disrespect alone is the cause. The paintings are illustrative." },
+
+  rare: {
+    intro: { ml: "ശിവനെ പല ഭാവങ്ങളിൽ ആരാധിക്കുന്നു. ബ്രഹ്മകപാലം ചുമന്ന കപാലേശ്വരനായി ആരാധിക്കുന്ന ക്ഷേത്രങ്ങൾ ഭാരതത്തിലാകെ വിരളമാണ്; കേരളത്തിൽ അതിലും വിരളം. ഈ കഥയുമായി ബന്ധപ്പെട്ട പ്രധാന ഇടങ്ങൾ:", en: "Shiva is worshipped in many forms. Temples that hold him as Kapaleswara, the bearer of Brahma's skull, are few across India and fewer still in Kerala. These are the places tied to this story:" },
+    list: [
+      { here: true, n: { ml: "കപാലേശ്വര ക്ഷേത്രം, ആഴ്ചവട്ടം", en: "Kapaleswara Kshetram, Azhchavattam" }, r: { ml: "കോഴിക്കോട്, കേരളം", en: "Kozhikode, Kerala" }, d: { ml: "ഭഗവാനെ കപാലേശ്വരനായിത്തന്നെ ആരാധിക്കുന്നു: കേരളത്തിൽ അപൂർവമായ സങ്കൽപ്പം.", en: "Shiva is worshipped as Kapaleswara himself, a form rarely held in Kerala." } },
+      { n: { ml: "കപാലീശ്വരർ ക്ഷേത്രം, മൈലാപ്പൂർ", en: "Kapaleeshwarar, Mylapore" }, r: { ml: "ചെന്നൈ, തമിഴ്നാട്", en: "Chennai, Tamil Nadu" }, d: { ml: "ഏറ്റവും പ്രസിദ്ധം. നായനാർ സന്ന്യാസിമാർ പാടിയ ക്ഷേത്രം.", en: "The best known, sung by the Nayanar saints." } },
+      { n: { ml: "കണ്ടിയൂർ (ബ്രഹ്മശിരഃകണ്ടീശ്വരർ)", en: "Kandiyur (Brahma Sirakandeeswarar)" }, r: { ml: "തഞ്ചാവൂർ, തമിഴ്നാട്", en: "Thanjavur, Tamil Nadu" }, d: { ml: "അഷ്ടവീരട്ടാനങ്ങളിൽ ഒന്ന്: ബ്രഹ്മശിരസ്സ് നീക്കിയ ഇടമെന്ന് വിശ്വാസം.", en: "One of the eight Veerattanam shrines, held to be where Brahma's head was taken." } },
+      { n: { ml: "കപാലമോചനം, കാലഭൈരവ ക്ഷേത്രം", en: "Kapalamochana and Kala Bhairava" }, r: { ml: "വാരാണസി, ഉത്തർപ്രദേശ്", en: "Varanasi, Uttar Pradesh" }, d: { ml: "കപാലം വീണ തീർത്ഥം. ഭൈരവൻ കാശിയുടെ കാവൽക്കാരൻ.", en: "The tirtha where the skull fell. Bhairava guards Kashi." } },
+      { n: { ml: "കപാലമോചനം, പുരി", en: "Kapal Mochan, Puri" }, r: { ml: "ഒഡീഷ", en: "Odisha" }, d: { ml: "കപാലമോചനവുമായി ബന്ധപ്പെട്ട മറ്റൊരു തീർത്ഥം.", en: "Another tirtha tied to the skull's release." } },
+      { n: { ml: "കപാലേശ്വർ മഹാദേവ്, നാസിക്", en: "Kapaleshwar Mahadev, Nashik" }, r: { ml: "മഹാരാഷ്ട്ര", en: "Maharashtra" }, d: { ml: "ലിംഗത്തിന് മുന്നിൽ നന്ദിയില്ലാത്ത അപൂർവ ക്ഷേത്രം.", en: "Rare for having no Nandi before the linga." } },
+      { n: { ml: "തൃക്കപാലീശ്വരം (നിരണം, നാദാപുരം, കടച്ചിറ)", en: "Thrikkapaleeswaram (Niranam, Nadapuram, Kadachira)" }, r: { ml: "കേരളം", en: "Kerala" }, d: { ml: "108 ശിവാലയങ്ങളിൽ ഈ പേര് വഹിക്കുന്നവ. നിരണത്ത് ദക്ഷിണാമൂർത്തിയായി ആരാധന.", en: "Three of the 108 Shivalayas carry the name; at Niranam the Lord is worshipped as Dakshinamurthy." } }
+    ]
+  },
+
+  popup: {
+    on: true, id: "thidappally-2026-pop", delay: 4, kind: "seva",
+    img: "assets/img/k-sreekovil.webp",
+    title: { ml: "തിടപ്പള്ളി നവീകരണത്തിൽ പങ്കുചേരൂ", en: "Help renew the Thidappally" },
+    body: { ml: "ഭഗവാന്റെ നിവേദ്യം ഒരുക്കുന്ന തിടപ്പള്ളി നവീകരിക്കുകയാണ്. ഓരോ സംഭാവനയും ഒരു വിളക്കാണ്.", en: "The sacred kitchen where the Lord's nivedyam is cooked is being renewed. Every gift is a lamp lit for him." },
+    cta: { ml: "ഇപ്പോൾ സംഭാവന ചെയ്യാം", en: "Contribute now" }, href: "#seva"
+  },
 
   gallery: [
     { img: "assets/img/k-sreekovil.webp", cap: { ml: "സന്ധ്യയിലെ ശ്രീകോവിൽ", en: "The sreekovil at dusk" }, w: "wide" },
@@ -51,7 +88,7 @@ window.SITE_DEFAULT = {
 
   about: {
     ml: [
-      "കോഴിക്കോട് നഗരത്തിനടുത്ത് മാങ്കാവിലെ ആഴ്ചവട്ടത്താണ് ശ്രീ കാപാലേശ്വര ക്ഷേത്രം. കപാലം കയ്യിലേന്തിയ ശിവനായ കാപാലേശ്വരനാണ് ഇവിടത്തെ സങ്കൽപ്പം.",
+      "കോഴിക്കോട് നഗരത്തിനടുത്ത് മാങ്കാവിലെ ആഴ്ചവട്ടത്താണ് ശ്രീ കപാലേശ്വര ക്ഷേത്രം. കപാലം കയ്യിലേന്തിയ ശിവനായ കപാലേശ്വരനാണ് ഇവിടത്തെ സങ്കൽപ്പം.",
       "ചതുരശ്രീകോവിലിൽ ശിവലിംഗപ്രതിഷ്ഠ. ചുറ്റമ്പലവും നമസ്കാരമണ്ഡപവും ഉണ്ട്. ഗണപതി ഉൾപ്പെടെയുള്ള ഉപദേവതകൾക്ക് പ്രത്യേക ശ്രീകോവിലുകൾ."
     ],
     en: [
@@ -60,11 +97,11 @@ window.SITE_DEFAULT = {
     ]
   },
   facts: [
-    { k: { ml: "പ്രതിഷ്ഠ", en: "Deity" }, v: { ml: "ശിവലിംഗം · കാപാലേശ്വരൻ", en: "Shivalinga · Kapaleswara" } },
+    { k: { ml: "പ്രതിഷ്ഠ", en: "Deity" }, v: { ml: "ശിവലിംഗം · കപാലേശ്വരൻ", en: "Shivalinga · Kapaleswara" } },
     { k: { ml: "ശ്രീകോവിൽ", en: "Sreekovil" }, v: { ml: "ചതുരം", en: "Square (chathura)" } },
     { k: { ml: "ഉപദേവത", en: "Upadevata" }, v: { ml: "ഗണപതി", en: "Ganapathy" } },
     { k: { ml: "പ്രധാന ദിവസം", en: "Sacred day" }, v: { ml: "തിങ്കൾ, പ്രദോഷം", en: "Monday, Pradosham" } },
-    { k: { ml: "അപൂർവത", en: "Rare" }, v: { ml: "കപാലീശ്വര സങ്കൽപ്പം കേരളത്തിൽ വിരളം", en: "Few Kerala shrines worship Shiva as Kapaleeswara" } }
+    { k: { ml: "അപൂർവത", en: "Rare" }, v: { ml: "കപാലേശ്വര സങ്കൽപ്പം കേരളത്തിൽ വിരളം", en: "Few Kerala shrines worship Shiva as Kapaleswara" } }
   ],
 
   timings: [

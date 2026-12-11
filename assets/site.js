@@ -104,13 +104,13 @@ function render() {
 
   tick(now);
   
-  const ev = {}; S.festivals.forEach(f => ev[f.d] = f);
-  $('#week').innerHTML = [...Array(7)].map((_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), f = ev[iso(d)] || S.weekly.find(w => w.dow === d.getDay());
-    return `<li class="${i ? '' : 'today'} ${f ? 'has' : ''}"><span class="wd">${esc(d.toLocaleDateString(loc(), { weekday: 'short' }))}</span><span class="dn">${d.getDate()}</span><span class="ev">${f ? esc(pick(f)) : ''}</span></li>`;
-  }).join('');
 
-  $('#ola').innerHTML = '<i class="cord" aria-hidden="true"></i>' + S.offerings.map(o => `<article class="leaf"><i class="hole"></i>${o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy">` : ''}<div class="lt"><h4>${esc(o.ml)}</h4><span class="en">${esc(o.en)}</span><p>${esc(pick(o.d))}</p></div><b class="pr">${inr(o.p)}<small>${ml() ? 'മുതൽ' : 'onwards'}</small></b><i class="hole r"></i></article>`).join('');
+  $('#vlist').innerHTML = S.offerings.map(o => `<li><i class="tri" aria-hidden="true"></i><span class="vn"><b>${esc(o.ml)}</b><em>${esc(o.en)}</em><small>${esc(pick(o.d))}</small></span><span class="vp">${inr(o.p)}</span></li>`).join('');
+  const T = S.tale || [];
+  $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i ? '' : 'on'}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+  $('.katha').style.setProperty('--n', T.length);
+  $('#rareList').innerHTML = (S.rare?.list || []).map(r => `<li class="${r.here ? 'here' : ''}"><span class="rr">${esc(pick(r.r))}</span><b>${esc(pick(r.n))}</b><p>${esc(pick(r.d))}</p>${r.here ? `<i class="you">${ml() ? 'ഇവിടെ' : 'You are here'}</i>` : ''}</li>`).join('');
+  renderPop();
   $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i ? '' : 'on'}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
   $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i ? '' : 'on'}"></li>`).join('');
   $('#mosaic').innerHTML = (S.gallery || []).map((g, i) => `<figure class="tile g${i} ${esc(g.w || '')}"><div class="ph"><img src="${esc(g.img)}" alt="${esc(pick(g.cap))}" loading="lazy"></div><figcaption>${esc(pick(g.cap))}</figcaption></figure>`).join('');
@@ -235,17 +235,18 @@ function scrollScenes() {
     lis.forEach((li, i) => li.style.setProperty('--p', Math.max(0, Math.min(1, v - i)).toFixed(3)));
   } });
   G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
-  // the tale: four scenes; the skull draws, cracks, burns, then falls away
+  // the tale: one painting and one passage per scene
   ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
     const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = Math.min(n - 1, Math.floor(v));
     lis.forEach((li, i) => li.classList.toggle('on', i === c));
+    $$('#kathaArt img').forEach((im, i) => im.classList.toggle('on', i === c));
     $$('#kathaDots li').forEach((li, i) => li.classList.toggle('on', i <= c));
     $('.katha').style.setProperty('--k', s.progress.toFixed(3));
   } });
   // the day: sky follows scroll from 4:30 am to 8:30 pm
   ST.create({ trigger: '.dinam', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => { dinamP = s.progress; renderDinam(dinamP); } });
-  // palm leaves fan open from a tied bundle
-  G.fromTo('.leaf', { y: (i) => -i * 96, rotate: 0 }, { y: 0, rotate: (i) => (i % 2 ? .8 : -.8), ease: 'none', scrollTrigger: { trigger: '#ola', start: 'top 85%', end: 'center 55%', scrub: true } });
+  // the yantra draws itself line by line
+  G.fromTo('.yantra', { '--y': 0 }, { '--y': 1, ease: 'none', scrollTrigger: { trigger: '.tantra', start: 'top 80%', end: 'bottom 70%', scrub: true } });
   // photographs surface out of the mist
   $$('.tile').forEach((t, i) => {
     G.fromTo(t.querySelector('.ph'), { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut', delay: (i % 3) * .12, scrollTrigger: { trigger: t, start: 'top 88%' } });
@@ -257,9 +258,9 @@ function scrollScenes() {
 }
 
 /* fog density per section */
-const farMap = { katha: .35, gallery: .1, hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
-const snowMap = { katha: .6, gallery: .3, hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
-const fogMap = { katha: .7, gallery: .4, pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
+const farMap = { katha: .35, rare: .2, gallery: .1, hero: 0, sthalam: .14, pancha: .08, darshan: .18, vazhi: .12, utsavam: 0, seva: .22, news: .3, visit: .42, foot: 0 };
+const snowMap = { katha: .6, rare: .4, gallery: .3, hero: 1, sthalam: .45, pancha: .2, darshan: .3, vazhi: .25, utsavam: .1, seva: .35, news: .4, visit: .8, foot: 1 };
+const fogMap = { katha: .7, rare: .5, gallery: .4, pancha: .3, hero: 1, sthalam: .55, darshan: .4, vazhi: .5, utsavam: .15, seva: .45, news: .55, visit: .9 };
 const fogIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const k = e.target.classList[0];
@@ -328,6 +329,41 @@ function ringBell() {
   } catch (e) {}
 }
 
+/* ---------- popup: one appeal or event, shown once per id ---------- */
+function renderPop() {
+  const P = S.popup; if (!P) return;
+  $('#popImg').src = P.img || ''; $('.pop-img').hidden = !P.img;
+  $('#popT').textContent = pick(P.title); $('#popB').textContent = pick(P.body);
+  $('#popCta').textContent = pick(P.cta); $('#popCta').href = P.href || '#seva';
+  const N = S.notice;
+  $('#popMeter').innerHTML = P.kind === 'seva' && N.goal ? `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.round(N.raised / N.goal * 100))}%"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>` : '';
+}
+const pop = $('#pop');
+let popLast = null;
+function openPop() {
+  const P = S.popup;
+  let seen = false; try { seen = localStorage.getItem('kk-pop') === P?.id; } catch (e) {}
+  if (!P || !P.on || seen) return;
+  popLast = document.activeElement; pop.hidden = false; lenis?.stop();
+  requestAnimationFrame(() => pop.classList.add('show'));
+  $('#popCta').focus({ preventScroll: true });
+}
+function closePop() {
+  if (pop.hidden) return;
+  try { localStorage.setItem('kk-pop', S.popup.id); } catch (e) {}
+  pop.classList.remove('show'); lenis?.start();
+  setTimeout(() => { pop.hidden = true; popLast?.focus?.({ preventScroll: true }); }, 400);
+}
+$('#popX').addEventListener('click', closePop);
+$('#popLater').addEventListener('click', closePop);
+$('#popCta').addEventListener('click', closePop);
+pop.addEventListener('click', e => { if (e.target === pop) closePop(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+
+const toTop = $('#toTop');
+addEventListener('scroll', () => { const on = scrollY > innerHeight * 1.2; if (toTop.hidden === on) toTop.hidden = !on; }, { passive: true });
+toTop.addEventListener('click', () => lenis ? lenis.scrollTo(0, { duration: 1.8 }) : scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+
 /* ---------- the nada opens ---------- */
 function intro() {
   const nada = $('#nada');
@@ -340,6 +376,7 @@ function intro() {
     try { sessionStorage.setItem('kk-nada', '1'); } catch (e) {}
     smooth(); scrollScenes(); heroIn(false);
     setTimeout(showBanner, 1600);
+    setTimeout(openPop, 1000 * (S.popup?.delay ?? 4));
   };
   if (seen || still) { finish(); return; }
   const o = { duration: 900, fill: 'forwards', easing: 'ease-out' };
