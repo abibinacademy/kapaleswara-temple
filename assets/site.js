@@ -47,9 +47,11 @@ function renderDinam(p) {
   const [m0, t0, h0] = SKY[k - 1], [m1, t1, h1] = SKY[k], f = Math.max(0, Math.min(1, (m - m0) / (m1 - m0)));
   const sky = $('#sky'); if (!sky) return;
   sky.style.setProperty('--top', mix(t0, t1, f)); sky.style.setProperty('--hor', mix(h0, h1, f));
-  const day = m > 360 && m < 1110, a = Math.PI * (day ? 1 - (m - 360) / 750 : (m < 360 ? .25 + (360 - m) / 360 * .5 : .25 + (m - 1110) / 120 * .5));
+  const day = m > 360 && m < 1110, a = Math.PI * (day ? 1 - (m - 360) / 750 : (m < 360 ? .25 + (360 - m) / 360 * .5 : .375 - (m - 1110) / 120 * .125));
   const orb = $('#orb'); orb.classList.toggle('moon', !day);
   orb.style.left = (50 + 40 * Math.cos(a)) + '%'; orb.style.top = (78 - 58 * Math.sin(a)) + '%';
+  // sun and moon swap places at 6:00 and 18:30: fade through the swap so nothing jumps back across the sky
+  orb.style.opacity = Math.min(1, Math.abs(m - 360) / 20, Math.abs(m - 1110) / 20);
   sky.style.setProperty('--dark', day ? 0 : 1);
   const i = T.reduce((r, t, n) => toMin(t.t) <= m ? n : r, 0), mm = Math.round(m), c = clock(`${Math.floor(mm / 60)}:${mm % 60}`);
   $('#dTime').innerHTML = `${c.hm}<small>${c.ap}</small>`;
@@ -130,7 +132,7 @@ function render() {
   $('#year').innerHTML = F.map(f => `<li class="${f.major ? 'major' : ''} ${f.d < today ? 'past' : ''}"><span class="d">${pd(f.d).getDate()}<small>${esc(pd(f.d).toLocaleDateString(loc(), { month: 'long', year: 'numeric' }))}</small></span><b>${esc(pick(f))}</b><span>${esc(pick(f.n))}</span></li>`).join('');
 
   const N = S.notice;
-  if (N.goal) {
+  if (N.goal && !N.draft) {
     const pc = Math.min(100, Math.round(N.raised / N.goal * 100));
     $('#meter').innerHTML = `<div class="bar"><div class="fill" data-w="${pc}"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>`;
     requestAnimationFrame(() => meterIO.observe($('#meter')));
@@ -209,7 +211,7 @@ function heroIn(quick) {
   if (!quick) { if (heroDone) return; heroDone = true; }
   G.fromTo('.h-name .w>span', { yPercent: 110 }, { yPercent: 0, duration: quick ? .7 : 1.4, ease: 'expo.out', stagger: .08 });
   if (!quick) {
-    G.from('.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
+    G.from('.hero .om-sym,.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
     // Kailasa surfaces out of the dark, the god last
     G.fromTo('.k-stage', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
     G.from('.k-moon', { opacity: 0, scale: .6, duration: 3.6, ease: 'power2.out', delay: .6 });
@@ -235,9 +237,9 @@ function scrollScenes() {
   // linga opens like an eye
   G.fromTo('.iris', { clipPath: 'circle(8% at 50% 50%)' }, { clipPath: 'circle(70% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'center 50%', scrub: true } });
   G.fromTo('.iris img', { scale: 1.6 }, { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'bottom 30%', scrub: true } });
-  // the five syllables light one after another as you descend
+  // Om lights first, then the five syllables one after another as you descend
   ST.create({ trigger: '.pancha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const lis = $$('#syl li'), n = lis.length, v = s.progress * (n + .6);
+    const lis = [$('#panchaOm'), ...$$('#syl li')], n = lis.length, v = s.progress * (n + .6);
     lis.forEach((li, i) => li.style.setProperty('--p', Math.max(0, Math.min(1, v - i)).toFixed(3)));
   } });
   G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
@@ -416,7 +418,7 @@ function renderPop() {
   $('#popT').textContent = pick(P.title); $('#popB').textContent = pick(P.body);
   $('#popCta').textContent = pick(P.cta); $('#popCta').href = P.href || '#seva';
   const N = S.notice;
-  $('#popMeter').innerHTML = P.kind === 'seva' && N.goal ? `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.round(N.raised / N.goal * 100))}%"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>` : '';
+  $('#popMeter').innerHTML = P.kind === 'seva' && N.goal && !N.draft ? `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.round(N.raised / N.goal * 100))}%"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>` : '';
 }
 const pop = $('#pop');
 let popLast = null;

@@ -41,3 +41,29 @@ The admin page (demo PIN 1008) saves edits to the browser's localStorage under `
 - **The tale.** The section is pinned while you scroll through it. One wheel gesture or one swipe moves exactly one scene, and the ▲ ▼ buttons do the same. Past the first or last scene, the page scrolls on as usual. This works through Lenis's `virtualScroll` hook (`kStep` in `site.js`).
 - **Popup.** It shows one appeal or event once per popup id (`kk-pop` in localStorage), a few seconds after the doors open.
 - **Reduced motion.** If the visitor's device asks for reduced motion, the pinned scenes become a plain scrolling page and the arrows are hidden.
+
+## Publishing
+
+The site is published for the time being at https://kapaleswara.abibinacademy.com, on the shared London server (`abibin-eu-shared`, 13.134.253.255). nginx serves the files from `/srv/kapaleswara/current`.
+
+To publish the current working folder:
+
+```
+aws login --profile abibin --region eu-west-2
+./deploy/deploy.sh
+```
+
+To roll back, point `/srv/kapaleswara/current` at an older folder in `/srv/kapaleswara/releases`.
+
+First-time setup, once the DNS A record points at the server:
+
+```
+sudo install -d -o ubuntu -g ubuntu /srv/kapaleswara /srv/kapaleswara/releases
+sudo certbot certonly --webroot -w /var/www/html -d kapaleswara.abibinacademy.com
+# copy deploy/nginx.conf to /etc/nginx/sites-available/kapaleswara and link it in sites-enabled
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+When the temple gets its own domain, change the host in `index.html` (canonical and `og:` tags), `deploy/nginx.conf` and `deploy/deploy.sh`, and remove the `X-Robots-Tag` line so search engines can list the site.
+
+While `notice.draft` is `true` in `content.js`, the donation meter stays hidden. Put in the real figures and set it to `false` to show it.
