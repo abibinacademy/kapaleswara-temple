@@ -49,17 +49,17 @@ window.SITE_DEFAULT = {
   refs: {
     note: { ml: "കഥയും ക്ഷേത്രപ്പട്ടികയും പ്രസിദ്ധീകരിച്ച പുരാണങ്ങളിൽ നിന്നും ലേഖനങ്ങളിൽ നിന്നും ശേഖരിച്ചതാണ്; ഈ ക്ഷേത്രത്തിന്റെ സ്വന്തം രേഖകളിൽ നിന്നല്ല. പാഠഭേദങ്ങളുണ്ട്, ചില വിവരങ്ങൾ തെറ്റാവാം. തിരുത്തുകൾ ക്ഷേത്ര ഓഫീസിൽ അറിയിക്കുക.", en: "The tale and the list of shrines are gathered from published Puranas and articles, not from this temple's own records. Tellings differ and some details may be wrong. Please send corrections to the temple office." },
     list: [
-    { t: "Shiva Purana (Vidyeshvara and Rudra Samhitas)", u: "https://en.wikipedia.org/wiki/Shiva_Purana" },
-    { t: "Kurma Purana", u: "https://en.wikipedia.org/wiki/Kurma_Purana" },
-    { t: "Skanda Purana, Kashi Khanda", u: "https://en.wikipedia.org/wiki/Skanda_Purana" },
-    { t: "Bhikshatana", u: "https://en.wikipedia.org/wiki/Bhikshatana" },
-    { t: "Bhairava", u: "https://en.wikipedia.org/wiki/Bhairava" },
-    { t: "Kapaleeshwarar Temple, Mylapore", u: "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple" },
-    { t: "Kandiyur and the Ashta Veerattanam shrines", u: "https://en.wikipedia.org/wiki/Kandiyur" },
-    { t: "Niranam and Thrikkapaleeswaram", u: "https://en.wikipedia.org/wiki/Niranam" },
-    { t: "Kapaleshwar Mahadev, Nashik: hindu-blog.com, nashikdiary.com", u: "" },
-    { t: "Kapal Mochan, Puri: bhaktibharat.com", u: "" },
-    { t: "“The Skull Sutra”, Open Magazine", u: "" }
+    { t: "Shiva Purana (Vidyeshvara and Rudra Samhitas)", ml: "ശിവപുരാണം (വിദ്യേശ്വര, രുദ്ര സംഹിതകൾ)", u: "https://en.wikipedia.org/wiki/Shiva_Purana" },
+    { t: "Kurma Purana", ml: "കൂർമ്മപുരാണം", u: "https://en.wikipedia.org/wiki/Kurma_Purana" },
+    { t: "Skanda Purana, Kashi Khanda", ml: "സ്കന്ദപുരാണം, കാശീഖണ്ഡം", u: "https://en.wikipedia.org/wiki/Skanda_Purana" },
+    { t: "Bhikshatana", ml: "ഭിക്ഷാടനമൂർത്തി", u: "https://en.wikipedia.org/wiki/Bhikshatana" },
+    { t: "Bhairava", ml: "ഭൈരവൻ", u: "https://en.wikipedia.org/wiki/Bhairava" },
+    { t: "Kapaleeshwarar Temple, Mylapore", ml: "കപാലീശ്വര ക്ഷേത്രം, മൈലാപ്പൂർ", u: "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple" },
+    { t: "Kandiyur and the Ashta Veerattanam shrines", ml: "കണ്ടിയൂരും അഷ്ടവീരട്ടാന ക്ഷേത്രങ്ങളും", u: "https://en.wikipedia.org/wiki/Kandiyur" },
+    { t: "Niranam and Thrikkapaleeswaram", ml: "നിരണവും തൃക്കപാലീശ്വരവും", u: "https://en.wikipedia.org/wiki/Niranam" },
+    { t: "Kapaleshwar Mahadev, Nashik: hindu-blog.com, nashikdiary.com", ml: "കപാലേശ്വർ മഹാദേവ്, നാസിക്: hindu-blog.com, nashikdiary.com", u: "" },
+    { t: "Kapal Mochan, Puri: bhaktibharat.com", ml: "കപാൽ മോചൻ, പുരി: bhaktibharat.com", u: "" },
+    { t: "“The Skull Sutra”, Open Magazine", ml: "“ദ സ്കൾ സൂത്ര”, ഓപ്പൺ മാഗസിൻ", u: "" }
     ]
   },
   taleNote: { ml: "ശിവപുരാണം, കൂർമ്മപുരാണം, സ്കന്ദപുരാണം (കാശീഖണ്ഡം) എന്നിവയെ ആധാരമാക്കി. ചില പാഠങ്ങളിൽ ബ്രഹ്മാവിന്റെ അഹങ്കാരമോ അനാദരവോ മാത്രമാണ് കാരണം. ചിത്രങ്ങൾ മാതൃകാ ചിത്രങ്ങളാണ്. ആധാരങ്ങൾ പേജിന്റെ അടിയിൽ.", en: "Told after the Shiva Purana, Kurma Purana and the Kashi Khanda of the Skanda Purana. In some tellings Brahma's pride or disrespect alone is the cause. The paintings are illustrative. Sources are listed at the foot of the page." },
@@ -86,11 +86,11 @@ window.SITE_DEFAULT = {
   },
 
   gallery: [
-    { img: "assets/img/k-sreekovil.webp", cap: { ml: "സന്ധ്യയിലെ ശ്രീകോവിൽ", en: "The sreekovil at dusk" }, w: "wide" },
-    { img: "assets/img/k-deepam.webp", cap: { ml: "ദീപസ്തംഭം", en: "The deepastambham" }, w: "tall" },
-    { img: "assets/img/k-kulam.webp", cap: { ml: "പുലരിയിലെ ക്ഷേത്രക്കുളം", en: "The temple pond at dawn" }, w: "tall" },
+    { img: "assets/img/k-akam.webp", cap: { ml: "സന്ധ്യാദീപം തെളിഞ്ഞ നാലമ്പലം", en: "The nalambalam, lamps lit at dusk" }, w: "wide" },
+    { img: "assets/img/k-nada.webp", cap: { ml: "നട തുറന്ന ശ്രീകോവിൽ", en: "The sreekovil, nada open" }, w: "tall" },
+    { img: "assets/img/k-aal.webp", cap: { ml: "ആൽത്തറയിലെ സന്ധ്യാദീപം", en: "Lamps around the banyan at dusk" }, w: "tall" },
     { img: "assets/img/k-vilakku.webp", cap: { ml: "വിളക്കുമാടം", en: "The vilakkumadam" }, w: "wide" },
-    { img: "assets/img/courtyard.webp", cap: { ml: "ശിവരാത്രി രാവ്", en: "Shivaratri night" }, w: "wide" }
+    { img: "assets/img/k-sreekovil.webp", cap: { ml: "സന്ധ്യയിലെ ശ്രീകോവിൽ", en: "The sreekovil at dusk" }, w: "wide" }
   ],
   galleryDraft: true,
   geo: { lat: 11.237134, lng: 75.80091 },
@@ -167,7 +167,7 @@ window.SITE_DEFAULT = {
     { d: "2026-11-16", ml: "മണ്ഡലകാല വിശേഷാൽ പൂജകൾ ആരംഭിച്ചു", en: "Mandala season poojas have begun" }
   ],
 
-  bank: { name: "Kapaleswara Kshethra Seva Samithi", no: "18390200013030", ifsc: "FDRL0001839", branch: "Federal Bank, Kallai Road, Kozhikode" },
+  bank: { name: "Kapaleswara Kshethra Seva Samithi", no: "18390200013030", ifsc: "FDRL0001839", branch: "Federal Bank, Kallai Road, Kozhikode", branchMl: "ഫെഡറൽ ബാങ്ക്, കല്ലായി റോഡ്, കോഴിക്കോട്" },
   upi: "kapaleswara2026qr@fbl",
 
   map: "https://maps.app.goo.gl/hqmTJ9Xe6EaigBQt9",

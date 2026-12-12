@@ -187,7 +187,7 @@ body.ml .reveal{font-family:var(--dML);font-weight:500;font-size:clamp(23px,3vw,
 .reveal .wd{opacity:.14;transition:none}
 .sthalam-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,110px);align-items:center;margin-top:clamp(70px,10vw,140px)}
 .iris{margin:0;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px #d6a75c33,0 50px 100px -40px #000}
-.iris img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.iris img{width:100%;height:100%;object-fit:cover;object-position:50% 66%;transform:scale(1.15)}
 .about2{color:var(--ash);margin:0 0 34px;max-width:52ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
 .facts div{background:var(--night);padding:20px 22px}

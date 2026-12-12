@@ -81,7 +81,7 @@ const PANCHA = [
   { s: 'യ', en: 'Ya', e: { ml: 'ആകാശം', en: 'Space' } }
 ];
 function renderPancha() {
-  $('#syl').innerHTML = PANCHA.map(p => `<li><b>${p.s}</b><span>${p.en}<small>${esc(pick(p.e))}</small></span></li>`).join('');
+  $('#syl').innerHTML = PANCHA.map(p => `<li><b>${p.s}</b><span>${ml() ? '' : p.en}<small>${esc(pick(p.e))}</small></span></li>`).join('');
   $('#panchaNote').textContent = ml()
     ? 'പഞ്ചാക്ഷരം. അഞ്ച് അക്ഷരങ്ങൾ, പഞ്ചഭൂതങ്ങൾ. ഓരോന്നും ഭഗവാന്റെ ഒരു ഭാവം.'
     : 'The Panchakshara. Five syllables for the five elements, each one a face of the Lord.';
@@ -93,6 +93,8 @@ function render() {
   document.body.classList.toggle('ml', ml());
   $$('[data-t]').forEach(e => e.textContent = pick(get(e.dataset.t)));
   $$('[data-i]').forEach(e => e.textContent = e.dataset.i.split('|')[ml() ? 1 : 0]);
+  $$('[data-al]').forEach(e => e.setAttribute('aria-label', e.dataset.al.split('|')[ml() ? 1 : 0]));
+  $$('[data-alt]').forEach(e => e.alt = e.dataset.alt.split('|')[ml() ? 1 : 0]);
   $$('[data-draft]').forEach(e => e.hidden = !S[e.dataset.draft]);
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === L));
 
@@ -105,12 +107,12 @@ function render() {
   tick(now);
   
 
-  $('#vlist').innerHTML = S.offerings.map(o => `<li><i class="tri" aria-hidden="true"></i><span class="vn"><b>${esc(o.ml)}</b><em>${esc(o.en)}</em><small>${esc(pick(o.d))}</small></span><span class="vp">${inr(o.p)}</span></li>`).join('');
+  $('#vlist').innerHTML = S.offerings.map(o => `<li><i class="tri" aria-hidden="true"></i><span class="vn"><b>${esc(o.ml)}</b>${ml() ? '' : `<em>${esc(o.en)}</em>`}<small>${esc(pick(o.d))}</small></span><span class="vp">${inr(o.p)}</span></li>`).join('');
   const T = S.tale || [];
   $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i ? '' : 'on'}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
   $('.katha').style.setProperty('--n', T.length);
   $('#rareList').innerHTML = (S.rare?.list || []).map(r => `<li class="${r.here ? 'here' : ''}"><span class="rr">${esc(pick(r.r))}</span><b>${esc(pick(r.n))}</b><p>${esc(pick(r.d))}</p>${r.here ? `<i class="you">${ml() ? 'ഇവിടെ' : 'You are here'}</i>` : ''}</li>`).join('');
-  $('#refList').innerHTML = (S.refs?.list || []).map(r => `<li>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>` : esc(r.t)}</li>`).join('');
+  $('#refList').innerHTML = (S.refs?.list || []).map(r => `<li>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(ml() && r.ml || r.t)}</a>` : esc(ml() && r.ml || r.t)}</li>`).join('');
   renderPop();
   $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i ? '' : 'on'}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
   $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i ? '' : 'on'}"></li>`).join('');
@@ -135,7 +137,7 @@ function render() {
     requestAnimationFrame(() => meterIO.observe($('#meter')));
   } else $('#meter').innerHTML = '';
   const B = S.bank, cp = ml() ? 'പകർത്തുക' : 'Copy';
-  $('#acct').innerHTML = [[ml() ? 'അക്കൗണ്ട്' : 'Account', B.name], [ml() ? 'നമ്പർ' : 'Number', B.no, 1], ['IFSC', B.ifsc, 1], [ml() ? 'ശാഖ' : 'Branch', B.branch]]
+  $('#acct').innerHTML = [[ml() ? 'അക്കൗണ്ട്' : 'Account', B.name], [ml() ? 'നമ്പർ' : 'Number', B.no, 1], ['IFSC', B.ifsc, 1], [ml() ? 'ശാഖ' : 'Branch', ml() && B.branchMl || B.branch]]
     .map(r => `<dt>${r[0]}</dt><dd>${esc(r[1])}${r[2] ? `<button class="copy" data-c="${esc(r[1])}">${cp}</button>` : ''}</dd>`).join('');
   $('#upiId').innerHTML = `UPI · ${esc(S.upi)} <button class="copy" data-c="${esc(S.upi)}">${cp}</button>`;
   $('#upiBtn').href = `upi://pay?pa=${encodeURIComponent(S.upi)}&pn=${encodeURIComponent(B.name)}&cu=INR`;
@@ -147,7 +149,7 @@ function render() {
   $('#pradWhen').innerHTML = PR.when.map(w => `<div><dt>${esc(pick(w.k))}</dt><dd>${esc(pick(w.v))}</dd></div>`).join('');
   $('#pradSteps').innerHTML = PR.steps.map(x => `<li>${esc(pick(x))}</li>`).join('');
   $('#pradFruits').innerHTML = PR.fruits.map(x => `<li>${esc(pick(x))}</li>`).join('');
-  $('#reg').textContent = S.reg;
+  $('#reg').textContent = ml() ? S.reg.replace('Reg. No.', 'രജി. നമ്പർ') : S.reg;
 }
 
 const meterIO = new IntersectionObserver(es => es.forEach(e => {
@@ -360,7 +362,7 @@ function kLayout() {
   const dot = (cls, [x, y], i) => `<i class="k-glint ${cls}" style="left:${x * 100}%;top:${y * 100}%;--w:${(i * 1.7).toFixed(1)}s"></i>`;
   kFx.innerHTML = F.hair.map(r => part('hair', r)).join('') + F.cloth.map(r => part('cloth', r)).join('') + part('shool', F.shool)
     + ['tip', 'moon', 'snake', 'skull'].map(k => F[k].map((p, i) => dot(k, p, i)).join('')).join('')
-    + `<button class="k-hot" aria-label="Trishul" style="left:${F.shool[0] * 100}%;top:${F.shool[1] * 100}%;width:${F.shool[2] * 100}%;height:${F.shool[3] * 100}%"></button>`;
+    + `<button class="k-hot" aria-label="${ml() ? 'ത്രിശൂലം' : 'Trishul'}" style="left:${F.shool[0] * 100}%;top:${F.shool[1] * 100}%;width:${F.shool[2] * 100}%;height:${F.shool[3] * 100}%"></button>`;
   const hot = kFx.querySelector('.k-hot');
   const buzz = on => {
     kail.classList.toggle('buzz', on);
