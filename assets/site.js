@@ -47,9 +47,11 @@ function renderDinam(p) {
   const [m0, t0, h0] = SKY[k - 1], [m1, t1, h1] = SKY[k], f = Math.max(0, Math.min(1, (m - m0) / (m1 - m0)));
   const sky = $('#sky'); if (!sky) return;
   sky.style.setProperty('--top', mix(t0, t1, f)); sky.style.setProperty('--hor', mix(h0, h1, f));
-  const day = m > 360 && m < 1110, a = Math.PI * (day ? 1 - (m - 360) / 750 : (m < 360 ? .25 + (360 - m) / 360 * .5 : .25 + (m - 1110) / 120 * .5));
+  const day = m > 360 && m < 1110, a = Math.PI * (day ? 1 - (m - 360) / 750 : (m < 360 ? .25 + (360 - m) / 360 * .5 : .375 - (m - 1110) / 120 * .125));
   const orb = $('#orb'); orb.classList.toggle('moon', !day);
   orb.style.left = (50 + 40 * Math.cos(a)) + '%'; orb.style.top = (78 - 58 * Math.sin(a)) + '%';
+  // sun and moon swap places at 6:00 and 18:30: fade through the swap so nothing jumps back across the sky
+  orb.style.opacity = Math.min(1, Math.abs(m - 360) / 20, Math.abs(m - 1110) / 20);
   sky.style.setProperty('--dark', day ? 0 : 1);
   const i = T.reduce((r, t, n) => toMin(t.t) <= m ? n : r, 0), mm = Math.round(m), c = clock(`${Math.floor(mm / 60)}:${mm % 60}`);
   $('#dTime').innerHTML = `${c.hm}<small>${c.ap}</small>`;
@@ -109,13 +111,14 @@ function render() {
 
   $('#vlist').innerHTML = S.offerings.map(o => `<li><i class="tri" aria-hidden="true"></i><span class="vn"><b>${esc(o.ml)}</b>${ml() ? '' : `<em>${esc(o.en)}</em>`}<small>${esc(pick(o.d))}</small></span><span class="vp">${inr(o.p)}</span></li>`).join('');
   const T = S.tale || [];
-  $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i ? '' : 'on'}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
+  $('#kathaArt').innerHTML = T.map((c, i) => `<img class="${i === kCur ? 'on' : ''}" src="${esc(c.img || '')}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}">`).join('');
   $('.katha').style.setProperty('--n', T.length);
   $('#rareList').innerHTML = (S.rare?.list || []).map(r => `<li class="${r.here ? 'here' : ''}"><span class="rr">${esc(pick(r.r))}</span><b>${esc(pick(r.n))}</b><p>${esc(pick(r.d))}</p>${r.here ? `<i class="you">${ml() ? 'ഇവിടെ' : 'You are here'}</i>` : ''}</li>`).join('');
   $('#refList').innerHTML = (S.refs?.list || []).map(r => `<li>${r.u ? `<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(ml() && r.ml || r.t)}</a>` : esc(ml() && r.ml || r.t)}</li>`).join('');
   renderPop();
-  $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i ? '' : 'on'}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
-  $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i ? '' : 'on'}"></li>`).join('');
+  $('#chapters').innerHTML = (S.tale || []).map((c, i) => `<li class="${i === kCur ? 'on' : ''}"><h3>${esc(pick(c.h))}</h3><p>${esc(pick(c.p))}</p></li>`).join('');
+  $('#kathaDots').innerHTML = (S.tale || []).map((_, i) => `<li class="${i <= kCur ? 'on' : ''}"></li>`).join('');
+  $('#kPrev').ariaLabel = ml() ? 'മുമ്പത്തെ ഭാഗം' : 'Previous scene'; $('#kNext').ariaLabel = ml() ? 'അടുത്ത ഭാഗം' : 'Next scene';
   $('#mosaic').innerHTML = (S.gallery || []).map((g, i) => `<figure class="tile g${i} ${esc(g.w || '')}"><div class="ph"><img src="${esc(g.img)}" alt="${esc(pick(g.cap))}" loading="lazy"></div><figcaption>${esc(pick(g.cap))}</figcaption></figure>`).join('');
   dinamLast = -1; renderDinam(dinamP);
   renderPancha();
@@ -131,7 +134,7 @@ function render() {
   $('#year').innerHTML = F.map(f => `<li class="${f.major ? 'major' : ''} ${f.d < today ? 'past' : ''}"><span class="d">${pd(f.d).getDate()}<small>${esc(pd(f.d).toLocaleDateString(loc(), { month: 'long', year: 'numeric' }))}</small></span><b>${esc(pick(f))}</b><span>${esc(pick(f.n))}</span></li>`).join('');
 
   const N = S.notice;
-  if (N.goal) {
+  if (N.goal && !N.draft) {
     const pc = Math.min(100, Math.round(N.raised / N.goal * 100));
     $('#meter').innerHTML = `<div class="bar"><div class="fill" data-w="${pc}"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>`;
     requestAnimationFrame(() => meterIO.observe($('#meter')));
@@ -194,7 +197,7 @@ banner.querySelector('a').addEventListener('click', () => $('#bannerX').click())
 let lenis = null;
 function smooth() {
   if (still || !window.Lenis) return;
-  lenis = new Lenis({ lerp: .09, smoothWheel: true });
+  lenis = new Lenis({ lerp: .09, smoothWheel: true, virtualScroll: kStep });
   if (G && ST) { lenis.on('scroll', ST.update); G.ticker.add(t => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
   else { const r = t => { lenis.raf(t); requestAnimationFrame(r); }; requestAnimationFrame(r); }
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -210,7 +213,7 @@ function heroIn(quick) {
   if (!quick) { if (heroDone) return; heroDone = true; }
   G.fromTo('.h-name .w>span', { yPercent: 110 }, { yPercent: 0, duration: quick ? .7 : 1.4, ease: 'expo.out', stagger: .08 });
   if (!quick) {
-    G.from('.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
+    G.from('.hero .om-sym,.om,.h-sub,.hero-side', { opacity: 0, y: 24, duration: 1.2, ease: 'power3.out', stagger: .12, delay: .25 });
     // Kailasa surfaces out of the dark, the god last
     G.fromTo('.k-stage', { scale: 1.32, filter: 'brightness(.15) blur(6px)' }, { scale: 1.08, filter: 'brightness(1) blur(0px)', duration: 4.2, ease: 'power2.out' });
     G.from('.k-moon', { opacity: 0, scale: .6, duration: 3.6, ease: 'power2.out', delay: .6 });
@@ -236,15 +239,16 @@ function scrollScenes() {
   // linga opens like an eye
   G.fromTo('.iris', { clipPath: 'circle(8% at 50% 50%)' }, { clipPath: 'circle(70% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'center 50%', scrub: true } });
   G.fromTo('.iris img', { scale: 1.6 }, { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.iris', start: 'top 90%', end: 'bottom 30%', scrub: true } });
-  // the five syllables light one after another as you descend
+  // Om lights first, then the five syllables one after another as you descend
   ST.create({ trigger: '.pancha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const lis = $$('#syl li'), n = lis.length, v = s.progress * (n + .6);
+    const lis = [$('#panchaOm'), ...$$('#syl li')], n = lis.length, v = s.progress * (n + .6);
     lis.forEach((li, i) => li.style.setProperty('--p', Math.max(0, Math.min(1, v - i)).toFixed(3)));
   } });
   G.fromTo('.pancha-note', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', scrollTrigger: { trigger: '.pancha', start: '70% bottom', end: 'bottom bottom', scrub: true } });
   // the tale: one painting and one passage per scene
-  ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
-    const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = Math.min(n - 1, Math.floor(v));
+  kTrig = ST.create({ trigger: '.katha', start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: s => {
+    const lis = $$('#chapters li'), n = lis.length, v = s.progress * n, c = kCur = Math.min(n - 1, Math.floor(v));
+    $('#kPrev').disabled = c === 0; $('#kNext').disabled = c === n - 1;
     lis.forEach((li, i) => li.classList.toggle('on', i === c));
     $$('#kathaArt img').forEach((im, i) => im.classList.toggle('on', i === c));
     $$('#kathaDots li').forEach((li, i) => li.classList.toggle('on', i <= c));
@@ -264,6 +268,34 @@ function scrollScenes() {
   // night of lamps
   ST.create({ trigger: '.night', start: 'top 80%', end: 'bottom 40%', scrub: true, onUpdate: s => lampP = s.progress });
   G.from('.night-in > *', { y: 40, opacity: 0, duration: 1.2, stagger: .15, ease: 'expo.out', scrollTrigger: { trigger: '.night', start: 'top 55%' } });
+}
+
+/* the tale moves one scene per wheel gesture or swipe, and by its arrows */
+let kTrig = null, kCur = 0, kHold = 0, kWheel = 0, kNew = true, kPass = false;
+const kN = () => $$('#chapters li').length;
+const kY = i => kTrig.start + (kTrig.end - kTrig.start) * (i + .5) / kN();
+function kGo(i) {
+  if (!kTrig || i < 0 || i >= kN()) return;
+  kHold = performance.now() + 1000;
+  lenis ? lenis.scrollTo(kY(i), { duration: 1, lock: true }) : scrollTo({ top: kY(i), behavior: 'smooth' });
+}
+$('#kPrev').addEventListener('click', () => kGo(kCur - 1));
+$('#kNext').addEventListener('click', () => kGo(kCur + 1));
+// Lenis hook: false means we handled the event. One gesture (a burst of wheel events, or one swipe) moves one scene.
+function kStep({ deltaY, event }) {
+  const t = event.type;
+  if (t === 'touchstart') { kNew = true; return true; }
+  if (!kTrig || !deltaY || event.ctrlKey || t === 'touchend' || lenis.isStopped) return true;
+  const y = lenis.targetScroll, n = kN();
+  if (y < kTrig.start - 2 || y > kTrig.end + 2) { kPass = false; return true; }
+  const now = performance.now(), wheel = t === 'wheel', fresh = wheel ? now - kWheel > 160 : kNew;
+  if (wheel) kWheel = now; else kNew = false;
+  const v = (y - kTrig.start) / (kTrig.end - kTrig.start) * n, c = Math.max(0, Math.min(n - 1, Math.floor(v)));
+  const to = deltaY > 0 ? (v - c < .45 ? c : c + 1) : (v - c > .55 ? c : c - 1), free = fresh && now > kHold;
+  if (to < 0 || to >= n) { if (free) kPass = true; if (kPass) return true; } // past the first or last scene: scroll on as usual
+  else if (free) { kPass = false; kGo(to); }
+  if (event.cancelable) event.preventDefault();
+  return false;
 }
 
 /* fog density per section */
@@ -388,7 +420,7 @@ function renderPop() {
   $('#popT').textContent = pick(P.title); $('#popB').textContent = pick(P.body);
   $('#popCta').textContent = pick(P.cta); $('#popCta').href = P.href || '#seva';
   const N = S.notice;
-  $('#popMeter').innerHTML = P.kind === 'seva' && N.goal ? `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.round(N.raised / N.goal * 100))}%"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>` : '';
+  $('#popMeter').innerHTML = P.kind === 'seva' && N.goal && !N.draft ? `<div class="bar"><div class="fill" style="width:${Math.min(100, Math.round(N.raised / N.goal * 100))}%"></div></div><div class="nums"><span><b>${inr(N.raised)}</b>${ml() ? 'ലഭിച്ചു' : 'received'}</span><span>${ml() ? 'ലക്ഷ്യം' : 'goal'} ${inr(N.goal)}</span></div>` : '';
 }
 const pop = $('#pop');
 let popLast = null;
@@ -440,7 +472,7 @@ function intro() {
     $('.door.l').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], swing);
     $('.door.r').animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(104deg)' }], swing);
     $('.seam').animate([{ opacity: 1, transform: 'scaleX(1)' }, { opacity: 0, transform: 'scaleX(60)' }], { duration: 1400, delay: 450, fill: 'forwards' });
-    $('.nada-om').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    $$('.nada-om,.nada>.lang').forEach(e => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }));
     nada.animate([{ background: '#050607' }, { background: 'rgba(5,6,7,0)' }], { duration: 1600, delay: 950, fill: 'forwards' });
     setTimeout(() => { document.body.classList.remove('is-intro'); heroIn(false); }, 1250);
     setTimeout(finish, 2600);
